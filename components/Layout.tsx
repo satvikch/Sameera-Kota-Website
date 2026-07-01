@@ -8,6 +8,7 @@ import { MobileStickyCTA } from './MobileStickyCTA';
 import { Footer } from './Footer';
 import { PetalWash } from './PetalWash';
 import { site } from '../content/site';
+import { siteGraphLd } from './ui/jsonld';
 
 // Human-readable name for the current route — used to announce SPA navigations
 // to screen-reader users (who otherwise get no signal that the page changed).
@@ -84,6 +85,13 @@ export const Layout: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col text-ink-900 relative">
       <PetalWash />
+      {/* Global entity @graph (WebSite + MedicalClinic + Physician), sourced
+          from content/data/practice.json via siteGraphLd() so it never drifts
+          from the visible NAP. Rendered once per prerendered page. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(siteGraphLd()) }}
+      />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:bg-ink-900 focus:text-paper-100 focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:tracking-[0.16em] focus:uppercase"
