@@ -9,6 +9,7 @@ import { CTABanner } from '../components/CTABanner';
 import { cn } from '../components/ui/cn';
 import { Seo } from '../components/ui/Seo';
 import { procedureListLd, breadcrumbLd } from '../components/ui/jsonld';
+import seo from '../content/data/seo.json';
 
 const CATEGORIES = ['All', 'Proctology', 'Laparoscopy', 'Emergency', "Women's Surgery", 'Vascular'] as const;
 type Category = (typeof CATEGORIES)[number];
@@ -46,8 +47,8 @@ export const ProceduresPage: React.FC = () => {
   return (
     <>
       <Seo
-        title="Surgical Procedures · Dr. Sameera K, Kothapet Hyderabad"
-        description="Laparoscopic and laser surgery for hernia, gallstones, appendicitis, piles, thyroid, breast, diabetic foot and abscess in Kothapet, Hyderabad — each procedure explained in plain language."
+        title={seo.procedures.title}
+        description={seo.procedures.description}
         path="/procedures"
         jsonLd={[
           procedureListLd(site.procedures),

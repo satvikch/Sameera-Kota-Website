@@ -5,6 +5,7 @@ import { Reveal } from '../components/ui/Reveal';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { Seo } from '../components/ui/Seo';
 import { breadcrumbLd } from '../components/ui/jsonld';
+import seo from '../content/data/seo.json';
 
 const BEFORE_YOU_ARRIVE = [
   {
@@ -71,8 +72,8 @@ export const ContactPage: React.FC = () => {
   return (
     <>
       <Seo
-        title="Contact · Dr. Sameera K, Susheela Hospital Kothapet"
-        description="Susheela Hospital, SRK Puram, Kothapet, Hyderabad. Call, WhatsApp or email Dr. Sameera K's clinic — we reply within one working day. Map and directions inside."
+        title={seo.contact.title}
+        description={seo.contact.description}
         path="/contact"
         jsonLd={breadcrumbLd([{ label: 'Home', path: '/' }, { label: 'Contact' }])}
       />

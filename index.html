@@ -22,94 +22,12 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
 
-    <!-- Global entity graph: present on every prerendered page. Page-specific
-         schema (MedicalProcedure, FAQPage, BreadcrumbList) is added per route. -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebSite",
-          "@id": "https://drsameerakota.com/#website",
-          "url": "https://drsameerakota.com/",
-          "name": "Dr. Sameera K — Susheela Hospital",
-          "inLanguage": "en-IN",
-          "publisher": { "@id": "https://drsameerakota.com/#clinic" }
-        },
-        {
-          "@type": ["MedicalClinic", "LocalBusiness"],
-          "@id": "https://drsameerakota.com/#clinic",
-          "name": "Susheela Hospital — Dr. Sameera K",
-          "url": "https://drsameerakota.com/",
-          "telephone": "+918125205698",
-          "email": "drsameerakota@gmail.com",
-          "image": "https://drsameerakota.com/og-image.jpg",
-          "description": "General, laparoscopic and laser surgical practice of Dr. Sameera K at Susheela Hospital, SRK Puram, Kothapet, Hyderabad.",
-          "priceRange": "$$",
-          "currenciesAccepted": "INR",
-          "medicalSpecialty": "Surgical",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "11-12-147, Road No. 3, SRK Puram, Kothapet",
-            "addressLocality": "Hyderabad",
-            "addressRegion": "Telangana",
-            "postalCode": "500035",
-            "addressCountry": "IN"
-          },
-          "areaServed": [
-            { "@type": "Place", "name": "Kothapet, Hyderabad" },
-            { "@type": "Place", "name": "Dilsukhnagar, Hyderabad" },
-            { "@type": "Place", "name": "LB Nagar, Hyderabad" },
-            { "@type": "Place", "name": "Saidabad, Hyderabad" },
-            { "@type": "Place", "name": "Vanasthalipuram, Hyderabad" }
-          ],
-          "hasMap": "https://maps.app.goo.gl/kDN6jZzNM1M8Lqwf6",
-          "sameAs": [
-            "https://www.google.com/maps?cid=13795977123586586427"
-          ],
-          "founder": { "@id": "https://drsameerakota.com/#physician" },
-          "employee": { "@id": "https://drsameerakota.com/#physician" }
-        },
-        {
-          "@type": "Physician",
-          "@id": "https://drsameerakota.com/#physician",
-          "name": "Dr. Sameera K",
-          "honorificPrefix": "Dr.",
-          "gender": "https://schema.org/Female",
-          "url": "https://drsameerakota.com/about",
-          "image": "https://drsameerakota.com/dr-sameera-portrait.jpg",
-          "telephone": "+918125205698",
-          "email": "drsameerakota@gmail.com",
-          "jobTitle": "General, Laparoscopic & Laser Surgeon",
-          "medicalSpecialty": "Surgical",
-          "hasCredential": [
-            { "@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "MBBS" },
-            { "@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": "MS (General Surgery)" },
-            { "@type": "EducationalOccupationalCredential", "credentialCategory": "Fellowship", "name": "Fellowship in Minimal Access Surgery (FMAS)", "recognizedBy": { "@type": "Organization", "name": "Association of Minimal Access Surgeons of India" } },
-            { "@type": "EducationalOccupationalCredential", "credentialCategory": "Fellowship", "name": "Fellowship of the Indian Society for Colorectal Proctology (FISCP)", "recognizedBy": { "@type": "Organization", "name": "Indian Society for Colorectal Proctology" } }
-          ],
-          "knowsAbout": [
-            "Laparoscopic surgery",
-            "Laser proctology",
-            "Hernia repair",
-            "Laparoscopic cholecystectomy",
-            "Appendectomy",
-            "Thyroid surgery",
-            "Breast lump excision",
-            "Diabetic foot surgery",
-            "Soft-tissue abscess drainage"
-          ],
-          "sameAs": [
-            "https://www.instagram.com/drsameera.genralsurgeon/",
-            "https://www.facebook.com/profile.php?id=61575129399475",
-            "https://www.google.com/maps?cid=13795977123586586427"
-          ],
-          "worksFor": { "@id": "https://drsameerakota.com/#clinic" },
-          "workLocation": { "@id": "https://drsameerakota.com/#clinic" }
-        }
-      ]
-    }
-    </script>
+    <!-- Global entity @graph (WebSite + MedicalClinic + Physician) is rendered
+         once on every prerendered page from components/Layout.tsx via
+         siteGraphLd(), sourced from content/data/practice.json so NAP, socials
+         and review links never drift from the visible contact details.
+         Page-specific schema (MedicalProcedure, FAQPage, BreadcrumbList) is
+         added per route by components/ui/Seo.tsx. -->
   </head>
   <body class="bg-paper-100 text-ink-900 font-sans antialiased">
     <div id="root"></div>

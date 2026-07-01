@@ -2,8 +2,9 @@
 // MedicalClinic) lives in index.html and is present on every prerendered page;
 // these add page-specific nodes that reference it by @id, so there is no
 // duplication of the doctor/clinic entities.
-import { SITE_ORIGIN } from './seoConfig';
+import { SITE_ORIGIN, DEFAULT_OG_IMAGE } from './seoConfig';
 import type { Procedure } from '../../types';
+import { site } from '../../content/site';
 
 const PHYSICIAN_ID = `${SITE_ORIGIN}/#physician`;
 const CLINIC_ID = `${SITE_ORIGIN}/#clinic`;
@@ -75,5 +76,106 @@ export function procedureListLd(procedures: readonly Procedure[]) {
       name: p.title,
       url: `${SITE_ORIGIN}/procedures/${p.slug}`,
     })),
+  };
+}
+
+/**
+ * Global entity @graph (WebSite + MedicalClinic/LocalBusiness + Physician),
+ * rendered once on every prerendered page from components/Layout.tsx. NAP,
+ * socials and review links come from content/data/practice.json (CMS-editable)
+ * so the structured data can never drift from the visible contact details.
+ * areaServed, credentials and knowsAbout are stable facts kept here.
+ */
+export function siteGraphLd() {
+  const { doctor } = site;
+  const p = doctor.practice;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_ORIGIN}/#website`,
+        url: `${SITE_ORIGIN}/`,
+        name: `${doctor.name} — ${p.clinicName}`,
+        inLanguage: 'en-IN',
+        publisher: { '@id': CLINIC_ID },
+      },
+      {
+        '@type': ['MedicalClinic', 'LocalBusiness'],
+        '@id': CLINIC_ID,
+        name: `${p.clinicName} — ${doctor.name}`,
+        url: `${SITE_ORIGIN}/`,
+        telephone: p.phone,
+        email: p.email,
+        image: DEFAULT_OG_IMAGE,
+        description:
+          'General, laparoscopic and laser surgical practice of Dr. Sameera K at Susheela Hospital, SRK Puram, Kothapet, Hyderabad.',
+        priceRange: '$$',
+        currenciesAccepted: 'INR',
+        medicalSpecialty: 'Surgical',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: `${p.addressLine1}, ${p.addressLine2}`,
+          addressLocality: p.city,
+          addressRegion: p.state,
+          postalCode: p.pincode,
+          addressCountry: 'IN',
+        },
+        areaServed: [
+          { '@type': 'Place', name: 'Kothapet, Hyderabad' },
+          { '@type': 'Place', name: 'Dilsukhnagar, Hyderabad' },
+          { '@type': 'Place', name: 'LB Nagar, Hyderabad' },
+          { '@type': 'Place', name: 'Saidabad, Hyderabad' },
+          { '@type': 'Place', name: 'Vanasthalipuram, Hyderabad' },
+        ],
+        hasMap: p.mapDirectionsUrl,
+        sameAs: [p.googleMapsUrl],
+        founder: { '@id': PHYSICIAN_ID },
+        employee: { '@id': PHYSICIAN_ID },
+      },
+      {
+        '@type': 'Physician',
+        '@id': PHYSICIAN_ID,
+        name: doctor.name,
+        honorificPrefix: 'Dr.',
+        gender: 'https://schema.org/Female',
+        url: `${SITE_ORIGIN}/about`,
+        image: `${SITE_ORIGIN}${doctor.photo}`,
+        telephone: p.phone,
+        email: p.email,
+        jobTitle: doctor.title,
+        medicalSpecialty: 'Surgical',
+        hasCredential: [
+          { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'MBBS' },
+          { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'MS (General Surgery)' },
+          {
+            '@type': 'EducationalOccupationalCredential',
+            credentialCategory: 'Fellowship',
+            name: 'Fellowship in Minimal Access Surgery (FMAS)',
+            recognizedBy: { '@type': 'Organization', name: 'Association of Minimal Access Surgeons of India' },
+          },
+          {
+            '@type': 'EducationalOccupationalCredential',
+            credentialCategory: 'Fellowship',
+            name: 'Fellowship of the Indian Society for Colorectal Proctology (FISCP)',
+            recognizedBy: { '@type': 'Organization', name: 'Indian Society for Colorectal Proctology' },
+          },
+        ],
+        knowsAbout: [
+          'Laparoscopic surgery',
+          'Laser proctology',
+          'Hernia repair',
+          'Laparoscopic cholecystectomy',
+          'Appendectomy',
+          'Thyroid surgery',
+          'Breast lump excision',
+          'Diabetic foot surgery',
+          'Soft-tissue abscess drainage',
+        ],
+        sameAs: [p.socials.instagram, p.socials.facebook, p.socials.googleMaps],
+        worksFor: { '@id': CLINIC_ID },
+        workLocation: { '@id': CLINIC_ID },
+      },
+    ],
   };
 }

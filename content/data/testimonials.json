@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "id": "g-raji",
+      "name": "Raji R.",
+      "procedure": "Laser surgery for piles",
+      "text": "Right from my first visit I felt convinced I was in the right hands. She is efficient and genuinely cares for her patients. I underwent laser surgery for piles, had excellent guidance throughout, and recovered quickly.",
+      "rating": 5,
+      "dateLabel": "January 2026",
+      "source": "Google"
+    },
+    {
+      "id": "g-chitrarekha",
+      "name": "Chitrarekha T.",
+      "procedure": "Laser surgery for piles",
+      "text": "An excellent experience for my laser piles surgery. It was relatively painless with a quick recovery, and the staff were good throughout.",
+      "rating": 5,
+      "dateLabel": "March 2026",
+      "source": "Google"
+    },
+    {
+      "id": "g-chaitanya",
+      "name": "Chaitanya",
+      "procedure": "Laser treatment for varicose veins (EVLA)",
+      "text": "I had EVLA laser ablation for my leg varicose veins with her. Very happy with the minimally invasive technique.",
+      "rating": 5,
+      "dateLabel": "March 2026",
+      "source": "Google"
+    },
+    {
+      "id": "g-lokesh",
+      "name": "Lokesh K.",
+      "procedure": "General surgery",
+      "text": "An efficient and clear-minded surgeon who is genuinely empathetic towards a patient’s suffering. I’m happy to have had my surgery done by her.",
+      "rating": 5,
+      "dateLabel": "April 2026",
+      "source": "Google"
+    },
+    {
+      "id": "g-saiprasanna",
+      "name": "Sai Prasanna",
+      "procedure": "Surgical consultation & care",
+      "text": "Highly recommend her. She is very knowledgeable and supportive, explains everything clearly, and takes time with each patient.",
+      "rating": 5,
+      "dateLabel": "January 2026",
+      "source": "Google"
+    },
+    {
+      "id": "g-vijay",
+      "name": "Vijay Anand M.",
+      "procedure": "Paediatric surgical care",
+      "text": "Dr. Sameera provided attentive and responsible care for my child. Communication was clear, and the whole experience was handled with care and professionalism.",
+      "rating": 5,
+      "dateLabel": "December 2025",
+      "source": "Google"
+    }
+  ]
+}
