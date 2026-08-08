@@ -1,72 +1,101 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowUpRight, Quote } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 import { site } from '../content/site';
 import { Reveal } from './ui/Reveal';
+import { assetUrl } from './ui/asset';
+import ProfileCard from './ui/ProfileCard';
+
+// Curated, high-recognition concerns — each links to its procedure page.
+const TREAT_IDS = ['piles', 'inguinal', 'gallstones', 'appendicitis', 'thyroid-nodule', 'breast-lump', 'diabetic-foot', 'varicose'];
 
 /**
  * Home-page "About" teaser.
  *
- * Quote-led layout that says something about the doctor's voice without
- * duplicating the content of the dedicated /about page. Short bio, clear
- * CTA to the full story.
- *
- * The full deep-read lives in pages/AboutPage.tsx.
+ * A floating, interactive ProfileCard of the surgeon on the left; a short
+ * intro plus tap-to-explore concern pills on the right. The long-form bio
+ * lives on the dedicated /about page, so this stays light and scannable.
  */
 export const AboutDoctor: React.FC = () => {
   const { doctor } = site;
+  const navigate = useNavigate();
+  const treats = TREAT_IDS.map((id) => site.conditions.find((c) => c.id === id)).filter(
+    (c): c is (typeof site.conditions)[number] => Boolean(c),
+  );
 
   return (
     <section id="about" className="atlas-section">
       <div className="atlas-container">
-        <div className="grid gap-y-14 lg:grid-cols-12 gap-x-12 items-start">
-          {/* Pull-quote plate — left */}
-          <Reveal className="lg:col-span-7">
-            <figure className="relative bg-rose-50 border border-rose-100 p-8 md:p-12 lg:p-16">
-              <Quote
-                size={40}
-                strokeWidth={1.1}
-                className="text-rose-400 mb-8"
-                aria-hidden="true"
+        <div className="grid items-center gap-y-16 gap-x-12 lg:grid-cols-12">
+          {/* Floating profile card — left */}
+          <Reveal className="lg:col-span-5">
+            <div className="flex justify-center lg:justify-start">
+              <ProfileCard
+                name={doctor.name}
+                title="Laparoscopic Surgeon"
+                handle="drsameerakota"
+                status="Consulting"
+                contactText="Book now"
+                avatarUrl={assetUrl(doctor.photo)}
+                showUserInfo
+                enableTilt
+                behindGlowColor="rgba(62,199,158,0.5)"
+                innerGradient="linear-gradient(145deg, rgba(11,32,26,0.96) 0%, rgba(28,74,60,0.4) 100%)"
+                onContactClick={() => navigate('/contact')}
               />
-              <blockquote className="atlas-display atlas-display-tight text-2xl md:text-3xl lg:text-4xl text-ink-900 leading-[1.15] max-w-[28ch]">
-                &ldquo;{doctor.philosophy}&rdquo;
-              </blockquote>
-              <figcaption className="mt-10 pt-6 border-t border-rose-200 flex items-center gap-4">
-                <span className="inline-block w-10 h-px bg-rose-500" aria-hidden="true" />
-                <div>
-                  <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-ink-700">
-                    {doctor.name}
-                  </p>
-                  <p className="font-mono text-[9px] tracking-[0.12em] uppercase text-ink-500 mt-0.5">
-                    {doctor.qualifications.join(' · ')}
-                  </p>
-                </div>
-              </figcaption>
-            </figure>
+            </div>
           </Reveal>
 
-          {/* Short intro + CTA — right */}
-          <Reveal delay={0.1} className="lg:col-span-5 lg:pt-6">
+          {/* Short, interactive intro — right */}
+          <Reveal delay={0.1} className="lg:col-span-7 lg:pl-6">
             <p className="atlas-chapter mb-5">
               <span className="atlas-lead-rule" aria-hidden="true" />
               About the surgeon
             </p>
-            <h2 className="atlas-display text-3xl md:text-4xl lg:text-5xl text-ink-900 max-w-[18ch] leading-[1.05]">
-              A surgeon who&rsquo;d rather <span className="text-rose-600">explain</span> than sell.
+            <h2 className="atlas-display max-w-[18ch] text-3xl leading-[1.05] text-ink-900 md:text-4xl lg:text-5xl">
+              A surgeon who&rsquo;d rather <span className="text-teal-600">explain</span> than sell.
             </h2>
-            <p className="mt-8 text-base md:text-lg text-ink-700 leading-relaxed max-w-prose">
-              {doctor.entityBio}
+            <p className="mt-6 max-w-md text-base leading-relaxed text-ink-700 md:text-lg">
+              Consultant general, laparoscopic &amp; laser surgeon at Susheela Hospital, Kothapet — fellowship-trained in
+              minimal-access surgery and colorectal proctology.
             </p>
-            <div className="mt-10">
+
+            {/* interactive: what she treats */}
+            <div className="mt-9">
+              <p className="atlas-label mb-3.5 text-ink-500">Common concerns she treats — tap to explore</p>
+              <div className="flex flex-wrap gap-2.5">
+                {treats.map((c) => (
+                  <Link
+                    key={c.id}
+                    to={`/procedures/${c.procedureSlug}`}
+                    className="group inline-flex items-center gap-1 rounded-full border border-ink-200/70 bg-white/60 py-2 pl-4 pr-3 text-sm font-medium text-ink-800 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-600 hover:bg-teal-700 hover:text-white hover:shadow-[0_12px_24px_-12px_rgba(20,49,45,0.5)]"
+                  >
+                    {c.name}
+                    <ArrowUpRight
+                      size={14}
+                      strokeWidth={2}
+                      className="-mr-0.5 opacity-40 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* her voice, in one line */}
+            <blockquote className="mt-9 border-l-2 border-brass-400 pl-5 text-lg italic leading-relaxed text-ink-800">
+              &ldquo;My work begins with listening — we walk through the least invasive option that gives a durable result.&rdquo;
+            </blockquote>
+
+            <div className="mt-9">
               <Link
                 to="/about"
-                className="inline-flex items-center gap-3 group text-sm tracking-tight text-ink-900 border-b border-ink-900 pb-1 hover:border-rose-500 hover:text-rose-600 transition-colors"
+                className="group inline-flex items-center gap-2 rounded-full bg-teal-700 px-6 py-3 text-sm font-medium text-paper-50 shadow-[0_14px_28px_-14px_rgba(25,68,53,0.9)] transition-colors hover:bg-teal-800"
               >
                 Read the full story
                 <ArrowUpRight
                   size={16}
-                  strokeWidth={1.5}
+                  strokeWidth={2}
                   className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />

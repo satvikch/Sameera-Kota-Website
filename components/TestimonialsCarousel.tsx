@@ -19,11 +19,11 @@ import { Reveal } from './ui/Reveal';
 const ReviewCard: React.FC<{ t: Testimonial; hidden?: boolean }> = ({ t, hidden }) => (
   <figure
     aria-hidden={hidden ? 'true' : undefined}
-    className="mr-6 flex w-[19rem] shrink-0 flex-col border border-paper-300 bg-paper-50 p-7"
+    className="mr-6 flex w-[19rem] shrink-0 flex-col border border-white/60 bg-white/55 backdrop-blur-md p-7 rounded-[1.75rem]"
   >
-    <div className="flex items-center gap-0.5 text-rose-500" aria-hidden="true">
+    <div className="flex items-center gap-0.5 text-brass-500" aria-hidden="true">
       {Array.from({ length: 5 }).map((_, i) => (
-        <Star key={i} size={13} strokeWidth={0} className="fill-rose-500" />
+        <Star key={i} size={13} strokeWidth={0} className="fill-brass-500" />
       ))}
     </div>
     <blockquote className="mt-4 text-[0.95rem] leading-relaxed text-ink-700 line-clamp-6">
@@ -119,7 +119,7 @@ export const TestimonialsCarousel: React.FC = () => {
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-ink-900 transition-colors hover:text-rose-600"
               >
-                <Star size={14} strokeWidth={2} className="fill-rose-500 text-rose-500" aria-hidden="true" />
+                <Star size={14} strokeWidth={2} className="fill-brass-500 text-brass-500" aria-hidden="true" />
                 {hasAggregate
                   ? `${googleRating} · ${googleReviewCount} reviews on Google`
                   : 'Read our reviews on Google'}

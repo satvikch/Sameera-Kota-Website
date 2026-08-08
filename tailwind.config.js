@@ -1,7 +1,28 @@
 /** @type {import('tailwindcss').Config} */
-// Petal Wash design system — migrated verbatim from the former CDN inline config
-// (index.html) to build-time compilation. Tokens must stay in sync with the CSS
-// custom properties in index.css (which power the .atlas-* utilities).
+// Clinical Botanical design system.
+// Re-brand (2026): the former "Petal Wash" rose/peony palette is retired. The
+// practice now shares a botanical-green DNA with the dermatology sibling site,
+// pitched DEEPER and more clinical for surgery — healing + trustworthy, never
+// spa-pastel. Warm bone paper, charcoal-green ink, a botanical-teal primary
+// (the grounding colour: every CTA, link and accent), and a brass dignity
+// accent. `rose` is retained as an ALIAS to `teal` so the wider codebase flips
+// off pink to the grounding colour in a single move, with no per-file churn.
+// Tokens stay in sync with the CSS custom properties in index.css.
+
+// Botanical teal — deep eucalyptus/pine. Primary + grounding colour.
+const teal = {
+  50: '#EEF4F0',
+  100: '#D6E8DD',
+  200: '#ABD0BE',
+  300: '#79B199', // decorative / borders only (soft — not for text on light)
+  400: '#4C8E76',
+  500: '#2B6F57', // primary CTA fill — white text passes AA (~4.9:1)
+  600: '#215A48', // link/eyebrow text on bone — AA
+  700: '#194435', // deep accent, section marks
+  800: '#123127',
+  900: '#0C221A',
+};
+
 export default {
   content: [
     './index.html',
@@ -13,52 +34,44 @@ export default {
       fontFamily: {
         display: ['"Bricolage Grotesque"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         sans: ['Commissioner', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        // De-costumed: the label system now uses the humanist body sans, not a
+        // typewriter mono. `mono` is remapped so every legacy `font-mono` label
+        // across the site warms up in one move (tabular-nums still align).
+        mono: ['Commissioner', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       colors: {
-        // Petal Wash — true-white canvas, painted with rose ornament
+        // Warm bone canvas — an off-white, never pure #FFF (reads premium/clinical).
         paper: {
-          50: '#FDFBFA', // card alt — slight off-white
-          100: '#FFFFFF', // primary surface — true white
-          200: '#FBE8E5', // pink-tinted panel (testimonials, soft sections)
-          300: '#EADFD9', // hairline / divider (footer, figcaps only)
-          400: '#C9B8B0', // deeper neutral
+          50: '#FBF8F1', // card alt
+          100: '#F4F1E6', // primary surface — warm bone
+          200: '#EAE3D4', // soft panel (testimonials, quiet sections)
+          300: '#DBD2C1', // hairline / divider
+          400: '#BEB29C', // deeper neutral
         },
+        // Charcoal-green ink — warm, authoritative, faintly cool. Not navy, not plum.
         ink: {
-          300: '#9C8590',
-          500: '#6B5260',
-          700: '#3A2730',
-          900: '#1F1418', // body — plum-bias dark
+          300: '#949B92',
+          500: '#5E675F',
+          700: '#33413B',
+          900: '#182420', // body text
         },
-        // Rose — feature pink, truer hue (~345°)
-        rose: {
-          50: '#FFF1F4',
-          100: '#FFDCE3',
-          200: '#FBB8C5',
-          300: '#F38BA1',
-          400: '#E36482', // soft pink — large/decorative use only (fails AA as text bg)
-          500: '#C94668', // primary CTA fill (white text = 4.6:1, AA pass) / hover
-          600: '#A4304F', // link text on white (AA pass)
-          700: '#7A2238', // chapter marks, italic eyebrows
-          800: '#501623',
-          900: '#2B0C13',
+        teal, // botanical-teal primary (grounding colour)
+        rose: teal, // alias — legacy `rose-*` usages now render as the grounding teal
+        // Brass — warm dignity accent (thin rules, marks, small flourishes). Non-pink warmth.
+        brass: {
+          300: '#D8C39A',
+          400: '#C2A468',
+          500: '#A9855A',
+          600: '#8A6C46',
         },
-        // Peony — secondary wash, barely-violet, prevents monochromatic
-        peony: {
-          50: '#F6EEFF',
-          100: '#E9DAFB',
-          300: '#B89BE0',
-          600: '#6B4D9A',
-        },
-        // Cream — fourth wash anchor, prevents pink-fatigue
-        cream: {
-          100: '#FFF6E8',
-        },
-        // Cherry emergency, slightly cooler than current
+        // Neutralised (were violet/cream) so any stray reference stays on-brand.
+        peony: { 50: '#EEF2F1', 100: '#DBE4E1', 300: '#9DB3AC', 600: '#4B6B62' },
+        cream: { 100: '#FBF3E4' },
+        // Cherry — emergency only.
         signal: '#C2342B',
       },
       letterSpacing: {
-        label: '0.16em',
+        label: '0.09em',
         tightest: '-0.045em',
         tighter: '-0.025em',
         tight: '-0.015em',
@@ -80,7 +93,6 @@ export default {
           '0%': { opacity: '0', transform: 'translateY(4px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
-        // Seamless loop: track holds two identical sets; -50% advances exactly one.
         marquee: {
           from: { transform: 'translateX(0)' },
           to: { transform: 'translateX(-50%)' },

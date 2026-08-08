@@ -13,7 +13,7 @@
   "emergencyPhoneDisplay": "+91 81252 05698",
   "email": "drsameerakota@gmail.com",
   "hoursGrouped": [
-    { "days": "Mon – Sat", "time": "{{OPEN}} – {{CLOSE}}" },
+    { "days": "Mon – Sat", "time": "10:00 AM – 4:00 PM" },
     { "days": "Sunday", "time": "By appointment" }
   ],
   "mapEmbedUrl": "https://www.google.com/maps?q=Susheela+Hospital+SRK+Puram+Kothapet+Hyderabad&output=embed",

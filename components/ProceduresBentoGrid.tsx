@@ -45,7 +45,7 @@ export const ProcedureCard: React.FC<ProcedureCardProps> = ({ procedure }) => {
   return (
     <Link
       to={`/procedures/${procedure.slug}`}
-      className="group relative flex flex-col h-full bg-paper-100 border border-paper-300 rounded-2xl overflow-hidden shadow-[0_4px_16px_-12px_rgba(60,30,50,0.10)] hover:shadow-[0_20px_40px_-16px_rgba(164,48,79,0.25)] hover:border-rose-400 transition-all duration-300"
+      className="group relative flex flex-col h-full bg-white/55 backdrop-blur-md border border-white/60 rounded-[1.75rem] overflow-hidden shadow-[0_4px_16px_-12px_rgba(24,36,32,0.10)] hover:shadow-[0_20px_40px_-16px_rgba(33,90,72,0.25)] hover:border-rose-400 transition-all duration-300"
     >
 
       {/* Image region */}
@@ -63,10 +63,10 @@ export const ProcedureCard: React.FC<ProcedureCardProps> = ({ procedure }) => {
             aria-hidden="true"
             style={{
               backgroundImage:
-                'linear-gradient(135deg, #FFF1F4 0%, #FFDCE3 60%, #FBB8C5 100%)',
+                'linear-gradient(135deg, #EEF4F0 0%, #D6E8DD 60%, #ABD0BE 100%)',
             }}
           >
-            <Icon size={56} strokeWidth={1.1} className="text-rose-700 mb-3" />
+            <Icon size={56} strokeWidth={1.1} className="text-brass-500 mb-3" />
             <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-rose-700">
               Image forthcoming
             </p>

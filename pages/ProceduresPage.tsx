@@ -11,8 +11,10 @@ import { Seo } from '../components/ui/Seo';
 import { procedureListLd, breadcrumbLd } from '../components/ui/jsonld';
 import seo from '../content/data/seo.json';
 
-const CATEGORIES = ['All', 'Proctology', 'Laparoscopy', 'Emergency', "Women's Surgery", 'Vascular'] as const;
-type Category = (typeof CATEGORIES)[number];
+// Patient-symptom filters, derived from the data so they never drift from the
+// procedure list (labels live in content/data/procedures.json).
+const CATEGORIES = ['All', ...Array.from(new Set(site.procedures.map((p) => p.category)))];
+type Category = string;
 
 const MINIMALLY_INVASIVE_POINTS = [
   {
