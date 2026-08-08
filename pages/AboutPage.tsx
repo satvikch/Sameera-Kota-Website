@@ -8,6 +8,7 @@ import { CTABanner } from '../components/CTABanner';
 import { Seo } from '../components/ui/Seo';
 import { assetUrl } from '../components/ui/asset';
 import { breadcrumbLd } from '../components/ui/jsonld';
+import seo from '../content/data/seo.json';
 
 // The four principles already exist in site.whyChooseUs — we re-use them
 // here as "approach to care" rather than re-writing new copy.
@@ -21,8 +22,8 @@ export const AboutPage: React.FC = () => {
   return (
     <>
       <Seo
-        title="About Dr. Sameera K · General & Laparoscopic Surgeon"
-        description="Dr. Sameera K — MBBS, MS (General Surgery), FMAS, FISCP. A fellowship-trained general, laparoscopic and laser surgeon in Kothapet, Hyderabad, with unhurried, private consultations."
+        title={seo.about.title}
+        description={seo.about.description}
         path="/about"
         type="profile"
         jsonLd={breadcrumbLd([{ label: 'Home', path: '/' }, { label: 'About Dr. Sameera K' }])}

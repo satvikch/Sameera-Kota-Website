@@ -1,0 +1,42 @@
+name: CMS review gate
+
+# When the CMS commits edits to the `content` branch, ensure an open pull
+# request from `content` → `main` exists, so a human reviews the changes
+# (especially clinical / procedure copy) before they publish. Merging that PR
+# is what deploys — the deploy workflow runs on push to `main`. Pushing to the
+# `content` branch never deploys on its own.
+#
+# One-time requirements (see CMS.md):
+#   • A long-lived `content` branch that Pages CMS is pointed at.
+#   • Settings → Actions → General → Workflow permissions:
+#       – "Read and write permissions"
+#       – ✅ "Allow GitHub Actions to create and approve pull requests"
+#   • Merge these PRs with a MERGE COMMIT (not squash) so `content` stays in
+#     sync with `main` automatically.
+
+on:
+  push:
+    branches: [content]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  open-review-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open or update the review PR (content → main)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          open=$(gh pr list --repo "$REPO" --head content --base main --state open --json number --jq 'length')
+          if [ "$open" -eq 0 ]; then
+            gh pr create --repo "$REPO" --base main --head content \
+              --title "Content update — review before publishing" \
+              --body $'CMS edits from the **content** branch.\n\nReview the diff — especially any **procedure / clinical copy** (recovery times, risks, candidacy) — then **Merge** to publish. Merging deploys automatically.\n\n⚠️ Use **Create a merge commit** (not squash) so the content branch stays in sync with main.'
+            echo "Opened a new review PR."
+          else
+            echo "A review PR is already open; the new commits were added to it."
+          fi

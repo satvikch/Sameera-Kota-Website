@@ -1,0 +1,189 @@
+# Pages CMS config — https://pagescms.org
+#
+# Lets a non-technical owner edit site content through a form UI. Editors log in
+# at https://app.pagescms.org with a GitHub account that has write access to
+# this repo and authorise the Pages CMS GitHub app on it; this file defines what
+# they can change. Saving writes JSON back to content/data/*.json. This file
+# does not affect the site build itself.
+#
+# REVIEW GATE (see CMS.md): point Pages CMS at the `content` branch, NOT main.
+# Saving then commits to `content`; the .github/workflows/cms-review.yml Action
+# opens a pull request to main for you to review and approve. Merging that PR is
+# what publishes (deploys). Editing on `content` never deploys on its own — so
+# clinical / procedure copy is always reviewed before it goes live.
+
+content:
+  - name: practice
+    label: Practice details (contact, hours, links)
+    type: file
+    path: content/data/practice.json
+    fields:
+      - { name: clinicName, label: Clinic / hospital name, type: string }
+      - { name: addressLine1, label: Address line 1, type: string }
+      - { name: addressLine2, label: Address line 2, type: string }
+      - { name: city, label: City, type: string }
+      - { name: state, label: State, type: string }
+      - { name: pincode, label: PIN code, type: string }
+      - { name: phone, label: "Phone — dial format (e.g. +918125205698)", type: string }
+      - { name: phoneDisplay, label: Phone — display format, type: string }
+      - { name: whatsapp, label: "WhatsApp — digits only with country code", type: string }
+      - { name: whatsappDisplay, label: WhatsApp — display format, type: string }
+      - { name: emergencyPhone, label: Emergency phone — dial format, type: string }
+      - { name: emergencyPhoneDisplay, label: Emergency phone — display, type: string }
+      - { name: email, label: Email, type: string }
+      - name: hoursGrouped
+        label: Consulting hours
+        type: object
+        list: true
+        fields:
+          - { name: days, label: Days, type: string }
+          - { name: time, label: Time, type: string }
+      - { name: mapEmbedUrl, label: Map embed URL, type: string }
+      - { name: mapDirectionsUrl, label: Directions URL, type: string }
+      - { name: googleMapsUrl, label: Google Maps listing URL, type: string }
+      - { name: reviewsUrl, label: Google reviews URL, type: string }
+      - { name: googleRating, label: "Google rating (e.g. 5.0)", type: string }
+      - { name: googleReviewCount, label: "Google review count (e.g. 63)", type: string }
+      - name: socials
+        label: Social links
+        type: object
+        fields:
+          - { name: instagram, label: Instagram URL, type: string }
+          - { name: facebook, label: Facebook URL, type: string }
+          - { name: googleMaps, label: Google Maps URL, type: string }
+
+  - name: testimonials
+    label: Patient reviews (Google)
+    type: file
+    path: content/data/testimonials.json
+    fields:
+      - name: items
+        label: Reviews
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "Unique id (e.g. g-raji)", type: string }
+          - { name: name, label: Reviewer name, type: string }
+          - { name: procedure, label: Procedure / context, type: string }
+          - { name: text, label: Review text, type: text }
+          - { name: rating, label: "Rating (1–5)", type: number, options: { min: 1, max: 5, step: 1 } }
+          - { name: dateLabel, label: "Date label (e.g. March 2026)", type: string }
+          - { name: source, label: Source, type: select, options: { values: [Google] } }
+
+  - name: faqs
+    label: FAQs
+    type: file
+    path: content/data/faqs.json
+    fields:
+      - name: items
+        label: Questions
+        type: object
+        list: true
+        fields:
+          - { name: q, label: Question, type: string }
+          - { name: a, label: Answer, type: text }
+          - name: category
+            label: Category
+            type: select
+            options:
+              values: [General, Before surgery, After surgery, Payment, Emergency]
+
+  # ⚠️  Procedure copy is clinical (YMYL). Edits go LIVE on save. Have Dr. Sameera
+  #     sign off any medical wording before publishing — ideally via the review-
+  #     gate (edit on a branch → approve → merge) rather than committing to main.
+  #     `slug` is the page URL: changing it changes the address and breaks links.
+  - name: procedures
+    label: Procedures (clinical — sign off before publishing)
+    type: file
+    path: content/data/procedures.json
+    fields:
+      - name: items
+        label: Procedures
+        type: object
+        list: true
+        fields:
+          - { name: slug, label: "URL slug (changing it changes the page URL!)", type: string }
+          - { name: title, label: Title, type: string }
+          - name: category
+            label: Category
+            type: select
+            options:
+              values: [Proctology, Laparoscopy, Emergency, "Women's Surgery", Vascular]
+          - name: icon
+            label: Icon
+            type: select
+            options:
+              values: [Activity, Droplets, Footprints, HeartHandshake, Shield, Stethoscope, Zap]
+          - { name: imageUrl, label: Image URL, type: string }
+          - { name: imageAlt, label: Image alt text, type: string }
+          - { name: imageCredit, label: Image credit / attribution, type: string }
+          - { name: summary, label: Summary, type: text }
+          - { name: bullets, label: Key bullets, type: string, list: true }
+          - { name: disclaimer, label: Disclaimer, type: text }
+          - { name: candidates, label: Who it is for, type: text }
+          - { name: procedureOverview, label: Procedure overview, type: text }
+          - { name: downtime, label: Downtime, type: text }
+          - name: detailed
+            label: Detailed content
+            type: object
+            fields:
+              - { name: overview, label: Overview paragraphs, type: text, list: true }
+              - { name: howItWorks, label: How it works, type: text }
+              - { name: symptoms, label: Symptoms (optional), type: string, list: true }
+              - { name: diagnosis, label: Diagnosis (optional), type: text }
+              - { name: benefits, label: Benefits, type: string, list: true }
+              - { name: honestRisks, label: Honest risks, type: text }
+              - name: sessionInfo
+                label: Session info
+                type: object
+                fields:
+                  - { name: duration, label: Theatre time, type: string }
+                  - { name: stay, label: Hospital stay, type: string }
+                  - { name: recoveryAtHome, label: Rest at home, type: string }
+                  - { name: returnToWork, label: Back to work, type: string }
+                  - { name: resultsVisibleIn, label: Results visible in, type: string }
+              - { name: preCare, label: Before surgery (prep), type: string, list: true }
+              - { name: postCare, label: After surgery (aftercare), type: string, list: true }
+              - name: faqs
+                label: Procedure FAQs
+                type: object
+                list: true
+                fields:
+                  - { name: question, label: Question, type: string }
+                  - { name: answer, label: Answer, type: text }
+
+  - name: seo
+    label: Page SEO (titles & descriptions)
+    type: file
+    path: content/data/seo.json
+    fields:
+      - name: home
+        label: Home page
+        type: object
+        fields:
+          - { name: title, label: Title tag, type: string }
+          - { name: description, label: Meta description, type: text }
+      - name: about
+        label: About page
+        type: object
+        fields:
+          - { name: title, label: Title tag, type: string }
+          - { name: description, label: Meta description, type: text }
+      - name: procedures
+        label: Procedures page
+        type: object
+        fields:
+          - { name: title, label: Title tag, type: string }
+          - { name: description, label: Meta description, type: text }
+      - name: results
+        label: Results page
+        type: object
+        fields:
+          - { name: title, label: Title tag, type: string }
+          - { name: description, label: Meta description, type: text }
+      - name: contact
+        label: Contact page
+        type: object
+        fields:
+          - { name: title, label: Title tag, type: string }
+          - { name: description, label: Meta description, type: text }

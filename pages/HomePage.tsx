@@ -10,13 +10,14 @@ import { CTABanner } from '../components/CTABanner';
 import { Seo } from '../components/ui/Seo';
 import { faqPageLd } from '../components/ui/jsonld';
 import { site } from '../content/site';
+import seo from '../content/data/seo.json';
 
 export const HomePage: React.FC = () => {
   return (
     <>
       <Seo
-        title="Dr. Sameera K · Laparoscopic & Laser Surgeon, Kothapet Hyderabad"
-        description="Female general, laparoscopic and laser surgeon in Kothapet, Hyderabad. Minimally invasive care for hernia, gallstones, appendicitis, piles, thyroid and breast. Book a consultation."
+        title={seo.home.title}
+        description={seo.home.description}
         path="/"
         jsonLd={faqPageLd(site.faq)}
       />
