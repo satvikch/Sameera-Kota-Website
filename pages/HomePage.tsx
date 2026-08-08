@@ -1,5 +1,6 @@
 import React from 'react';
 import { Hero } from '../components/HeroSplit';
+import { ServicesBridge } from '../components/ServicesBridge';
 import { FeaturedProcedures } from '../components/ProceduresBentoGrid';
 import { AboutDoctor } from '../components/AboutDoctor';
 import { WhyChooseUs } from '../components/WhyChooseUs';
@@ -22,6 +23,7 @@ export const HomePage: React.FC = () => {
         jsonLd={faqPageLd(site.faq)}
       />
       <Hero />
+      <ServicesBridge />
       <AboutDoctor />
       <FeaturedProcedures limit={5} />
       <WhyChooseUs />

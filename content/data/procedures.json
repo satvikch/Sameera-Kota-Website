@@ -3,7 +3,7 @@
     {
       "slug": "laser-proctology",
       "title": "Laser treatment for piles, fissures & fistula",
-      "category": "Proctology",
+      "category": "Piles & fistula",
       "icon": "Zap",
       "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Internal_and_external_hemorrhoids.png?width=1200",
       "imageAlt": "Diagram of internal and external haemorrhoids in the anal canal",
@@ -71,7 +71,7 @@
     {
       "slug": "hernia-repair",
       "title": "Laparoscopic hernia repair",
-      "category": "Laparoscopy",
+      "category": "Hernia",
       "icon": "Shield",
       "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Blausen_0560_InguinalHernia.png?width=1200",
       "imageAlt": "Diagram of an inguinal hernia",
@@ -139,7 +139,7 @@
     {
       "slug": "gallbladder",
       "title": "Gallbladder surgery for gallstones",
-      "category": "Laparoscopy",
+      "category": "Gallstones",
       "icon": "Activity",
       "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Biliary_system_multilingual.svg?width=1200",
       "imageAlt": "Diagram of the gallbladder and biliary system",
@@ -206,7 +206,7 @@
     {
       "slug": "appendicectomy",
       "title": "Appendix removal",
-      "category": "Emergency",
+      "category": "Appendix",
       "icon": "Stethoscope",
       "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Stomach_colon_rectum_diagram-en.svg?width=1200",
       "imageAlt": "Diagram showing the appendix within the digestive tract",
@@ -271,7 +271,7 @@
     {
       "slug": "thyroid-breast",
       "title": "Thyroid & breast surgery",
-      "category": "Women's Surgery",
+      "category": "Breast & thyroid",
       "icon": "HeartHandshake",
       "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Illu08_thyroid.jpg?width=1200",
       "imageAlt": "Diagram of the thyroid gland",
@@ -338,7 +338,7 @@
     {
       "slug": "diabetic-foot",
       "title": "Diabetic foot surgery",
-      "category": "Emergency",
+      "category": "Diabetic foot",
       "icon": "Footprints",
       "imageUrl": "/diabetic-foot.png",
       "imageAlt": "Diabetic foot — diagram of reduced blood flow, nerve damage, ulcers, callus and skin changes",
@@ -413,7 +413,7 @@
     {
       "slug": "soft-tissue",
       "title": "Skin & soft-tissue abscess",
-      "category": "Emergency",
+      "category": "Abscess",
       "icon": "Droplets",
       "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Blausen_0007_Abscess.png?width=1200",
       "imageAlt": "Cross-section diagram of a skin abscess",
@@ -486,7 +486,7 @@
     {
       "slug": "varicose-veins",
       "title": "Laser treatment for varicose veins (EVLA)",
-      "category": "Vascular",
+      "category": "Varicose veins",
       "icon": "Zap",
       "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Blausen_0891_VaricoseVein.png?width=1200",
       "imageAlt": "Diagram comparing a healthy vein and a varicose vein",

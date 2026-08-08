@@ -8,7 +8,7 @@ import { site } from '../content/site';
 export const EmergencyBanner: React.FC = () => {
   const { emergencyPhone, emergencyPhoneDisplay } = site.doctor.practice;
   return (
-    <div className="relative z-40 bg-paper-200 border-b border-paper-300">
+    <div className="relative z-40 bg-transparent">
       <div className="atlas-container flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2 text-[11px] md:text-xs">
         <span className="inline-flex items-center gap-3 font-mono tracking-[0.18em] uppercase text-ink-700">
           <span className="inline-block w-2 h-2 bg-signal rounded-full" aria-hidden="true" />

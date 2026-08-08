@@ -75,9 +75,9 @@ export const AboutPage: React.FC = () => {
                   ) : (
                     <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
                       <svg viewBox="0 0 400 500" className="w-full h-full">
-                        <rect width="400" height="500" fill="#FFF1F4" />
-                        <line x1="60" y1="120" x2="340" y2="120" stroke="#F38BA1" strokeWidth="0.5" />
-                        <line x1="60" y1="380" x2="340" y2="380" stroke="#F38BA1" strokeWidth="0.5" />
+                        <rect width="400" height="500" fill="#EEF4F0" />
+                        <line x1="60" y1="120" x2="340" y2="120" stroke="#79B199" strokeWidth="0.5" />
+                        <line x1="60" y1="380" x2="340" y2="380" stroke="#79B199" strokeWidth="0.5" />
                         <text
                           x="200"
                           y="290"
@@ -85,7 +85,7 @@ export const AboutPage: React.FC = () => {
                           fontFamily="Bricolage Grotesque, sans-serif"
                           fontSize="210"
                           fontWeight="500"
-                          fill="#1F1418"
+                          fill="#182420"
                           letterSpacing="-8"
                         >
                           SK

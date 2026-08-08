@@ -25,7 +25,7 @@ export const NotFoundPage: React.FC = () => {
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
             to="/"
-            className="inline-flex items-center gap-3 bg-rose-500 text-paper-100 h-12 px-7 rounded-full shadow-[0_6px_16px_-8px_rgba(192,62,100,0.4)] text-sm tracking-tight hover:bg-rose-600 transition-colors"
+            className="inline-flex items-center gap-3 bg-rose-500 text-paper-100 h-12 px-7 rounded-full shadow-[0_6px_16px_-8px_rgba(33,90,72,0.4)] text-sm tracking-tight hover:bg-rose-600 transition-colors"
           >
             <ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true" />
             Home
