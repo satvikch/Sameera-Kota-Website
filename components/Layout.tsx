@@ -3,7 +3,6 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { useReducedMotion } from 'framer-motion';
 import Lenis from 'lenis';
 import { HeaderSticky } from './HeaderSticky';
-import { EmergencyBanner } from './EmergencyBannerSticky';
 import { MobileStickyCTA } from './MobileStickyCTA';
 import { Footer } from './Footer';
 import { PetalWash } from './PetalWash';
@@ -83,7 +82,10 @@ export const Layout: React.FC = () => {
   }, [pathname]);
 
   return (
-    <div className="min-h-screen flex flex-col text-ink-900 relative">
+    <div
+      className="min-h-screen flex flex-col text-ink-900 relative"
+      style={{ background: 'linear-gradient(180deg, #ECF4EF 0%, #E6F1EB 45%, #EDF4EF 100%)' }}
+    >
       <PetalWash />
       {/* Global entity @graph (WebSite + MedicalClinic + Physician), sourced
           from content/data/practice.json via siteGraphLd() so it never drifts
@@ -98,7 +100,6 @@ export const Layout: React.FC = () => {
       >
         Skip to content
       </a>
-      <EmergencyBanner />
       <HeaderSticky />
       <main
         id="main"

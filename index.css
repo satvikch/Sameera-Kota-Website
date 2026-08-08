@@ -7,34 +7,38 @@
    ──────────────────────────────────────────────────────────── */
 
 :root {
-  /* Petal Wash — paper & ink */
-  --paper-50:  #FDFBFA;
-  --paper-100: #FFFFFF;
-  --paper-200: #FBE8E5;
-  --paper-300: #EADFD9;
-  --paper-400: #C9B8B0;
-  --ink-300: #9C8590;
-  --ink-500: #6B5260;
-  --ink-700: #3A2730;
-  --ink-900: #1F1418;
-  /* Rose — feature pink */
-  --rose-50:  #FFF1F4;
-  --rose-100: #FFDCE3;
-  --rose-200: #FBB8C5;
-  --rose-300: #F38BA1;
-  --rose-400: #E36482;
-  --rose-500: #C94668;
-  --rose-600: #A4304F;
-  --rose-700: #7A2238;
-  --rose-800: #501623;
-  --rose-900: #2B0C13;
-  /* Peony — secondary wash */
-  --peony-50:  #F6EEFF;
-  --peony-100: #E9DAFB;
-  --peony-300: #B89BE0;
-  --peony-600: #6B4D9A;
-  /* Cream — fourth wash */
-  --cream-100: #FFF6E8;
+  /* Clinical Botanical — warm bone paper & charcoal-green ink */
+  --paper-50:  #FBF8F1;
+  --paper-100: #F4F1E6;
+  --paper-200: #EAE3D4;
+  --paper-300: #DBD2C1;
+  --paper-400: #BEB29C;
+  --ink-300: #949B92;
+  --ink-500: #5E675F;
+  --ink-700: #33413B;
+  --ink-900: #182420;
+  /* Botanical teal — clinical/surgical primary (retained --rose-* names so the
+     .atlas-* utilities and any legacy references flip to the grounding colour) */
+  --rose-50:  #EEF4F0;
+  --rose-100: #D6E8DD;
+  --rose-200: #ABD0BE;
+  --rose-300: #79B199;
+  --rose-400: #4C8E76;
+  --rose-500: #2B6F57;
+  --rose-600: #215A48;
+  --rose-700: #194435;
+  --rose-800: #123127;
+  --rose-900: #0C221A;
+  /* Brass — warm dignity accent */
+  --brass-400: #C2A468;
+  --brass-500: #A9855A;
+  --brass-600: #8A6C46;
+  /* Neutralised legacy washes */
+  --peony-50:  #EEF2F1;
+  --peony-100: #DBE4E1;
+  --peony-300: #9DB3AC;
+  --peony-600: #4B6B62;
+  --cream-100: #FBF3E4;
   /* Cherry emergency */
   --signal: #C2342B;
 }
@@ -102,17 +106,19 @@ p {
 
 /* Mono label used for figure captions, chapter marks, tabular data */
 .atlas-label {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
+  font-family: Commissioner, sans-serif;
+  font-weight: 600;
+  font-size: 0.74rem;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--ink-500);
 }
 
 .atlas-label-tight {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
+  font-family: Commissioner, sans-serif;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
 }
 
 /* Chapter mark — used before section titles. Italic Commissioner — softer than mono. */
@@ -129,11 +135,11 @@ p {
 
 /* Figure caption — used under diagrams, images */
 .atlas-figcap {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
+  font-family: Commissioner, sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.005em;
   color: var(--ink-500);
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 /* Margin note — italic serif-ish annotation pointing at body text */
@@ -167,8 +173,8 @@ p {
   display: inline-block;
   vertical-align: middle;
   width: 1.75rem;
-  height: 1px;
-  background-color: var(--rose-300);
+  height: 2px;
+  background-color: var(--brass-500);
   margin-right: 0.75rem;
 }
 
@@ -216,9 +222,10 @@ p {
 
 /* Page number style */
 .atlas-pagenum {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
+  font-family: Commissioner, sans-serif;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
   color: var(--ink-500);
 }
 
@@ -269,4 +276,13 @@ html.lenis body {
 
 @media print {
   .petal-wash { display: none; }
+}
+
+/* Hero operation-card connector-node pulse. */
+@keyframes nodePulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.28); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [style*="nodePulse"] { animation: none !important; }
 }

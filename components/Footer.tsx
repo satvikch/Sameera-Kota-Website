@@ -31,7 +31,7 @@ export const Footer: React.FC = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Dr. Sameera K on Google Maps"
-                    className="flex h-9 w-9 items-center justify-center border border-ink-900 text-ink-900 hover:bg-ink-900 hover:text-paper-100 transition-colors"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-ink-900 text-ink-900 hover:bg-ink-900 hover:text-paper-100 transition-colors"
                   >
                     <MapPin size={16} strokeWidth={1.5} aria-hidden="true" />
                   </a>
@@ -42,7 +42,7 @@ export const Footer: React.FC = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Dr. Sameera K on Instagram"
-                    className="flex h-9 w-9 items-center justify-center border border-ink-900 text-ink-900 hover:bg-ink-900 hover:text-paper-100 transition-colors"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-ink-900 text-ink-900 hover:bg-ink-900 hover:text-paper-100 transition-colors"
                   >
                     <Instagram size={16} strokeWidth={1.5} aria-hidden="true" />
                   </a>
@@ -53,7 +53,7 @@ export const Footer: React.FC = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Dr. Sameera K on Facebook"
-                    className="flex h-9 w-9 items-center justify-center border border-ink-900 text-ink-900 hover:bg-ink-900 hover:text-paper-100 transition-colors"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-ink-900 text-ink-900 hover:bg-ink-900 hover:text-paper-100 transition-colors"
                   >
                     <Facebook size={16} strokeWidth={1.5} aria-hidden="true" />
                   </a>
