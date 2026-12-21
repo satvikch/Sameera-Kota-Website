@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { site } from './content/site';
+import { loaderHtml } from './components/core/loader';
 
 // Deploy targets:
 //   production (default) — served from the apex domain (drsameerakota.com) at root.
@@ -55,13 +56,19 @@ function sitemapPlugin(): Plugin {
   };
 }
 
+// Write the opening screen into the page shell, from the same drawings the site uses.
+const helloPlugin = (): Plugin => ({
+  name: 'opening-screen',
+  transformIndexHtml: (html) => html.replace('<!--hello-->', loaderHtml),
+});
+
 export default defineConfig({
   base: isPreview ? '/Sameera-Kota-Website/' : '/',
   server: {
     port: 3000,
     host: '0.0.0.0',
   },
-  plugins: [react(), sitemapPlugin()],
+  plugins: [react(), helloPlugin(), sitemapPlugin()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, '.'),

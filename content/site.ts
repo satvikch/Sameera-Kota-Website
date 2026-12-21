@@ -39,15 +39,16 @@ export const site = {
       'Laser proctology',
       'Minimally invasive general surgery',
     ],
-    // Not listed on live site — needs confirmation.
-    experienceYears: '{{YEARS_OF_EXPERIENCE}}',
+    // As published on drsameerakota.com.
+    experienceYears: '15+',
+    specialistYears: '10+',
     regNumber: '{{TSMC-REGISTRATION-NUMBER}}',
     philosophy:
       'My work begins with listening. Before any surgical plan is offered, we take the time to understand what you are actually facing, explain it without jargon, and walk through the least invasive option that gives a durable result.',
     bio: [
       'Dr. Sameera K is a consultant general, laparoscopic and laser surgeon practising at Susheela Hospital, Kothapet, Hyderabad. She holds an MBBS, an MS in General Surgery, and fellowships in Minimal Access Surgery (FMAS) and the Indian Society for Colorectal Proctology (FISCP).',
-      'Her practice centres on minimally invasive care for the surgical problems adults most commonly face — hernia, gallstones, appendicitis, piles, thyroid and breast lumps, diabetic foot, and abscesses.',
-      'Many patients come specifically because they prefer a female surgeon for sensitive or intimate concerns; she treats that as a privilege, not a selling point. Consultations are unhurried and private. You leave with a clear, written plan.',
+      'Her practice centres on minimally invasive care for the surgical problems adults most commonly face: hernia, gallstones, appendicitis, piles, thyroid and breast lumps, diabetic foot, and abscesses.',
+      'Many patients come specifically because they prefer a female surgeon for sensitive or intimate concerns; she treats that as a privilege. Consultations are unhurried and private. You leave with a clear, written plan.',
     ],
     // Self-contained factual paragraph for AI/GEO entity extraction — the same
     // facts as `bio`, in one extractable block. Rendered high on the homepage.
@@ -96,14 +97,14 @@ export const site = {
       number: '01',
       title: 'A proper consultation first',
       description:
-        'A full examination and only the tests you need. If surgery isn’t necessary, we say so — and tell you what to do instead.',
+        'A full examination and only the tests you need. If surgery isn’t necessary, we say so and tell you what to do instead.',
       variant: 'featured',
     },
     {
       number: '02',
       title: 'Minimally invasive when we can',
       description:
-        'Laparoscopy for abdominal problems, diode laser for proctology, tiny incisions instead of long scars — shorter stays, less pain, quicker recovery.',
+        'Laparoscopy for abdominal problems, diode laser for proctology, tiny incisions instead of long scars, with shorter stays, less pain, quicker recovery.',
       variant: 'dark',
     },
     {
@@ -117,7 +118,7 @@ export const site = {
       number: '04',
       title: 'Honest answers about recovery',
       description:
-        'Before you consent, you’ll know the hospital stay, the rest you’ll need, and when you can return to work. No surprises after surgery.',
+        'Before you consent, you’ll know the hospital stay, the rest you’ll need, and when you can return to work.',
       variant: 'accent',
     },
   ],
@@ -137,7 +138,7 @@ export const site = {
     {
       number: '02',
       title: 'Tests, if needed',
-      shortDesc: 'Targeted imaging and blood work — only what is necessary to plan the surgery safely.',
+      shortDesc: 'Targeted imaging and blood work, only what is necessary to plan the surgery safely.',
       icon: 'ScanSearch',
       detail: {
         what: 'Ultrasound, endoscopy, MRI or blood investigations, only when they will change the plan. We reuse recent reports where we safely can.',
@@ -148,7 +149,7 @@ export const site = {
     {
       number: '03',
       title: 'Preparing for surgery',
-      shortDesc: 'Anaesthesia review, medical fitness, fasting and medication guidance — all in writing.',
+      shortDesc: 'Anaesthesia review, medical fitness, fasting and medication guidance, all in writing.',
       icon: 'ClipboardList',
       detail: {
         what: 'Anaesthesia clearance, optimisation of blood sugar or blood pressure if needed, and a written pre-op checklist.',
@@ -175,7 +176,7 @@ export const site = {
       detail: {
         what: 'Structured follow-up visits to check wound healing, bowel or bladder function, and return to normal activity.',
         expect: 'WhatsApp access for sensible post-op questions. Clear red-flag symptoms that mean you should come in sooner.',
-        outcome: 'Written discharge from care once the result is stable — usually four to six weeks after surgery.',
+        outcome: 'Written discharge from care once the result is stable, usually four to six weeks after surgery.',
       },
     },
   ],
@@ -189,11 +190,13 @@ export const site = {
     { id: 'inguinal',       name: 'Inguinal hernia', patientLanguage: 'Groin lump',                       description: 'Abdominal contents pushing through a weak area in the groin, producing a lump.',               procedureSlug: 'hernia-repair' },
     { id: 'umbilical',      name: 'Umbilical hernia',patientLanguage: 'Belly-button bulge',               description: 'A bulge at or near the navel, often after pregnancy or significant weight change.',           procedureSlug: 'hernia-repair' },
     { id: 'gallstones',     name: 'Gallstones',      patientLanguage: 'Gallstone pain after meals',       description: 'Stones in the gallbladder that cause pain, nausea or inflammation, often after fatty meals.', procedureSlug: 'gallbladder' },
-    { id: 'appendicitis',   name: 'Appendicitis',    patientLanguage: 'Sudden right-side abdominal pain', description: 'Inflammation of the appendix — a surgical emergency, usually needing prompt removal.',         procedureSlug: 'appendicectomy' },
+    { id: 'appendicitis',   name: 'Appendicitis',    patientLanguage: 'Sudden right-side abdominal pain', description: 'Inflammation of the appendix, a surgical emergency, usually needing prompt removal.',         procedureSlug: 'appendicectomy' },
     { id: 'thyroid-nodule', name: 'Thyroid nodule',  patientLanguage: 'Swelling in the neck',             description: 'A lump in the thyroid gland that needs examination, ultrasound and sometimes a biopsy.',       procedureSlug: 'thyroid-breast' },
     { id: 'breast-lump',    name: 'Breast lump',     patientLanguage: 'A new lump in the breast',         description: 'A discrete lump that needs clinical examination, imaging and often a tissue sample.',          procedureSlug: 'thyroid-breast' },
     { id: 'diabetic-foot',  name: 'Diabetic foot',   patientLanguage: 'Non-healing foot ulcer',           description: 'A foot ulcer or infection in a patient with diabetes, needing prompt surgical and medical care.', procedureSlug: 'diabetic-foot' },
     { id: 'abscess',        name: 'Soft-tissue abscess', patientLanguage: 'Painful red swelling',         description: 'A collection of pus under the skin needing surgical drainage to heal.',                         procedureSlug: 'soft-tissue' },
+    { id: 'lipoma',         name: 'Lipoma or cyst',  patientLanguage: 'Soft lump under the skin',         description: 'A fatty lump or a blocked, fluid-filled sac under the skin, usually harmless.',               procedureSlug: 'lipoma-cyst' },
+    { id: 'hydrocele',      name: 'Hydrocele',       patientLanguage: 'Swelling in the scrotum',          description: 'Fluid collecting around a testicle, making the scrotum swell.',                               procedureSlug: 'hydrocele' },
     { id: 'varicose',       name: 'Varicose veins',  patientLanguage: 'Bulging, aching leg veins',        description: 'Enlarged, twisted leg veins from faulty valves, causing aching, heaviness and swelling.',      procedureSlug: 'varicose-veins' },
   ],
 
@@ -201,23 +204,23 @@ export const site = {
     {
       title: 'Diode laser system',
       icon: 'Zap',
-      note: 'Targeted energy delivery for proctology — shrinks diseased tissue from within, preserving healthy anal lining.',
+      note: 'Targeted energy delivery for proctology, which shrinks diseased tissue from within, preserving healthy anal lining.',
       details:
         'A thin fibre delivers laser energy at wavelengths chosen to seal vessels and ablate diseased tissue while sparing the surrounding skin. Because no external incision is made for most piles cases, recovery is measurably less painful than the equivalent open surgery.',
     },
     {
       title: 'High-definition laparoscopy',
       icon: 'ScanSearch',
-      note: 'High-definition visualisation during abdominal surgery — allows precise dissection and safer identification of important structures.',
+      note: 'High-definition visualisation during abdominal surgery, which allows precise dissection and safer identification of important structures.',
       details:
         'Modern laparoscopic towers give high-detail imaging of tissue planes and vascular structures. Better visualisation means fewer surprises during dissection and a lower rate of accidental injury to neighbouring organs.',
     },
     {
-      title: 'Energy devices for bloodless dissection',
+      title: 'Energy devices that limit bleeding',
       icon: 'Activity',
-      note: 'Ultrasonic and advanced bipolar devices that cut and seal simultaneously — reducing blood loss and operating time.',
+      note: 'Ultrasonic and advanced bipolar devices that cut and seal simultaneously, reducing blood loss and operating time.',
       details:
-        'Energy devices safely seal vessels up to 7 mm, cut through well-vascularised tissue, and shorten operative time — which matters particularly for older patients and those with cardiac risk factors.',
+        'Energy devices safely seal vessels up to 7 mm, cut through well-vascularised tissue, and shorten operative time, which matters particularly for older patients and those with cardiac risk factors.',
     },
   ],
 
@@ -244,7 +247,7 @@ export const site = {
     {
       id: 'v-ntv-profile',
       youtubeId: 's4k4CYvJUvg',
-      title: 'Dr. Sameera Kota — general & laparoscopic surgeon',
+      title: 'Dr. Sameera Kota, general & laparoscopic surgeon',
       description:
         'A television feature introducing Dr. Sameera’s general, laparoscopic and laser surgical practice.',
       source: 'NTV Telugu',
@@ -295,7 +298,7 @@ export const site = {
     'privacy-policy': {
       title: 'Privacy Policy',
       metaDescription:
-        'How Dr. Sameera K’s website handles the limited personal information you choose to share, and your rights under India’s Digital Personal Data Protection Act, 2023.',
+        'How Dr. Sameera K’s website handles the few personal details you choose to share, and your rights under India’s data protection law (DPDP Act, 2023).',
       lastUpdated: 'June 2026',
       intro:
         'This policy explains what limited personal information this website handles, how it is used, and your rights under India’s Digital Personal Data Protection Act, 2023 (the DPDP Act).',
@@ -346,7 +349,7 @@ export const site = {
         {
           heading: 'Grievance contact',
           body: [
-            'For any privacy question or request, email drsameerakota@gmail.com or call +91 81252 05698. Susheela Hospital, 11-12-147, Road No. 3, SRK Puram, Kothapet, Hyderabad, Telangana.',
+            'For any privacy question or request, email drsameerakota64@gmail.com or call +91 81252 05698. Susheela Hospital, 11-12-149, Road No. 3, SRK Puram, Kothapet, Hyderabad, Telangana.',
           ],
         },
       ],
@@ -354,7 +357,7 @@ export const site = {
     'medical-disclaimer': {
       title: 'Medical Disclaimer',
       metaDescription:
-        'The information on Dr. Sameera K’s website is for general education only and is not a substitute for a consultation, diagnosis, or treatment by a qualified doctor.',
+        'Information on Dr. Sameera K’s website is for general education. It does not replace a consultation, diagnosis or treatment by a qualified doctor.',
       lastUpdated: 'June 2026',
       intro:
         'Please read this disclaimer carefully before relying on any information on this website.',
@@ -394,7 +397,7 @@ export const site = {
     'editorial-policy': {
       title: 'Editorial Policy',
       metaDescription:
-        'How the medical information on Dr. Sameera K’s website is written, clinically reviewed, kept original, and updated — with no sponsored or paid content.',
+        'How the medical information on Dr. Sameera K’s website is written, clinically reviewed, kept original, and updated, with no sponsored or paid content.',
       lastUpdated: 'June 2026',
       intro:
         'How the medical information on this website is written, reviewed, and kept current.',
@@ -408,7 +411,7 @@ export const site = {
         {
           heading: 'How it is written',
           body: [
-            'Content is written in plain language from clinical knowledge and established surgical practice. We aim to explain conditions and procedures honestly — including their risks — and we avoid promising specific outcomes or cures.',
+            'Content is written in plain language from clinical knowledge and established surgical practice. We aim to explain conditions and procedures honestly, including their risks, and we avoid promising specific outcomes or cures.',
           ],
         },
         {

@@ -55,6 +55,9 @@ URL never competes with the real site in Google.
    `drsameerakota.com`, point the registrar’s DNS (apex `A` records to GitHub’s IPs, or `www`
    `CNAME`), and enable “Enforce HTTPS”. *(Only do this once you actually control the domain — the
    current preview repo must NOT claim `drsameerakota.com`.)*
+   `public/_headers` sets basic security and caching headers on Cloudflare Pages and Netlify; on any
+   other host, set the same ones in its own settings. After launch, submit `/sitemap.xml` in Google
+   Search Console. The previous live site was a single page, so no redirects are needed.
 5. The canonical/OG/schema/sitemap origin is fixed to `https://drsameerakota.com` in
    `components/ui/seoConfig.ts` (`SITE_ORIGIN`) and `vite.config.ts`. If the final domain differs,
    change it in **both** places.

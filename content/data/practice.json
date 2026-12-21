@@ -1,30 +1,30 @@
 {
   "clinicName": "Susheela Hospital",
-  "addressLine1": "11-12-147, Road No. 3",
-  "addressLine2": "SRK Puram, Kothapet",
+  "addressLine1": "Ground Floor, 11-12-149, Road No. 3",
+  "addressLine2": "SRK Puram, Kothapet, L.B. Nagar",
   "city": "Hyderabad",
   "state": "Telangana",
-  "pincode": "500035",
+  "pincode": "500102",
   "phone": "+918125205698",
   "phoneDisplay": "+91 81252 05698",
   "whatsapp": "918125205698",
   "whatsappDisplay": "+91 81252 05698",
   "emergencyPhone": "+918125205698",
   "emergencyPhoneDisplay": "+91 81252 05698",
-  "email": "drsameerakota@gmail.com",
+  "email": "drsameerakota64@gmail.com",
   "hoursGrouped": [
-    { "days": "Mon – Sat", "time": "10:00 AM – 4:00 PM" },
+    { "days": "Mon – Sat", "time": "10:00 AM – 8:00 PM" },
     { "days": "Sunday", "time": "By appointment" }
   ],
   "mapEmbedUrl": "https://www.google.com/maps?q=Susheela+Hospital+SRK+Puram+Kothapet+Hyderabad&output=embed",
-  "mapDirectionsUrl": "https://maps.app.goo.gl/kDN6jZzNM1M8Lqwf6",
+  "mapDirectionsUrl": "https://maps.app.goo.gl/kCEQNU6BxG7TM28ZA",
   "googleMapsUrl": "https://www.google.com/maps?cid=13795977123586586427",
   "reviewsUrl": "https://www.google.com/maps/place/Dr.+Sameera+Kota+%7C+Best+Female+General,+Laser+%26+Advanced+Laparoscopic+Surgeon+in+Hyderabad/@17.3678384,78.5496324,17z/data=!4m8!3m7!1s0x3bcb99b90aa79225:0xbf75281984cb373b!8m2!3d17.3678384!4d78.5496324!9m1!1b1!16s%2Fg%2F11xcrrm858",
   "googleRating": "5.0",
   "googleReviewCount": "63",
   "socials": {
-    "instagram": "https://www.instagram.com/drsameera.genralsurgeon/",
-    "facebook": "https://www.facebook.com/profile.php?id=61575129399475",
+    "instagram": "https://www.instagram.com/drsameera.generalsurgeon/",
+    "facebook": "https://www.facebook.com/dr.sameerakota.generalsurgeon",
     "googleMaps": "https://www.google.com/maps?cid=13795977123586586427"
   }
 }

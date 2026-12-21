@@ -19,9 +19,9 @@ This document lists every content claim and placeholder on the site that carries
 | Name | Dr. Sameera K |
 | Qualifications | MBBS, MS (General Surgery), FMAS, FISCP |
 | Clinic | Susheela Hospital |
-| Address line | 11-12-147, Road No. 3, SRK Puram, Kothapet, Hyderabad |
+| Address line | Ground Floor, 11-12-149, Road No. 3, SRK Puram, Kothapet, L.B. Nagar, Hyderabad 500102 |
 | Phone | +91 81252 05698 |
-| Email | drsameerakota@gmail.com |
+| Email | drsameerakota64@gmail.com |
 | Instagram | https://www.instagram.com/drsameera.genralsurgeon/ |
 | Facebook | https://www.facebook.com/profile.php?id=61575129399475 |
 | Google Maps | https://maps.app.goo.gl/kDN6jZzNM1M8Lqwf6 |

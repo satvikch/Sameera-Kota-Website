@@ -66,6 +66,7 @@ content:
           - { name: name, label: Reviewer name, type: string }
           - { name: procedure, label: Procedure / context, type: string }
           - { name: text, label: Review text, type: text }
+          - { name: mark, label: "Phrase to highlight (copy it exactly from the review)", type: string }
           - { name: rating, label: "Rating (1–5)", type: number, options: { min: 1, max: 5, step: 1 } }
           - { name: dateLabel, label: "Date label (e.g. March 2026)", type: string }
           - { name: source, label: Source, type: select, options: { values: [Google] } }
@@ -114,6 +115,8 @@ content:
             type: select
             options:
               values: [Activity, Droplets, Footprints, HeartHandshake, Shield, Stethoscope, Zap]
+          - { name: seoTitle, label: "Search title (optional, up to 60 characters)", type: string }
+          - { name: seoDescription, label: "Search description (120 to 155 characters)", type: text }
           - { name: imageUrl, label: Image URL, type: string }
           - { name: imageAlt, label: Image alt text, type: string }
           - { name: imageCredit, label: Image credit / attribution, type: string }

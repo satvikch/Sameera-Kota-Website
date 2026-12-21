@@ -23,7 +23,7 @@ export const VideoEmbed: React.FC<VideoEmbedProps> = ({ youtubeId, title, classN
   const thumb = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
 
   return (
-    <div className={cn('relative aspect-video overflow-hidden bg-ink-900', className)}>
+    <div className={cn('relative aspect-video overflow-hidden rounded-[1.75rem] bg-tint', className)}>
       {active ? (
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`}
@@ -38,7 +38,7 @@ export const VideoEmbed: React.FC<VideoEmbedProps> = ({ youtubeId, title, classN
           type="button"
           onClick={() => setActive(true)}
           aria-label={`Play video: ${title}`}
-          className="group absolute inset-0 h-full w-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper-100"
+          className="group absolute inset-0 h-full w-full cursor-pointer "
         >
           <img
             src={thumb}
@@ -47,15 +47,15 @@ export const VideoEmbed: React.FC<VideoEmbedProps> = ({ youtubeId, title, classN
             loading="lazy"
             width={480}
             height={360}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            className="h-full w-full object-cover"
           />
           {/* Dim + play badge */}
           <span
             aria-hidden="true"
-            className="absolute inset-0 flex items-center justify-center bg-ink-900/25 transition-colors group-hover:bg-ink-900/15"
+            className="absolute inset-0 flex items-center justify-center "
           >
-            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-rose-500 text-paper-50 shadow-lg transition-transform duration-300 group-hover:scale-110">
-              <Play size={26} strokeWidth={1.5} className="ml-0.5 fill-paper-50" />
+            <span className="flex h-20 w-20 items-center justify-center rounded-full bg-paper text-deep transition-colors duration-200 group-hover:bg-tint">
+              <Play size={26} strokeWidth={1.5} className="ml-0.5 fill-current" />
             </span>
           </span>
         </button>

@@ -1,101 +1,55 @@
 import React from 'react';
-import { Lock, Camera, HeartHandshake } from 'lucide-react';
-import { SectionHeading } from '../components/ui/SectionHeading';
-import { Reveal } from '../components/ui/Reveal';
-import { CTABanner } from '../components/CTABanner';
+import { site } from '../content/site';
+import { Fan } from '../components/core/Frame';
+import { Marked } from '../components/core/Marked';
+import { Count } from '../components/core/Roll';
+import { PageHead } from '../components/core/PageHead';
+import { Pen, Rise } from '../components/core/Type';
+import { Reveal } from '../components/core/Reveal';
 import { Seo } from '../components/ui/Seo';
+import { VideoEmbed } from '../components/ui/VideoEmbed';
 import { breadcrumbLd } from '../components/ui/jsonld';
 import seo from '../content/data/seo.json';
 
-const NOTES = [
+const { practice } = site.doctor;
+
+const CARDS = [
   {
-    icon: Lock,
-    term: '01 · Consent first',
-    body:
-      'We will not publish a before-and-after photo without written consent specifying where it may appear. Most of our patients — particularly in proctology and breast surgery — prefer not to share, and that is a choice we respect.',
+    key: 'rating', className: 'pop', caption: 'Read them on Google', to: practice.reviewsUrl,
+    face: <span><span className="block text-[clamp(4.6rem,8vw,7.4rem)] leading-none"><Count now className="big">{practice.googleRating}</Count></span><span className="stars block" aria-hidden="true">{[0, 1, 2, 3, 4].map((n) => <span key={n} style={{ '--n': n } as React.CSSProperties}>★</span>)}</span><span className="mt-1 block font-medium"><Count now>{practice.googleReviewCount}</Count> Google reviews</span></span>,
   },
-  {
-    icon: Camera,
-    term: '02 · Clinical photography',
-    body:
-      'For visible procedures — scars from laparoscopic or thyroid work, wound healing over time — we maintain a private, anonymised image library. Relevant plates are shown during consultation, on paper, not here.',
-  },
-  {
-    icon: HeartHandshake,
-    term: '03 · Publication threshold',
-    body:
-      'A public plate of results is only meaningful once the consented image set is wide enough to represent actual variation in outcomes. Small samples make before-and-afters misleading. Until that threshold, this page stays as it is.',
-  },
+  ...site.testimonials.map((r) => ({
+    key: r.id, caption: r.name,
+    face: <span className="say-c"><span className="q" aria-hidden="true">“</span><span className="h3 block">{r.mark ? `…${r.mark}…` : r.procedure}</span><span className="mt-3 block text-base">{r.procedure}</span></span>,
+  })),
 ];
 
-export const ResultsPage: React.FC = () => {
-  return (
-    <>
-      <Seo
-        title={seo.results.title}
-        description={seo.results.description}
-        path="/results"
-        jsonLd={breadcrumbLd([{ label: 'Home', path: '/' }, { label: 'Results' }])}
-      />
-      <section className="atlas-section bg-paper-100">
-        <div className="atlas-container">
-          <Reveal>
-            <SectionHeading
-              as="h1"
-              chapter="Results"
-              title={
-                <>
-                  Outcomes we'll share <span className="text-rose-600">when it is right to</span>.
-                </>
-              }
-              lede="A public gallery of before-and-after surgical results is coming — but only once we have a consented, representative set of photographs."
-            />
+export const ResultsPage: React.FC = () => (
+  <>
+    <Seo title={seo.results.title} description={seo.results.description} path="/results" jsonLd={breadcrumbLd([{ label: 'Home', path: '/' }, { label: 'Reviews' }])} />
+    <PageHead trail={[{ label: 'Home', to: '/' }, { label: 'Reviews' }]} title={<>Don’t take <em><Pen>our word</Pen></em> for it</>} lede={`Patients rate her ${practice.googleRating} out of 5 across ${practice.googleReviewCount} Google reviews. Here are a few of them.`} side={<Fan label="Rating and reviews, one card each" cards={CARDS} />}>
+      <a href={practice.reviewsUrl} target="_blank" rel="noopener noreferrer" className="btn mt-8">Read them on Google</a>
+    </PageHead>
+    <section className="wrap pb-[clamp(5rem,10vw,9.5rem)]" aria-label="Patient reviews">
+      <ul className="gap-4 md:columns-2 xl:columns-3">
+        {site.testimonials.map((r, i) => (
+          <Reveal as="li" key={r.id} index={i % 3} className={`mb-4 break-inside-avoid rounded-[1.75rem] p-8 ${i % 3 === 1 ? 'bg-pop on-pop' : 'bg-tint'}`}>
+            <blockquote className="h2 !text-[1.6rem] !leading-[1.22]"><Marked text={r.text} mark={r.mark} line={i % 2 === 1} /></blockquote>
+            <p className="mt-6"><strong className="font-semibold">{r.name}</strong><br />{r.procedure}, {r.dateLabel}</p>
           </Reveal>
-
-          <Reveal delay={0.08}>
-            <dl className="mt-14 border-y-2 border-ink-900 divide-y divide-paper-300">
-              {NOTES.map((n) => {
-                const Icon = n.icon;
-                return (
-                  <div key={n.term} className="grid md:grid-cols-[10rem_1fr] gap-x-8 gap-y-3 px-6 py-8">
-                    <dt className="flex items-baseline gap-3 font-mono text-xs tracking-[0.1em] uppercase text-ink-500">
-                      <Icon size={14} strokeWidth={1.5} aria-hidden="true" />
-                      {n.term}
-                    </dt>
-                    <dd className="text-ink-900 leading-relaxed max-w-prose">{n.body}</dd>
-                  </div>
-                );
-              })}
-            </dl>
-          </Reveal>
-
-          <Reveal delay={0.2}>
-            <div className="mt-14 atlas-plate bg-paper-50 relative">
-              <div className="aspect-[16/7] flex items-center justify-center text-center px-10">
-                <div>
-                  <p className="atlas-label mb-4">Gallery — coming soon</p>
-                  <p className="atlas-display text-3xl md:text-4xl text-ink-700 leading-tight max-w-[28ch] mx-auto">
-                    Before-and-after sliders will go here, once the image set is ready.
-                  </p>
-                </div>
-              </div>
-              <div className="border-t border-paper-300 px-5 py-3">
-                <p className="atlas-figcap">Reserved for consented patient photographs.</p>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <CTABanner
-        chapter="Ask us directly"
-        heading={
-          <>
-            Want to know what the outcome might look like <span className="text-rose-300">for you?</span>
-          </>
-        }
-        body="Relevant anonymised, consented photographs are reviewed privately during your consultation."
-      />
-    </>
-  );
-};
+        ))}
+      </ul>
+      <p className="mt-4 text-soft">Their words, our highlighter.</p>
+    </section>
+    <section className="sec" style={{ background: 'var(--w)' }} aria-labelledby="tv-h">
+      <div className="wrap">
+        <Rise id="tv-h" className="h1 mb-12">As seen on <em>your TV</em></Rise>
+        <ul className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+          {site.videos.map((v, i) => (
+            <Reveal as="li" key={v.id} index={i % 3}><VideoEmbed youtubeId={v.youtubeId} title={v.title} /><h3 className="h3 mt-5">{v.title}</h3><p className="mt-2 text-soft">{v.description}</p><p className="mt-2 text-base text-soft">{v.source}, in Telugu</p></Reveal>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </>
+);

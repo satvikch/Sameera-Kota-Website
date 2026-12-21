@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="10" fill="#FAF5ED"/>
-  <rect x="8" y="8" width="48" height="48" rx="2" fill="none" stroke="#171410" stroke-width="1.5"/>
-  <path d="M20 44 L20 20 L44 20" fill="none" stroke="#171410" stroke-width="2.5" stroke-linecap="square"/>
-  <circle cx="44" cy="44" r="6" fill="#D37650"/>
-  <text x="26" y="40" font-family="monospace" font-size="10" font-weight="700" fill="#171410" letter-spacing="0.04em">I</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#1537b8"/><path d="M48.3 14.3L52.2 14.1L54.4 15.7L56 17.8L57.3 20.1L58 22.7L58.3 25.3L58.4 27.9L58.4 30.5L58.2 33L58 35.5L57.5 38L56.9 40.4L56 42.8L55 45L53.7 47.2L52.3 49.3L50.6 51.2L48.8 52.9L46.9 54.5L44.8 55.9L42.6 57L40.2 57.9L37.9 58.6L35.4 59.1L33 59.3L30.5 59.3L28.1 59.1L25.7 58.7L23.4 58.1L21.1 57.3L19 56.2L17 55L15.1 53.6L13.3 52L11.8 50.3L10.5 48.4L10.5 48.4L12.2 49.8L14 51.2L15.9 52.4L17.9 53.4L19.9 54.2L22 54.9L24.1 55.3L26.2 55.6L28.3 55.7L30.5 55.6L32.5 55.4L34.6 54.9L36.6 54.3L38.5 53.5L40.3 52.5L42 51.4L43.7 50.3L45.3 49L46.7 47.5L48.1 46L49.2 44.3L50.2 42.6L51.1 40.7L51.8 38.8L52.3 36.8L52.6 34.8L52.7 32.8L52.6 30.8L52.1 28.8L51.3 26.9L50.4 25.2L49.5 23.5L48.7 21.8L48 20L47.5 17.9L48.3 14.3Z" fill="#a9c6ff"/><path d="M51.3 18L54.7 25.8" stroke="#1537b8" stroke-width="2.6" stroke-linecap="round"/><path d="M49.5 17C44 8 19 9.5 19 22C19 33.5 42 31 42 42.5C42 52.5 25 52.5 21 45" fill="none" stroke="#fff" stroke-width="4.8" stroke-linecap="round"/></svg>

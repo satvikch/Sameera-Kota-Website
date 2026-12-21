@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { MessageCircle, Check } from 'lucide-react';
+import { ChevronDown, MessageCircle } from 'lucide-react';
 import { site } from '../content/site';
-import { cn } from './ui/cn';
 
 interface Fields {
   name: string;
@@ -35,9 +34,15 @@ function validate(f: Fields): Errors {
   return errors;
 }
 
-const labelClass = 'atlas-label block mb-2';
-const fieldClass =
-  'w-full bg-transparent border-0 border-b border-ink-900/60 text-ink-900 px-0 py-2.5 font-sans text-base placeholder:text-ink-300 focus-visible:outline-none focus-visible:border-ink-900 focus-visible:bg-paper-200/40 transition-colors';
+const Field: React.FC<{ id: string; label: string; error?: string; optional?: boolean; children: React.ReactNode }> = ({ id, label, error, optional, children }) => (
+  <div>
+    <label htmlFor={id} className="mb-2 block font-medium">
+      {label}{optional && <span className="font-normal text-soft"> (optional)</span>}
+    </label>
+    {children}
+    {error && <p id={`${id}-error`} className="mt-2 text-base text-[#b3261e]">{error}</p>}
+  </div>
+);
 
 export const BookingForm: React.FC = () => {
   const [fields, setFields] = useState<Fields>(INITIAL);
@@ -61,7 +66,7 @@ export const BookingForm: React.FC = () => {
     }
 
     const text = [
-      `Hello Dr. Sameera K —`,
+      `Hello Dr. Sameera K,`,
       `I would like to request a consultation.`,
       ``,
       `Full name: ${fields.name}`,
@@ -80,171 +85,53 @@ export const BookingForm: React.FC = () => {
     setSent(true);
   };
 
+  const aria = (key: keyof Fields) => ({
+    'aria-invalid': !!errors[key],
+    'aria-describedby': errors[key] ? `bf-${key}-error` : undefined,
+  });
+
   if (sent) {
     return (
-      <div
-        role="status"
-        className="border border-paper-300 bg-paper-100 rounded-2xl shadow-[0_8px_24px_-16px_rgba(24,36,32,0.12)] p-8 text-center relative"
-      >
-        <span className="inline-flex items-center justify-center w-11 h-11 bg-ink-900 text-paper-100 mb-5">
-          <Check size={18} strokeWidth={1.8} aria-hidden="true" />
-        </span>
-        <p className="atlas-display text-2xl mb-2">Your note is on its way.</p>
-        <p className="text-sm text-ink-700 max-w-md mx-auto leading-relaxed">
-          WhatsApp should have opened in a new tab with your request pre-filled. If it
-          did not, please email{' '}
-          <a
-            href={`mailto:${site.doctor.practice.email}`}
-            className="underline underline-offset-2 text-rose-600"
-          >
-            {site.doctor.practice.email}
-          </a>{' '}
-          and we will reply within one working day.
+      <div role="status" className="border-t border-line pt-8">
+        <p className="h3">Your message is ready in WhatsApp.</p>
+        <p className="mt-3 max-w-[46ch] text-soft">
+          Press send there to reach the clinic. If WhatsApp did not open, email{' '}
+          <a href={`mailto:${site.doctor.practice.email}`} className="a">{site.doctor.practice.email}</a>.
         </p>
-        <button
-          type="button"
-          onClick={() => {
-            setSent(false);
-            setFields(INITIAL);
-          }}
-          className="mt-6 font-mono text-[11px] tracking-[0.16em] uppercase text-ink-500 hover:text-ink-900 border-b border-ink-300 hover:border-ink-900 pb-0.5"
-        >
-          Send another note
-        </button>
+        <button type="button" onClick={() => { setSent(false); setFields(INITIAL); }} className="btn quiet mt-6">Write another message</button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-8">
-      <fieldset>
-        <legend className="atlas-label mb-6">Fields marked required</legend>
-        <div className="grid gap-8 md:grid-cols-2">
-          <div>
-            <label htmlFor="bf-name" className={labelClass}>
-              Full name <span className="text-signal not-italic">*</span>
-            </label>
-            <input
-              id="bf-name"
-              name="name"
-              required
-              value={fields.name}
-              onChange={update('name')}
-              aria-invalid={!!errors.name}
-              aria-describedby={errors.name ? 'bf-name-error' : undefined}
-              className={cn(fieldClass, errors.name && 'border-signal')}
-              placeholder="Ramesh Kumar"
-            />
-            {errors.name && (
-              <p id="bf-name-error" className="text-xs text-signal mt-1 font-mono">
-                {errors.name}
-              </p>
-            )}
-          </div>
-          <div>
-            <label htmlFor="bf-phone" className={labelClass}>
-              Mobile <span className="text-signal">*</span>
-            </label>
-            <input
-              id="bf-phone"
-              name="phone"
-              type="tel"
-              inputMode="tel"
-              required
-              value={fields.phone}
-              onChange={update('phone')}
-              aria-invalid={!!errors.phone}
-              aria-describedby={errors.phone ? 'bf-phone-error' : undefined}
-              className={cn(fieldClass, errors.phone && 'border-signal')}
-              placeholder="+91 XXXXX XXXXX"
-            />
-            {errors.phone && (
-              <p id="bf-phone-error" className="text-xs text-signal mt-1 font-mono">
-                {errors.phone}
-              </p>
-            )}
-          </div>
+    <form method="post" onSubmit={onSubmit} noValidate className="grid gap-6">
+      <div className="grid gap-6 sm:grid-cols-2">
+        <Field id="bf-name" label="Your name" error={errors.name}>
+          <input id="bf-name" name="name" autoComplete="name" required value={fields.name} onChange={update('name')} {...aria('name')} className="field" />
+        </Field>
+        <Field id="bf-phone" label="Mobile number" error={errors.phone}>
+          <input id="bf-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" required value={fields.phone} onChange={update('phone')} {...aria('phone')} className="field tabular-nums" />
+        </Field>
+      </div>
+      <Field id="bf-procedure" label="What is it about?" optional>
+        <div className="relative">
+          <select id="bf-procedure" name="procedure" value={fields.procedure} onChange={update('procedure')} className="field appearance-none pr-11">
+            <option value="">I’m not sure yet</option>
+            {site.procedures.map((p) => <option key={p.slug} value={p.title}>{p.title}</option>)}
+            <option value="General consultation">General consultation</option>
+          </select>
+          <ChevronDown size={18} strokeWidth={1.75} className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" aria-hidden="true" />
         </div>
-
-        <div className="grid gap-8 md:grid-cols-2 mt-8">
-          <div>
-            <label htmlFor="bf-email" className={labelClass}>
-              Email <span className="text-ink-300 normal-case">(optional)</span>
-            </label>
-            <input
-              id="bf-email"
-              name="email"
-              type="email"
-              value={fields.email}
-              onChange={update('email')}
-              aria-invalid={!!errors.email}
-              aria-describedby={errors.email ? 'bf-email-error' : undefined}
-              className={cn(fieldClass, errors.email && 'border-signal')}
-              placeholder="you@example.com"
-            />
-            {errors.email && (
-              <p id="bf-email-error" className="text-xs text-signal mt-1 font-mono">
-                {errors.email}
-              </p>
-            )}
-          </div>
-          <div>
-            <label htmlFor="bf-procedure" className={labelClass}>
-              Concerning
-            </label>
-            <select
-              id="bf-procedure"
-              name="procedure"
-              value={fields.procedure}
-              onChange={update('procedure')}
-              className={cn(fieldClass, 'appearance-none pr-6')}
-            >
-              <option value="">— Select —</option>
-              {site.procedures.map((p) => (
-                <option key={p.slug} value={p.title}>
-                  {p.title}
-                </option>
-              ))}
-              <option value="General consultation">General consultation</option>
-            </select>
-          </div>
-        </div>
-
-        <div className="mt-8">
-          <label htmlFor="bf-message" className={labelClass}>
-            Reason for visit <span className="text-signal">*</span>
-          </label>
-          <textarea
-            id="bf-message"
-            name="message"
-            required
-            rows={4}
-            value={fields.message}
-            onChange={update('message')}
-            aria-invalid={!!errors.message}
-            aria-describedby={errors.message ? 'bf-message-error' : undefined}
-            className={cn(fieldClass, 'h-auto py-3', errors.message && 'border-signal')}
-            placeholder="What has brought you in, for how long, and anything you want us to know."
-          />
-          {errors.message && (
-            <p id="bf-message-error" className="text-xs text-signal mt-1 font-mono">
-              {errors.message}
-            </p>
-          )}
-        </div>
-      </fieldset>
-
-      <div className="flex flex-col sm:flex-row sm:items-center gap-6 pt-6 border-t border-paper-300">
-        <button
-          type="submit"
-          className="inline-flex items-center gap-3 bg-rose-500 text-paper-100 h-12 px-7 rounded-full shadow-[0_6px_16px_-8px_rgba(33,90,72,0.4)] text-sm tracking-tight hover:bg-rose-600 transition-colors"
-        >
-          <MessageCircle size={16} strokeWidth={1.5} aria-hidden="true" />
-          Send note via WhatsApp
-        </button>
-        <p className="font-mono text-[10px] tracking-[0.1em] uppercase text-ink-500 max-w-md leading-relaxed">
-          Your note opens WhatsApp with the request drafted. Nothing is stored on this site.
-        </p>
+      </Field>
+      <Field id="bf-message" label="What’s been happening?" error={errors.message}>
+        <textarea id="bf-message" name="message" required rows={5} value={fields.message} onChange={update('message')} {...aria('message')} className="field" />
+      </Field>
+      <Field id="bf-email" label="Email" optional error={errors.email}>
+        <input id="bf-email" name="email" type="email" autoComplete="email" value={fields.email} onChange={update('email')} {...aria('email')} className="field" />
+      </Field>
+      <div>
+        <button type="submit" className="btn w-full sm:w-auto"><MessageCircle size={18} strokeWidth={1.75} aria-hidden="true" />Continue in WhatsApp</button>
+        <p className="mt-4 text-base text-soft">You check the message and send it yourself. This website stores nothing.</p>
       </div>
     </form>
   );
