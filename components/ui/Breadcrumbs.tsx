@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { cn } from './cn';
 
 export interface Crumb {
   label: string;
@@ -8,41 +7,16 @@ export interface Crumb {
   to?: string;
 }
 
-/**
- * Visible breadcrumb trail. Pair with the BreadcrumbList JSON-LD built from the
- * same trail (see components/ui/jsonld.ts → breadcrumbLd) so the markup and the
- * structured data never drift.
- */
-export const Breadcrumbs: React.FC<{ trail: Crumb[]; className?: string }> = ({
-  trail,
-  className,
-}) => (
+/** Visible trail. Pair with breadcrumbLd (jsonld.ts) built from the same labels. */
+export const Breadcrumbs: React.FC<{ trail: Crumb[]; className?: string }> = ({ trail, className }) => (
   <nav aria-label="Breadcrumb" className={className}>
-    <ol className="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.14em] uppercase text-ink-500">
-      {trail.map((c, i) => {
-        const last = i === trail.length - 1;
-        return (
-          <li key={i} className="flex items-center gap-2">
-            {c.to && !last ? (
-              <Link to={c.to} className="hover:text-rose-600 transition-colors">
-                {c.label}
-              </Link>
-            ) : (
-              <span
-                aria-current={last ? 'page' : undefined}
-                className={cn(last && 'text-ink-900')}
-              >
-                {c.label}
-              </span>
-            )}
-            {!last && (
-              <span aria-hidden="true" className="text-ink-300">
-                /
-              </span>
-            )}
-          </li>
-        );
-      })}
+    <ol className="flex flex-wrap items-center gap-x-2 text-base text-soft">
+      {trail.map((c, i) => (
+        <li key={c.label} className="flex items-center gap-2">
+          {c.to ? <Link to={c.to} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">{c.label}</Link> : <span aria-current="page" className="text-deep">{c.label}</span>}
+          {i < trail.length - 1 && <span aria-hidden="true">/</span>}
+        </li>
+      ))}
     </ol>
   </nav>
 );

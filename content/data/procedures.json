@@ -2,31 +2,33 @@
   "items": [
     {
       "slug": "laser-proctology",
+      "seoTitle": "Laser Piles, Fissure & Fistula Treatment · Dr. Sameera K",
+      "seoDescription": "Laser treatment for piles, fissures and fistula with a woman surgeon in Kothapet, Hyderabad. How it works, who it suits, recovery time and risks.",
       "title": "Laser treatment for piles, fissures & fistula",
       "category": "Piles & fistula",
       "icon": "Zap",
       "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Internal_and_external_hemorrhoids.png?width=1200",
       "imageAlt": "Diagram of internal and external haemorrhoids in the anal canal",
       "imageCredit": "Diagram via Wikimedia Commons",
-      "summary": "Diode-laser treatment for haemorrhoids, anal fissures and fistula — designed around the two things patients ask for most: less pain, and getting back to normal life quickly.",
+      "summary": "Diode-laser treatment for haemorrhoids, anal fissures and fistula, designed around the two things patients ask for most: less pain, and getting back to normal life quickly.",
       "bullets": [
         "No incisions or stitches for most piles procedures",
         "Day-care surgery, usually discharged within 6–8 hours",
         "Return to desk work in 3–5 days"
       ],
-      "disclaimer": "Most suitable for Grade 2 and Grade 3 piles and selected fistulas. More advanced disease may need a different approach — we decide after examining you.",
+      "disclaimer": "Most suitable for Grade 2 and Grade 3 piles and selected fistulas. More advanced disease may need a different approach; we decide after examining you.",
       "candidates": "Adults with piles that are bleeding or painful, chronic fissures that are not healing, or low and mid fistula-in-ano. Not offered for thrombosed grade 4 piles or for patients with uncontrolled bleeding disorders.",
-      "procedureOverview": "The procedure is done under short general or spinal anaesthesia. A thin laser fibre delivers targeted energy that shrinks haemorrhoidal tissue, seals fissure edges or closes the fistula tract — without cutting open the sensitive skin around the anus.",
+      "procedureOverview": "The procedure is done under short general or spinal anaesthesia. A thin laser fibre delivers targeted energy that shrinks haemorrhoidal tissue, seals fissure edges or closes the fistula tract, without cutting open the sensitive skin around the anus.",
       "downtime": "Minor discomfort and spotting for 2–4 days. Most patients return to desk work within a week.",
       "detailed": {
         "overview": [
-          "Piles, fissures and fistulas are the three most-delayed surgical problems in India — most patients arrive months after their symptoms start. Laser proctology was developed specifically because conventional open surgery had two unpopular features: significant post-operative pain, and a long recovery.",
+          "Piles, fissures and fistulas are the three most-delayed surgical problems in India; most patients arrive months after their symptoms start. Laser proctology was developed specifically because conventional open surgery had two unpopular features: significant post-operative pain, and a long recovery.",
           "The diode laser delivers precisely targeted heat through a thin fibre. For piles, the energy shrinks the haemorrhoidal vascular tissue from the inside, preserving the sensitive anal lining. For fistulas, the tract is destroyed from within, keeping the external skin intact. For fissures, the laser helps relax the internal sphincter and allows healing."
         ],
         "howItWorks": "Under anaesthesia, a thin laser fibre is passed into the target tissue. Energy is delivered in short, controlled pulses at a wavelength that seals blood vessels and destroys diseased tissue without cutting healthy skin. Because no incisions are made on the anal margin, post-operative pain is typically mild and manageable with simple oral painkillers.",
         "benefits": [
           "Less post-operative pain than conventional open surgery",
-          "No external wounds for most cases — no dressings, no packing",
+          "No external wounds for most cases, no dressings, no packing",
           "Short hospital stay, usually day-care",
           "Quicker return to work, travel and normal activity",
           "Low risk of post-op continence problems when done on the right cases"
@@ -34,7 +36,7 @@
         "honestRisks": "Temporary mild bleeding and discomfort for 2–4 days is expected. Uncommonly: recurrence (more likely in Grade 4 disease), transient sphincter irritation, or the need to switch to conventional surgery if the anatomy at operation is unsuitable. These are discussed at the consent stage, in writing.",
         "sessionInfo": {
           "duration": "30–45 minutes in theatre",
-          "stay": "Day care — usually discharged within 6–8 hours",
+          "stay": "Day care, usually discharged within 6–8 hours",
           "recoveryAtHome": "48–72 hours of rest",
           "returnToWork": "3–5 days for desk work, longer for physical roles",
           "resultsVisibleIn": "Bleeding and pain settle within 2 weeks; full tissue healing by 4–6 weeks"
@@ -42,13 +44,13 @@
         "preCare": [
           "Investigations and anaesthesia clearance completed one week before",
           "Fast from midnight on the day of surgery",
-          "Pause blood thinners only if advised — never stop them on your own",
+          "Pause blood thinners only if advised; never stop them on your own",
           "Arrange someone to take you home after discharge"
         ],
         "postCare": [
           "A high-fibre diet and plenty of fluids to keep stools soft",
           "Sitz baths twice daily for the first week",
-          "Oral painkillers as prescribed — strong ones are rarely needed",
+          "Oral painkillers as prescribed; strong ones are rarely needed",
           "Avoid heavy lifting and intense exercise for 10–14 days",
           "A follow-up review at 7–10 days, then again at 4 weeks"
         ],
@@ -59,7 +61,7 @@
           },
           {
             "question": "Will piles come back after laser treatment?",
-            "answer": "Recurrence is uncommon but possible — more so in Grade 4 disease, or if dietary and bowel habits that caused the piles do not change. We set clear expectations at the consultation."
+            "answer": "Recurrence is uncommon but possible, more so in Grade 4 disease, or if dietary and bowel habits that caused the piles do not change. We set clear expectations at the consultation."
           },
           {
             "question": "Can I travel home the same day?",
@@ -70,13 +72,14 @@
     },
     {
       "slug": "hernia-repair",
+      "seoDescription": "Keyhole hernia repair with mesh in Kothapet, Hyderabad. What a hernia is, how the operation works, recovery time, risks and when to see Dr. Sameera K.",
       "title": "Laparoscopic hernia repair",
       "category": "Hernia",
       "icon": "Shield",
       "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Blausen_0560_InguinalHernia.png?width=1200",
       "imageAlt": "Diagram of an inguinal hernia",
       "imageCredit": "Diagram: Blausen Medical (CC BY-SA 3.0), via Wikimedia Commons",
-      "summary": "Keyhole repair of inguinal, umbilical, incisional and ventral hernias, reinforced with a mesh placed through small incisions — designed for structural strength and a quick return to activity.",
+      "summary": "Keyhole repair of inguinal, umbilical, incisional and ventral hernias, reinforced with a mesh placed through small incisions, designed for structural strength and a quick return to activity.",
       "bullets": [
         "Three small incisions, each under 1 cm",
         "Mesh reinforcement for long-term strength",
@@ -127,43 +130,44 @@
           },
           {
             "question": "Can both sides be repaired at once if I have bilateral hernias?",
-            "answer": "Yes — a bilateral laparoscopic repair is usually done in a single sitting, with the same recovery time as a one-sided repair."
+            "answer": "Yes. A bilateral laparoscopic repair is usually done in a single sitting, with the same recovery time as a one-sided repair."
           },
           {
             "question": "When can I go back to the gym?",
-            "answer": "Light cardio at 2 weeks, moderate resistance work at 4 weeks, heavy lifting at 6 weeks — provided the wound is healing normally at each check-up."
+            "answer": "Light cardio at 2 weeks, moderate resistance work at 4 weeks, heavy lifting at 6 weeks, provided the wound is healing normally at each check-up."
           }
         ]
       }
     },
     {
       "slug": "gallbladder",
+      "seoDescription": "Keyhole gallbladder removal for gallstones in Kothapet, Hyderabad. When surgery is needed, what happens, hospital stay, recovery and risks explained.",
       "title": "Gallbladder surgery for gallstones",
       "category": "Gallstones",
       "icon": "Activity",
       "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Biliary_system_multilingual.svg?width=1200",
       "imageAlt": "Diagram of the gallbladder and biliary system",
       "imageCredit": "Diagram via Wikimedia Commons",
-      "summary": "Removal of a diseased gallbladder through four keyhole incisions — the standard treatment for symptomatic gallstones and gallbladder inflammation.",
+      "summary": "Removal of a diseased gallbladder through four keyhole incisions. It is the standard treatment for symptomatic gallstones and gallbladder inflammation.",
       "bullets": [
         "Four incisions, each under 1 cm",
         "Usually discharged within 24–48 hours",
         "Normal diet within 3–5 days"
       ],
-      "disclaimer": "Suitable for symptomatic gallstone disease, biliary colic, and selected cases of acute cholecystitis. Complex cases occasionally need an open conversion — rare, and always discussed beforehand.",
-      "candidates": "Adults with symptomatic gallstones, recurrent biliary colic, or chronic gallbladder inflammation. Silent, asymptomatic gallstones do not automatically need surgery — we review each case individually.",
+      "disclaimer": "Suitable for symptomatic gallstone disease, biliary colic, and selected cases of acute cholecystitis. Complex cases occasionally need an open conversion; this is rare, and always discussed beforehand.",
+      "candidates": "Adults with symptomatic gallstones, recurrent biliary colic, or chronic gallbladder inflammation. Silent, asymptomatic gallstones do not automatically need surgery; we review each case individually.",
       "procedureOverview": "Under general anaesthesia, four small ports are placed. The gallbladder is carefully separated from the liver bed, the cystic duct and artery are clipped and divided, and the organ is removed through the umbilical port.",
       "downtime": "Most patients are home the next day, on a normal diet within 3–5 days, and back to office work within a week.",
       "detailed": {
         "overview": [
-          "Gallstone disease is one of the commonest reasons Indian adults present to a surgeon — particularly after age 40, after rapid weight loss, or during pregnancy. Most stones are silent. When they cause pain, inflammation or complications, removal is the definitive treatment.",
+          "Gallstone disease is one of the commonest reasons Indian adults present to a surgeon, particularly after age 40, after rapid weight loss, or during pregnancy. Most stones are silent. When they cause pain, inflammation or complications, removal is the definitive treatment.",
           "Laparoscopic cholecystectomy is the worldwide standard. It has a very high safety record in experienced hands, a short hospital stay, and a recovery profile that lets most patients resume normal life within a week."
         ],
         "howItWorks": "A small camera and instruments are introduced through four keyhole incisions. The cystic duct and cystic artery are carefully identified and divided, the gallbladder is separated from the liver surface, and the whole organ is retrieved through the umbilical port.",
         "benefits": [
           "Definitive treatment for symptomatic gallstone disease",
           "Small scars, most of which fade within six months",
-          "Short hospital stay — usually one night",
+          "Short hospital stay, usually one night",
           "Most patients eat a normal diet within a few days",
           "Dietary counselling is included, particularly for patients worried about life without a gallbladder"
         ],
@@ -182,7 +186,7 @@
           "Arrange someone to take you home at discharge"
         ],
         "postCare": [
-          "A light, low-fat diet for the first 3–5 days — then a gradual return to normal",
+          "A light, low-fat diet for the first 3–5 days, then a gradual return to normal",
           "Gentle walking from day one; avoid heavy lifting for 2 weeks",
           "Keep port sites clean and dry for 5 days",
           "Review at 7–10 days and again at 4 weeks"
@@ -190,7 +194,7 @@
         "faqs": [
           {
             "question": "Can I live a normal life without a gallbladder?",
-            "answer": "Yes. The gallbladder stores bile but is not essential for digestion — the liver keeps producing bile, which now flows directly into the intestine. Most people notice no long-term change. A few find that rich or fatty meals are less well tolerated for a few weeks."
+            "answer": "Yes. The gallbladder stores bile but is not essential for digestion: the liver keeps producing bile, which now flows directly into the intestine. Most people notice no long-term change. A few find that rich or fatty meals are less well tolerated for a few weeks."
           },
           {
             "question": "Do all gallstones need surgery?",
@@ -205,13 +209,15 @@
     },
     {
       "slug": "appendicectomy",
+      "seoTitle": "Appendix Removal (Appendicectomy) · Dr. Sameera K",
+      "seoDescription": "Appendicitis needs prompt care. Warning signs, how keyhole appendix removal works, hospital stay and recovery, with Dr. Sameera K in Kothapet, Hyderabad.",
       "title": "Appendix removal",
       "category": "Appendix",
       "icon": "Stethoscope",
       "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Stomach_colon_rectum_diagram-en.svg?width=1200",
       "imageAlt": "Diagram showing the appendix within the digestive tract",
       "imageCredit": "Diagram via Wikimedia Commons",
-      "summary": "Rapid, minimally invasive removal of an inflamed appendix — an emergency procedure where early treatment makes a big difference to the recovery.",
+      "summary": "Rapid, minimally invasive removal of an inflamed appendix. It is an emergency procedure where early treatment makes a big difference to the recovery.",
       "bullets": [
         "Three small incisions",
         "Usual hospital stay of 24–36 hours",
@@ -223,8 +229,8 @@
       "downtime": "Most patients are discharged the next day, on a normal diet within 24–48 hours, and back to school or desk work within a week.",
       "detailed": {
         "overview": [
-          "Acute appendicitis is the commonest surgical emergency. The classical picture — vague central abdominal pain that shifts to the right lower abdomen, loss of appetite, nausea — is present in roughly half of cases; imaging helps confirm the diagnosis when the picture is atypical.",
-          "Early laparoscopic appendicectomy shortens hospital stay, reduces wound infection, and gets patients — particularly children and adolescents — back to school faster than the open approach."
+          "Acute appendicitis is the commonest surgical emergency. The classical picture (vague central abdominal pain that shifts to the right lower abdomen, loss of appetite, nausea) is present in roughly half of cases; imaging helps confirm the diagnosis when the picture is atypical.",
+          "Early laparoscopic appendicectomy shortens hospital stay, reduces wound infection, and gets patients, particularly children and adolescents, back to school faster than the open approach."
         ],
         "howItWorks": "Three small ports are placed. The appendix is identified at the base of the caecum, its mesentery (with the appendicular artery) is secured, the base is ligated, and the organ is retrieved through a port, inside a protective bag.",
         "benefits": [
@@ -242,7 +248,7 @@
           "resultsVisibleIn": "Immediate relief of the appendicitis pain; scars mature over 6 months"
         },
         "preCare": [
-          "Emergency admission — investigations and anaesthesia review are usually done the same day",
+          "Emergency admission; investigations and anaesthesia review are usually done the same day",
           "Fasting from the time of admission",
           "Start of intravenous fluids and antibiotics as advised"
         ],
@@ -270,25 +276,26 @@
     },
     {
       "slug": "thyroid-breast",
+      "seoDescription": "Care for thyroid nodules, goitre and breast lumps with a woman surgeon in Kothapet, Hyderabad. Tests, surgery when it is needed, recovery and risks.",
       "title": "Thyroid & breast surgery",
       "category": "Breast & thyroid",
       "icon": "HeartHandshake",
       "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Illu08_thyroid.jpg?width=1200",
       "imageAlt": "Diagram of the thyroid gland",
       "imageCredit": "Diagram: public domain, via Wikimedia Commons",
-      "summary": "Careful, cosmetically-considerate surgery for thyroid nodules, goitres, breast lumps and suspicious breast lesions — with female-led consultation through every stage.",
+      "summary": "Careful, cosmetically-considerate surgery for thyroid nodules, goitres, breast lumps and suspicious breast lesions, with female-led consultation through every stage.",
       "bullets": [
         "Incisions planned along natural skin lines",
         "Overnight stay for most procedures",
         "Multidisciplinary approach for any confirmed malignancy"
       ],
-      "disclaimer": "A new lump deserves prompt assessment — not alarm, but not delay either. Most turn out to be benign; early clarity is the kindest outcome.",
+      "disclaimer": "A new lump deserves prompt assessment, without alarm and without delay. Most turn out to be benign; early clarity is the kindest outcome.",
       "candidates": "Adults with a solitary thyroid nodule, a multinodular goitre, a discrete breast lump, or a breast concern flagged on imaging. For confirmed malignancy, we coordinate with oncology, radiology and pathology colleagues.",
       "procedureOverview": "Thyroid procedures are done through a carefully planned neck-crease incision; breast procedures use incisions positioned along natural skin lines or around the areola. Both under general anaesthesia.",
       "downtime": "Most patients stay one night. Return to office work takes 7–10 days; physical work may need longer depending on the procedure.",
       "detailed": {
         "overview": [
-          "Thyroid and breast concerns are among the most anxiety-producing things a patient is asked to deal with. The surgical approach is straightforward; what makes the pathway bearable is the communication — what was found, what it means, what the next step is, and what it is not.",
+          "Thyroid and breast concerns are among the most anxiety-producing things a patient is asked to deal with. The surgical approach is straightforward; what makes the pathway bearable is the communication: what was found, what it means, what the next step is, and what it is not.",
           "Both types of surgery need incisions that are visible. Careful incision planning, tension-free closure, and meticulous skin handling make a real difference to how the final scar looks six months later."
         ],
         "howItWorks": "Thyroid surgery: a 3–5 cm incision in a natural skin crease of the lower neck, through which a lobe or the whole gland is removed with careful preservation of the parathyroid glands and the recurrent laryngeal nerve. Breast surgery: the incision is sited to respect the breast's natural lines; the lump is removed with an appropriate margin and sent for pathology.",
@@ -326,7 +333,7 @@
           },
           {
             "question": "If my biopsy turns out to be cancer, what happens next?",
-            "answer": "We coordinate directly with a medical oncologist, radiologist and pathologist. You will not be handed a pile of referrals — next-step appointments are organised and explained."
+            "answer": "We coordinate directly with a medical oncologist, radiologist and pathologist. You will not be handed a pile of referrals; next-step appointments are organised and explained."
           },
           {
             "question": "Can I request a female chaperone for the examination?",
@@ -337,26 +344,27 @@
     },
     {
       "slug": "diabetic-foot",
+      "seoDescription": "Early surgical care for diabetic foot ulcers and infections in Kothapet, Hyderabad. Warning signs, treatment that spares healthy tissue, and prevention.",
       "title": "Diabetic foot surgery",
       "category": "Diabetic foot",
       "icon": "Footprints",
       "imageUrl": "/diabetic-foot.png",
-      "imageAlt": "Diabetic foot — diagram of reduced blood flow, nerve damage, ulcers, callus and skin changes",
+      "imageAlt": "Diabetic foot: diagram of reduced blood flow, nerve damage, ulcers, callus and skin changes",
       "imageCredit": "Supplied illustration",
-      "summary": "Prompt, conservative surgical care for diabetic foot ulcers, infections and gangrene — preserving as much of the foot as possible, and teaching you how to prevent it from recurring.",
+      "summary": "Prompt, conservative surgical care for diabetic foot ulcers, infections and gangrene, preserving as much of the foot as possible, and teaching you how to prevent it from recurring.",
       "bullets": [
         "Tissue-sparing debridement",
         "Wound care and off-loading plan",
         "Close co-ordination with your diabetologist"
       ],
-      "disclaimer": "Diabetic foot problems are time-sensitive. Do not wait for fever or blackening of the tissue — the earlier we see you, the more we can save.",
+      "disclaimer": "Diabetic foot problems are time-sensitive. Do not wait for fever or blackening of the tissue. The earlier we see you, the more we can save.",
       "candidates": "Adults with diabetes and a non-healing foot ulcer, foot infection, localised gangrene, or a suspicious red, swollen area of the foot.",
       "procedureOverview": "Examination, imaging and blood tests to understand blood supply and depth of infection. Limited surgical debridement of dead or infected tissue, followed by a structured wound-care and off-loading plan tailored to your foot.",
       "downtime": "Depends on the extent of disease. Minor debridement is often done under local anaesthesia as a day case; deeper infection may need a short inpatient stay and IV antibiotics.",
       "detailed": {
         "overview": [
-          "Diabetes raises the risk of foot ulcers, infections, and — in the worst cases — gangrene. The right surgical approach is almost always the smallest possible: remove what is dead or infected, protect what is still alive, and use careful wound care to heal the rest.",
-          "Three things drive a diabetic foot wound: reduced sensation, so small injuries go unnoticed; reduced blood supply, so they heal slowly; and a higher risk of infection. Good treatment addresses all three — not just the wound on the surface — which is why footwear and blood-sugar control matter as much as the surgery itself.",
+          "Diabetes raises the risk of foot ulcers, infections and, in the worst cases, gangrene. The right surgical approach is almost always the smallest possible: remove what is dead or infected, protect what is still alive, and use careful wound care to heal the rest.",
+          "Three things drive a diabetic foot wound: reduced sensation, so small injuries go unnoticed; reduced blood supply, so they heal slowly; and a higher risk of infection. Good treatment addresses all three. That is why footwear and blood-sugar control matter as much as the surgery itself.",
           "Early intervention saves tissue. Waiting for the problem to \"declare itself\" usually means more extensive surgery than would have been needed a week earlier."
         ],
         "howItWorks": "A careful examination assesses the pulse, depth of the wound, and any signs of infection. Targeted investigations (blood sugar, infection markers, imaging) inform the plan. Debridement removes only the tissue that cannot be saved. A dressing plan and off-loading (special footwear or a short period of non-weight-bearing) keeps the wound protected while it heals.",
@@ -365,12 +373,12 @@
           "Redness, warmth, swelling, or an unusual smell from a foot wound",
           "Darkening or black skin on a toe, the heel, or the foot",
           "New numbness, tingling, or loss of sensation in the foot",
-          "A wound that suddenly stops hurting — loss of pain can be a warning sign, not a good one",
+          "A wound that suddenly stops hurting: loss of pain can be a warning sign, not a good one",
           "Any cut, blister, or callus on a diabetic foot that looks infected"
         ],
-        "diagnosis": "We assess three things: the foot’s blood supply (pulses, and an arterial Doppler scan if needed), the depth and extent of the wound, and whether infection has reached deeper tissue or bone. Blood tests gauge infection and sugar control, an X-ray or scan looks for deeper spread, and a wound swab guides the right antibiotic. That combined picture — circulation, infection, and depth — decides how much surgery, if any, is required.",
+        "diagnosis": "We assess three things: the foot’s blood supply (pulses, and an arterial Doppler scan if needed), the depth and extent of the wound, and whether infection has reached deeper tissue or bone. Blood tests gauge infection and sugar control, an X-ray or scan looks for deeper spread, and a wound swab guides the right antibiotic. That combined picture (circulation, infection and depth) decides how much surgery, if any, is required.",
         "benefits": [
-          "Tissue-sparing — the smallest intervention that works",
+          "Tissue-sparing, the smallest intervention that works",
           "Co-managed with your diabetologist for sugar control",
           "Structured, written wound-care plan for home",
           "Clear red-flag symptoms so you know when to come back"
@@ -379,12 +387,12 @@
         "sessionInfo": {
           "duration": "20–60 minutes for debridement; longer for deeper procedures",
           "stay": "Day care for minor debridement; 2–5 days for deeper infection",
-          "recoveryAtHome": "Variable — a weekly wound review is typical during healing",
+          "recoveryAtHome": "Variable. A weekly wound review is typical during healing",
           "returnToWork": "Depends on the role and the affected foot",
           "resultsVisibleIn": "Weeks to months for complete healing"
         },
         "preCare": [
-          "Blood sugar optimisation — we coordinate with your diabetologist",
+          "Blood sugar optimisation: we coordinate with your diabetologist",
           "Basic blood work and, if indicated, an arterial Doppler",
           "Bring all current medications and recent blood sugar records"
         ],
@@ -397,7 +405,7 @@
         "faqs": [
           {
             "question": "Do all diabetic foot ulcers need surgery?",
-            "answer": "No. Many shallow ulcers heal with off-loading, regular dressings, good blood-sugar control, and the right footwear — no surgery at all. Surgery is reserved for tissue that is dead or infected and will not heal on its own, or to drain a deep infection. The aim is always the smallest intervention that lets the foot heal."
+            "answer": "No. Many shallow ulcers heal with off-loading, regular dressings, good blood-sugar control, and the right footwear, no surgery at all. Surgery is reserved for tissue that is dead or infected and will not heal on its own, or to drain a deep infection. The aim is always the smallest intervention that lets the foot heal."
           },
           {
             "question": "Will I lose my foot?",
@@ -412,26 +420,27 @@
     },
     {
       "slug": "soft-tissue",
+      "seoDescription": "Abscess drainage for painful, swollen skin infections in Kothapet, Hyderabad. When antibiotics are not enough, what happens, wound care and recovery.",
       "title": "Skin & soft-tissue abscess",
       "category": "Abscess",
       "icon": "Droplets",
       "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Blausen_0007_Abscess.png?width=1200",
       "imageAlt": "Cross-section diagram of a skin abscess",
       "imageCredit": "Diagram: Blausen Medical (CC BY-SA 3.0), via Wikimedia Commons",
-      "summary": "Prompt drainage of skin and soft-tissue abscesses under local or short general anaesthesia — with a clear plan for preventing them from coming back.",
+      "summary": "Prompt drainage of skin and soft-tissue abscesses under local or short general anaesthesia, with a clear plan for preventing them from coming back.",
       "bullets": [
         "Usually a day-care procedure",
         "Wound dressings until fully healed",
         "Advice on preventing recurrence"
       ],
-      "disclaimer": "Abscesses need timely drainage. Antibiotics alone rarely cure an established abscess — they are used alongside a drainage procedure, not instead of it.",
-      "candidates": "Adults with a painful, red, swollen skin or soft-tissue collection — commonly on the back, buttock, breast, axilla, or limb. Immunocompromised patients need a low threshold for early surgical review.",
+      "disclaimer": "Abscesses need timely drainage. Antibiotics alone rarely cure an established abscess; they are used alongside a drainage procedure, not instead of it.",
+      "candidates": "Adults with a painful, red, swollen skin or soft-tissue collection, commonly on the back, buttock, breast, axilla, or limb. Immunocompromised patients need a low threshold for early surgical review.",
       "procedureOverview": "Under local or short general anaesthesia, the abscess cavity is opened, the pus drained, and the cavity washed. A small gauze pack or a simple dressing is applied. Healing takes one to three weeks, depending on size and location.",
-      "downtime": "Most procedures are done as day care. Return to work depends on the location and the kind of work — desk-based roles often within 24–48 hours.",
+      "downtime": "Most procedures are done as day care. Return to work depends on the location and the kind of work; desk-based roles often within 24–48 hours.",
       "detailed": {
         "overview": [
-          "A soft-tissue abscess is a walled-off collection of pus. Once formed, it rarely responds to antibiotics alone — the pressure inside the cavity prevents the drugs from reaching the bacteria. Surgical drainage is the definitive treatment.",
-          "Not every red, painful lump is an abscess. Early infection without a formed collection (cellulitis) is treated with antibiotics, while a true abscess needs draining — telling the two apart, and finding any underlying cause, is the point of the first visit.",
+          "A soft-tissue abscess is a walled-off collection of pus. Once formed, it rarely responds to antibiotics alone: the pressure inside the cavity prevents the drugs from reaching the bacteria. Surgical drainage is the definitive treatment.",
+          "Not every red, painful lump is an abscess. Early infection without a formed collection (cellulitis) is treated with antibiotics, while a true abscess needs draining. Telling the two apart, and finding any underlying cause, is the point of the first visit.",
           "Early drainage means a smaller wound, a faster recovery, and a lower chance of the problem spreading into surrounding tissue."
         ],
         "howItWorks": "After local or short general anaesthesia, a precise incision opens the abscess, the pus is drained and sent for culture if indicated, and the cavity is washed out. A simple dressing or small pack keeps the wound open so it can heal from the base upwards.",
@@ -440,16 +449,16 @@
           "A soft, \"pointing\" swelling that feels as if it holds fluid",
           "Fever, chills, or a spreading area of redness around the lump",
           "A previously drained spot that has filled up and turned painful again",
-          "Any rapidly enlarging or very painful swelling — especially with diabetes or low immunity"
+          "Any rapidly enlarging or very painful swelling, especially with diabetes or low immunity"
         ],
-        "diagnosis": "Most abscesses are diagnosed on examination — a tender, fluctuant swelling with surrounding redness. When the collection is deep or the diagnosis is unclear, an ultrasound confirms the pocket of pus and how deep it sits before any drainage. Pus is sent for culture when the infection is recurrent, severe, or slow to settle, so the right antibiotic can be added, and blood tests are checked if infection appears to be spreading.",
+        "diagnosis": "Most abscesses are diagnosed on examination: a tender, fluctuant swelling with surrounding redness. When the collection is deep or the diagnosis is unclear, an ultrasound confirms the pocket of pus and how deep it sits before any drainage. Pus is sent for culture when the infection is recurrent, severe, or slow to settle, so the right antibiotic can be added, and blood tests are checked if infection appears to be spreading.",
         "benefits": [
           "Immediate relief of pain and pressure",
           "Low risk of spreading infection when done early",
           "Usually outpatient / day care",
           "Clear, written wound-care instructions for home"
         ],
-        "honestRisks": "Small scar at the drainage site. Recurrence is possible if an underlying cause (hair follicle disease, blocked sweat gland, foreign body, poorly controlled diabetes) is not addressed — which is why the follow-up plan matters.",
+        "honestRisks": "Small scar at the drainage site. Recurrence is possible if an underlying cause (hair follicle disease, blocked sweat gland, foreign body, poorly controlled diabetes) is not addressed, which is why the follow-up plan matters.",
         "sessionInfo": {
           "duration": "15–30 minutes",
           "stay": "Usually day care",
@@ -470,11 +479,11 @@
         "faqs": [
           {
             "question": "Can I just take antibiotics and avoid surgery?",
-            "answer": "For a very early, cellulitic stage without a formed collection — sometimes, yes. For a true abscess with pus inside, drainage is the definitive treatment. Antibiotics alone usually delay resolution rather than cure it."
+            "answer": "For a very early, cellulitic stage without a formed collection, sometimes yes. For a true abscess with pus inside, drainage is the definitive treatment. Antibiotics alone usually delay resolution rather than cure it."
           },
           {
             "question": "Why does my abscess keep coming back?",
-            "answer": "A recurring abscess usually has an underlying cause — a blocked hair follicle or sweat gland (hidradenitis), a pilonidal sinus, a retained foreign body, or poorly controlled diabetes. Draining the pus settles the episode; preventing the next one means finding and treating that cause, which we go through at follow-up and arrange any further treatment for."
+            "answer": "A recurring abscess usually has an underlying cause: a blocked hair follicle or sweat gland (hidradenitis), a pilonidal sinus, a retained foreign body, or poorly controlled diabetes. Draining the pus settles the episode; preventing the next one means finding and treating that cause, which we go through at follow-up and arrange any further treatment for."
           },
           {
             "question": "Will it leave a big scar?",
@@ -484,40 +493,193 @@
       }
     },
     {
+      "slug": "lipoma-cyst",
+      "seoDescription": "Lipoma and sebaceous cyst removal in Kothapet, Hyderabad, usually under local anaesthetic. When a lump needs checking, the procedure and recovery.",
+      "title": "Lipoma & cyst removal",
+      "category": "Lumps & cysts",
+      "icon": "Droplets",
+      "imageUrl": "",
+      "imageAlt": "",
+      "imageCredit": "",
+      "summary": "Removal of soft fatty lumps (lipomas) and sebaceous cysts, usually as a short procedure under local anaesthetic, with the lump sent for testing where needed.",
+      "bullets": [
+        "Usually done under local anaesthetic",
+        "Most people go home the same day",
+        "The lump can be sent for laboratory testing"
+      ],
+      "disclaimer": "Not every lump needs to come out. If it is small, soft and causes no trouble, keeping an eye on it may be all that is needed.",
+      "candidates": "Adults with a lump under the skin that is growing, painful, repeatedly infected, rubbing on clothes or worrying them. A lump that is hard, fixed, fast-growing or deep needs a scan before anything is removed.",
+      "procedureOverview": "The skin over the lump is numbed. Through a cut placed along the natural skin lines where possible, the lipoma is freed from the tissue around it, or the cyst is taken out together with its lining. The skin is then closed with stitches.",
+      "downtime": "Most people return to desk work within a day or two. Heavy lifting or sport may need to wait longer if the wound is on the back, shoulder or a joint.",
+      "detailed": {
+        "overview": [
+          "A lipoma is a soft lump made of fat cells. It sits just under the skin, moves a little when pressed and usually grows slowly over years.",
+          "A sebaceous cyst is a small sac under the skin filled with thick, cheesy material. It often has a tiny dark dot on top. It can stay quiet for years, or become red, swollen and painful if it gets infected.",
+          "Both are usually harmless. The first visit is about making sure that is what you have, and whether it needs treatment at all."
+        ],
+        "howItWorks": "A lipoma is removed whole through a small cut. For a cyst, the lining matters most: if any of it stays behind, the cyst can fill up again. If a cyst is infected on the day, the infection is treated first and the lining is removed later, once the skin has settled.",
+        "symptoms": [
+          "A soft lump under the skin that moves when pressed",
+          "A lump that has started to grow or hurt",
+          "A cyst that keeps getting red, swollen or leaking",
+          "A lump that rubs against clothing, a belt or a bag strap",
+          "Any hard, fixed or fast-growing lump, which should be checked soon"
+        ],
+        "diagnosis": "Most lipomas and cysts can be recognised by examining them. An ultrasound helps when the lump is deep, large or does not feel typical. Where there is any doubt, the lump is sent to a laboratory after it is removed.",
+        "benefits": [
+          "A short procedure, usually under local anaesthetic",
+          "No overnight stay for most people",
+          "A clear answer about what the lump is",
+          "A cyst removed with its lining is less likely to return"
+        ],
+        "honestRisks": "There will be a scar, and its size depends on the size of the lump. Bruising, a collection of fluid under the wound, infection or numb skin nearby can happen. A cyst can return if part of its lining is left behind, and new lipomas can form elsewhere.",
+        "sessionInfo": {
+          "duration": "20–45 minutes",
+          "stay": "Usually day care",
+          "recoveryAtHome": "Stitches out in 7–14 days",
+          "returnToWork": "1–2 days for most desk-based roles",
+          "resultsVisibleIn": "The lump is gone at once; the scar fades over several months"
+        },
+        "preCare": [
+          "Tell us about blood thinners, diabetes and any allergies",
+          "Do not squeeze a cyst or try to open it yourself",
+          "Wear loose clothing that will not press on the area"
+        ],
+        "postCare": [
+          "Keep the dressing clean and dry for as long as you are told",
+          "Avoid stretching or straining the area until the stitches are out",
+          "Call us if there is spreading redness, fever, pus or growing swelling",
+          "Come back for the laboratory report if the lump was sent for testing"
+        ],
+        "faqs": [
+          {
+            "question": "Can a lipoma turn into cancer?",
+            "answer": "An ordinary lipoma is not a cancer and is not expected to become one. Rarely, a lump that looks like a lipoma turns out to be something else, which is why a large, deep, hard or fast-growing lump should be examined and scanned."
+          },
+          {
+            "question": "Is there a medicine or cream that removes it?",
+            "answer": "No cream or tablet reliably removes a lipoma or a cyst. If it is not troubling you, it can often be left alone. If it is, removing it is the usual treatment."
+          },
+          {
+            "question": "Will it hurt?",
+            "answer": "The numbing injection stings for a few seconds. After that you may feel some pressure or pulling, but it should not hurt. Mild soreness for a day or two is common and simple painkillers usually help."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "hydrocele",
+      "seoDescription": "Hydrocele surgery in Kothapet, Hyderabad. What causes swelling around the testicle, when to have it treated, how the operation works and recovery.",
+      "title": "Hydrocele surgery",
+      "category": "Hydrocele",
+      "icon": "Shield",
+      "imageUrl": "",
+      "imageAlt": "",
+      "imageCredit": "",
+      "summary": "Treatment for a hydrocele, a painless swelling caused by fluid around the testicle, through a small opening and with a private, matter-of-fact consultation.",
+      "bullets": [
+        "Often done as a day-care procedure",
+        "A scan first, to check the testicle itself",
+        "Private consultation, no awkwardness"
+      ],
+      "disclaimer": "A small hydrocele that causes no discomfort may not need surgery. Sudden or severe pain in the testicle is an emergency: go to the nearest hospital at once.",
+      "candidates": "Adult men with a hydrocele that is large, heavy, uncomfortable or getting in the way of walking, work or intimacy. Children are assessed differently, because many hydroceles in babies settle on their own.",
+      "procedureOverview": "Under spinal or general anaesthesia, a small opening is made in the scrotum. The fluid is drained, and the sac that held it is removed or turned inside out so that it is less likely to fill again. The skin is closed with stitches that usually dissolve.",
+      "downtime": "Expect swelling and bruising for the first week or two. Many men return to desk work in about a week; heavy lifting, cycling and sport usually wait three to four weeks.",
+      "detailed": {
+        "overview": [
+          "Each testicle sits inside a thin sac that normally holds a few drops of fluid. In a hydrocele, more fluid collects there and the scrotum swells.",
+          "It often appears without a clear reason. Sometimes it follows an injury, an infection or an earlier operation. It is usually painless, but it can feel heavy, especially by the evening.",
+          "Not every swelling here is a hydrocele. A hernia, an infection or a lump in the testicle can look similar, so it is worth having it examined and not guessing."
+        ],
+        "howItWorks": "The fluid is let out and the sac is dealt with, so there is less chance of it filling again. Draining the fluid with a needle alone is quicker, but the swelling often comes back, so it is usually kept for men who are not fit for surgery.",
+        "symptoms": [
+          "A painless swelling on one or both sides of the scrotum",
+          "A heavy or dragging feeling that builds through the day",
+          "Swelling that makes walking, sitting or clothing uncomfortable",
+          "Any new lump in the testicle, even a painless one",
+          "Sudden, severe pain, which needs emergency care straight away"
+        ],
+        "diagnosis": "She examines the swelling and may shine a small light through it, because clear fluid glows. An ultrasound confirms the fluid and checks the testicle behind it. A hernia is looked for at the same time.",
+        "benefits": [
+          "Relief from the weight and the swelling",
+          "A low chance of the fluid returning compared with draining it by needle",
+          "Many men go home the same day",
+          "The testicle is checked before surgery"
+        ],
+        "honestRisks": "Swelling and bruising are expected and can take a few weeks to settle. Less often there can be bleeding inside the scrotum, infection, lasting discomfort or a return of the fluid. Injury to the testicle or the tubes that carry sperm is uncommon, and is something to discuss if you are planning a family.",
+        "sessionInfo": {
+          "duration": "30–60 minutes",
+          "stay": "Day care or one night",
+          "recoveryAtHome": "About 1–2 weeks",
+          "returnToWork": "About 1 week for desk work, longer for physical roles",
+          "resultsVisibleIn": "The swelling goes down over several weeks"
+        },
+        "preCare": [
+          "Tell us about blood thinners, diabetes and earlier surgery in the groin",
+          "Bring any scan reports you already have",
+          "Bring snug, supportive underwear for afterwards",
+          "Follow the fasting time given to you the day before"
+        ],
+        "postCare": [
+          "Wear supportive underwear day and night for the first week or two",
+          "Rest, and keep the area clean and dry",
+          "Avoid lifting, cycling and sex until you are told it is safe",
+          "Call us for fever, spreading redness, heavy bleeding or fast-growing swelling"
+        ],
+        "faqs": [
+          {
+            "question": "Will it go away by itself?",
+            "answer": "In adults it usually stays the same or slowly grows. If it is small and comfortable, it is reasonable to leave it and check it from time to time."
+          },
+          {
+            "question": "Will surgery affect my ability to have children?",
+            "answer": "Problems are uncommon, but the tubes that carry sperm lie close to the sac and there is a small risk. If you hope to have children, say so at the first visit so it can be discussed properly."
+          },
+          {
+            "question": "Can I see a woman surgeon for this?",
+            "answer": "Yes. She treats men and women. The consultation is private, and you are welcome to bring someone with you."
+          }
+        ]
+      }
+    },
+    {
       "slug": "varicose-veins",
+      "seoTitle": "Varicose Vein Laser Treatment (EVLA) · Dr. Sameera K",
+      "seoDescription": "Laser treatment (EVLA) for varicose veins in Kothapet, Hyderabad. How a needle-puncture procedure closes the faulty vein, who it suits, recovery and risks.",
       "title": "Laser treatment for varicose veins (EVLA)",
       "category": "Varicose veins",
       "icon": "Zap",
       "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Blausen_0891_VaricoseVein.png?width=1200",
       "imageAlt": "Diagram comparing a healthy vein and a varicose vein",
       "imageCredit": "Diagram: Blausen Medical (CC BY-SA 3.0), via Wikimedia Commons",
-      "summary": "Endovenous laser ablation (EVLA) for varicose veins — a day-care, needle-puncture alternative to open vein stripping that seals the faulty vein from the inside, so you walk the same day and return to work within a few days.",
+      "summary": "Endovenous laser ablation (EVLA) for varicose veins. It is a day-care, needle-puncture alternative to open vein stripping that seals the faulty vein from the inside, so you walk the same day and return to work within a few days.",
       "bullets": [
-        "No groin cut or vein stripping — a single needle puncture under ultrasound guidance",
+        "No groin cut or vein stripping, a single needle puncture under ultrasound guidance",
         "Done under local (tumescent) anaesthesia as day-care surgery",
         "Walk the same day; most people return to desk work in 2–3 days"
       ],
       "disclaimer": "EVLA treats the underlying vein reflux confirmed on a duplex ultrasound scan. Spider veins and some surface clusters need different treatments such as sclerotherapy, often in the same plan. Suitability is decided after a scan.",
-      "candidates": "Adults with symptomatic varicose veins — aching, heaviness, swelling, night cramps, itching, skin discolouration, or a healed or active venous ulcer — where a duplex scan confirms reflux in the great or small saphenous vein. Not used on its own for spider veins alone, and deferred in pregnancy or active deep-vein clot.",
-      "procedureOverview": "After mapping the faulty vein with ultrasound, a thin laser fibre is passed into it through a single needle puncture. Dilute local anaesthetic is placed around the vein, then laser energy is delivered along its length to seal it shut. Blood simply reroutes through healthy deep veins — there is no cut in the groin and no vein to strip out.",
+      "candidates": "Adults with symptomatic varicose veins (aching, heaviness, swelling, night cramps, itching, skin discolouration, or a healed or active venous ulcer), where a duplex scan confirms reflux in the great or small saphenous vein. Not used on its own for spider veins alone, and deferred in pregnancy or active deep-vein clot.",
+      "procedureOverview": "After mapping the faulty vein with ultrasound, a thin laser fibre is passed into it through a single needle puncture. Dilute local anaesthetic is placed around the vein, then laser energy is delivered along its length to seal it shut. Blood simply reroutes through healthy deep veins; there is no cut in the groin and no vein to strip out.",
       "downtime": "Mild bruising and a pulling sensation along the treated vein for 1–2 weeks, managed with a compression stocking. Most patients are back to desk work within 2–3 days.",
       "detailed": {
         "overview": [
-          "Varicose veins are not only a cosmetic issue. They are a sign that the one-way valves inside the leg veins have stopped working, so blood pools instead of returning to the heart — a problem called venous reflux. Left unmanaged for years, this can progress from aching and swelling to skin discolouration, eczema, and in some cases a venous ulcer that is slow to heal.",
-          "Endovenous laser ablation was developed to treat that faulty vein without the long groin incision and physical removal of open surgery — the operation many people know as “vein stripping”. Because the vein is sealed from the inside through a needle puncture, there is far less bruising and pain, and recovery is measured in days rather than weeks."
+          "Varicose veins are not only a cosmetic issue. They are a sign that the one-way valves inside the leg veins have stopped working, so blood pools instead of returning to the heart, a problem called venous reflux. Left unmanaged for years, this can progress from aching and swelling to skin discolouration, eczema, and in some cases a venous ulcer that is slow to heal.",
+          "Endovenous laser ablation was developed to treat that faulty vein without the long groin incision and physical removal of open surgery, the operation many people know as “vein stripping”. Because the vein is sealed from the inside through a needle puncture, there is far less bruising and pain, and recovery is measured in days rather than weeks."
         ],
-        "howItWorks": "The leg is first scanned with a duplex ultrasound to map exactly which vein is leaking. Under ultrasound guidance, a fine laser fibre is threaded up inside that vein. A layer of dilute local anaesthetic — tumescent anaesthesia — is placed around the vein to numb it and protect the surrounding tissue. The fibre is then withdrawn slowly, delivering heat that collapses and seals the vein wall along its length. Surface varicosities can be dealt with in the same sitting using tiny phlebectomy nicks or foam sclerotherapy where needed.",
+        "howItWorks": "The leg is first scanned with a duplex ultrasound to map exactly which vein is leaking. Under ultrasound guidance, a fine laser fibre is threaded up inside that vein. A layer of dilute local anaesthetic (tumescent anaesthesia) is placed around the vein to numb it and protect the surrounding tissue. The fibre is then withdrawn slowly, delivering heat that collapses and seals the vein wall along its length. Surface varicosities can be dealt with in the same sitting using tiny phlebectomy nicks or foam sclerotherapy where needed.",
         "benefits": [
           "No groin incision and no surgical removal of the vein",
-          "Usually done under local anaesthesia — general anaesthesia is rarely needed",
+          "Usually done under local anaesthesia; general anaesthesia is rarely needed",
           "Much less bruising and pain than conventional vein stripping",
           "Day-care procedure with a same-day walk and a quick return to work",
           "High vein-closure rates in published series when the right vein is treated"
         ],
-        "honestRisks": "Expect some bruising, tightness, and a pulling sensation along the vein for one to two weeks. Less commonly: a patch of numbness near the ankle from nerve irritation, a tender lump of superficial clot (thrombophlebitis), or skin pigmentation over the treated vein that fades over months. Rare but serious risks — deep-vein thrombosis or a skin burn — are uncommon with ultrasound guidance and early walking. Varicose veins are also a lifelong tendency and can recur as new veins develop, which is why follow-up matters. All of this is discussed, in writing, before consent.",
+        "honestRisks": "Expect some bruising, tightness, and a pulling sensation along the vein for one to two weeks. Less commonly: a patch of numbness near the ankle from nerve irritation, a tender lump of superficial clot (thrombophlebitis), or skin pigmentation over the treated vein that fades over months. Rare but serious risks (deep-vein thrombosis or a skin burn) are uncommon with ultrasound guidance and early walking. Varicose veins are also a lifelong tendency and can recur as new veins develop, which is why follow-up matters. All of this is discussed, in writing, before consent.",
         "sessionInfo": {
           "duration": "45–60 minutes per leg in theatre",
-          "stay": "Day care — usually discharged within a few hours",
+          "stay": "Day care, usually discharged within a few hours",
           "recoveryAtHome": "Light activity the same day; avoid strenuous exercise for 1–2 weeks",
           "returnToWork": "2–3 days for desk work, longer for standing or physical roles",
           "resultsVisibleIn": "Aching and heaviness ease within days; bruising and bulging veins settle over 4–8 weeks"
@@ -530,7 +692,7 @@
         ],
         "postCare": [
           "Wear the prescribed compression stocking as advised, usually for 1–2 weeks",
-          "Walk regularly from day one — it lowers clot risk and speeds recovery",
+          "Walk regularly from day one; it lowers clot risk and speeds recovery",
           "Avoid long-haul travel, hot baths and heavy gym work for about two weeks",
           "Simple painkillers are usually enough; strong ones are rarely needed",
           "A follow-up scan and review to confirm the vein has sealed"
@@ -546,7 +708,7 @@
           },
           {
             "question": "Does insurance cover varicose-vein surgery?",
-            "answer": "When veins are causing symptoms — pain, swelling, skin changes or an ulcer — and reflux is confirmed on a scan, treatment is usually considered medical rather than cosmetic, and many insurers cover it. We help with the paperwork; confirm the specifics with your insurer and the hospital."
+            "answer": "When veins are causing symptoms (pain, swelling, skin changes or an ulcer) and reflux is confirmed on a scan, treatment is usually considered medical rather than cosmetic, and many insurers cover it. We help with the paperwork; confirm the specifics with your insurer and the hospital."
           }
         ]
       }

@@ -1,9 +1,30 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="#ffffff" />
+    <!-- Runs before first paint so a saved colour choice never flashes. -->
+    <script>
+      (function (r) {
+        r.classList.add('js');
+        try { if (localStorage.getItem('palette') === 'forest') { r.dataset.palette = 'forest'; document.querySelector('meta[name=theme-color]').content = '#f7f0df'; } } catch (e) {}
+        // Opening screen: on every fresh load, but not when coming back with the Back button
+        // and not between pages. Any tap or key skips it; reduced motion gets a still version.
+        try { if (performance.getEntriesByType('navigation')[0].type === 'back_forward') return; } catch (e) {}
+        r.classList.add('hello', 'hi');
+        var gone;
+        function done() { if (gone) return; gone = 1; r.classList.remove('hello', 'bye'); dispatchEvent(new Event('hello:done')); }
+        function skip() { if (!gone) { r.classList.remove('hi'); r.classList.add('bye'); setTimeout(done, 450); } }
+        // Counted here because Safari does not animate a CSS counter.
+        var t0 = 0;
+        document.addEventListener('animationstart', function () { if (!t0) { t0 = performance.now(); count(t0); } });
+        function count(t) { if (gone) return; var pc = document.querySelector('#hello .pc'), k = Math.max(0, Math.min(1, (t - t0) / 2050)); if (pc) pc.textContent = Math.round(100 * (1 - (1 - k) * (1 - k))); requestAnimationFrame(count); }
+        document.addEventListener('animationend', function (e) { if (e.target.id === 'hello') done(); });
+        addEventListener('pointerdown', skip, { once: true }); addEventListener('keydown', skip, { once: true });
+        setTimeout(done, 4500);
+      })(document.documentElement);
+    </script>
     <meta name="author" content="Dr. Sameera K" />
 
     <!-- Per-route <title>, description, canonical, robots and Open Graph/Twitter
@@ -14,13 +35,9 @@
     <meta property="og:site_name" content="Dr. Sameera K — Susheela Hospital" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Typography: Bricolage Grotesque (display), Commissioner (body), JetBrains Mono (labels) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Commissioner:wght@300..700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- Global entity @graph (WebSite + MedicalClinic + Physician) is rendered
          once on every prerendered page from components/Layout.tsx via
@@ -29,7 +46,8 @@
          Page-specific schema (MedicalProcedure, FAQPage, BreadcrumbList) is
          added per route by components/ui/Seo.tsx. -->
   </head>
-  <body class="bg-paper-100 text-ink-900 font-sans antialiased">
+  <body>
+    <!--hello-->
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>

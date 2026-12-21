@@ -30,6 +30,9 @@ export interface ProcedureDetailed {
 
 export interface Procedure {
   slug: string;
+  /** Search result title and description; fall back to the title and summary. */
+  seoTitle?: string;
+  seoDescription?: string;
   title: string;
   category: ProcedureCategory;
   icon: string;
@@ -109,6 +112,8 @@ export interface Testimonial {
   name: string;
   procedure: string;
   text: string;
+  /** Optional phrase from the text to highlight. */
+  mark?: string;
   rating: number;
   dateLabel: string;
   /** True only for placeholder/example copy. Omit for real reviews. */

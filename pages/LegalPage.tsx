@@ -1,64 +1,27 @@
 import React from 'react';
 import { site } from '../content/site';
-import { Reveal } from '../components/ui/Reveal';
+import { PageHead } from '../components/core/PageHead';
 import { Seo } from '../components/ui/Seo';
-import { Breadcrumbs } from '../components/ui/Breadcrumbs';
+import { breadcrumbLd } from '../components/ui/jsonld';
 
 export type LegalSlug = keyof typeof site.legalPages;
 
-// One generic component for all three policy pages, driven by site.legalPages.
+// One component for all three policy pages, driven by site.legalPages.
 export const LegalPage: React.FC<{ slug: LegalSlug }> = ({ slug }) => {
   const page = site.legalPages[slug];
-
   return (
     <>
-      <Seo
-        title={`${page.title} · Dr. Sameera K`}
-        description={page.metaDescription}
-        path={`/${slug}`}
-      />
-      <section className="atlas-section bg-paper-100">
-        <div className="atlas-container max-w-3xl">
-          <Reveal>
-            <Breadcrumbs
-              className="mb-6"
-              trail={[{ label: 'Home', to: '/' }, { label: page.title }]}
-            />
-            <p className="atlas-chapter mb-5">
-              <span className="atlas-lead-rule" aria-hidden="true" />
-              Legal
-            </p>
-            <h1 className="atlas-display text-4xl md:text-5xl text-ink-900 leading-[1.04]">
-              {page.title}
-            </h1>
-            {page.intro && (
-              <p className="mt-6 text-lg text-ink-700 leading-relaxed max-w-prose">
-                {page.intro}
-              </p>
-            )}
-            <p className="mt-4 font-mono text-[10px] tracking-[0.16em] uppercase text-ink-500">
-              Last updated: {page.lastUpdated}
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.06}>
-            <div className="mt-12 space-y-10 border-t border-paper-300 pt-10">
-              {page.sections.map((s, i) => (
-                <section key={i}>
-                  <h2 className="atlas-display text-xl md:text-2xl text-ink-900 leading-tight mb-4">
-                    {s.heading}
-                  </h2>
-                  <div className="space-y-4 text-ink-700 leading-relaxed max-w-prose">
-                    {s.body.map((p, j) => (
-                      <p key={j}>{p}</p>
-                    ))}
-                  </div>
-                </section>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <Seo title={`${page.title} · Dr. Sameera K`} description={page.metaDescription} path={`/${slug}`} jsonLd={breadcrumbLd([{ label: 'Home', path: '/' }, { label: page.title }])} />
+      <PageHead trail={[{ label: 'Home', to: '/' }, { label: page.title }]} title={<span className="block text-[0.72em]">{page.title}</span>} lede={page.intro} />
+      <div className="wrap pb-24">
+        <p className="pb-8 text-soft">Last updated {page.lastUpdated}</p>
+        {page.sections.map((s) => (
+          <section key={s.heading} className="grid gap-4 border-t border-line py-9 lg:grid-cols-[20rem_1fr] lg:gap-12">
+            <h2 className="h3">{s.heading}</h2>
+            <div className="max-w-[44rem] space-y-4">{s.body.map((p) => <p key={p}>{p}</p>)}</div>
+          </section>
+        ))}
+      </div>
     </>
   );
 };

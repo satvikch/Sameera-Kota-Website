@@ -79,6 +79,21 @@ export function procedureListLd(procedures: readonly Procedure[]) {
   };
 }
 
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const to24 = (t: string) => {
+  const m = t.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+  return m && `${String((+m[1] % 12) + (/pm/i.test(m[3]) ? 12 : 0)).padStart(2, '0')}:${m[2]}`;
+};
+/** The published hours as schema. Lines without clock times ("By appointment") are left out. */
+function openingHours(rows: readonly { days: string; time: string }[]) {
+  const out = rows.flatMap((r) => {
+    const [a, b = a] = r.days.split(/\s*[–-]\s*/).map((d) => DAYS.findIndex((x) => x.startsWith(d.trim().slice(0, 3))));
+    const [opens, closes] = r.time.split(/\s*[–-]\s*/).map(to24);
+    return a >= 0 && b >= a && opens && closes ? [{ '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS.slice(a, b + 1), opens, closes }] : [];
+  });
+  return out.length ? out : undefined;
+}
+
 /**
  * Global entity @graph (WebSite + MedicalClinic/LocalBusiness + Physician),
  * rendered once on every prerendered page from components/Layout.tsx. NAP,
@@ -89,6 +104,15 @@ export function procedureListLd(procedures: readonly Procedure[]) {
 export function siteGraphLd() {
   const { doctor } = site;
   const p = doctor.practice;
+  const address = {
+      '@type': 'PostalAddress',
+      streetAddress: `${p.addressLine1}, ${p.addressLine2}`,
+      addressLocality: p.city,
+      addressRegion: p.state,
+      postalCode: p.pincode,
+      addressCountry: 'IN',
+    };
+  const hours = openingHours(p.hoursGrouped);
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -108,19 +132,14 @@ export function siteGraphLd() {
         telephone: p.phone,
         email: p.email,
         image: DEFAULT_OG_IMAGE,
+        logo: `${SITE_ORIGIN}/brand/logo-512.png`,
         description:
           'General, laparoscopic and laser surgical practice of Dr. Sameera K at Susheela Hospital, SRK Puram, Kothapet, Hyderabad.',
         priceRange: '$$',
         currenciesAccepted: 'INR',
         medicalSpecialty: 'Surgical',
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: `${p.addressLine1}, ${p.addressLine2}`,
-          addressLocality: p.city,
-          addressRegion: p.state,
-          postalCode: p.pincode,
-          addressCountry: 'IN',
-        },
+        address,
+        ...(hours && { openingHoursSpecification: hours }),
         areaServed: [
           { '@type': 'Place', name: 'Kothapet, Hyderabad' },
           { '@type': 'Place', name: 'Dilsukhnagar, Hyderabad' },
@@ -137,6 +156,7 @@ export function siteGraphLd() {
         '@type': 'Physician',
         '@id': PHYSICIAN_ID,
         name: doctor.name,
+        alternateName: 'Dr. Sameera Kota',
         honorificPrefix: 'Dr.',
         gender: 'https://schema.org/Female',
         url: `${SITE_ORIGIN}/about`,
@@ -144,6 +164,7 @@ export function siteGraphLd() {
         telephone: p.phone,
         email: p.email,
         jobTitle: doctor.title,
+        address,
         medicalSpecialty: 'Surgical',
         hasCredential: [
           { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'MBBS' },
@@ -171,6 +192,9 @@ export function siteGraphLd() {
           'Breast lump excision',
           'Diabetic foot surgery',
           'Soft-tissue abscess drainage',
+          'Hydrocele surgery',
+          'Lipoma and sebaceous cyst excision',
+          'Varicose vein laser treatment',
         ],
         sameAs: [p.socials.instagram, p.socials.facebook, p.socials.googleMaps],
         worksFor: { '@id': CLINIC_ID },

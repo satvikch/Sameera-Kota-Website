@@ -1,383 +1,135 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Clock, Hotel, Home, Briefcase, Sparkles, AlertTriangle } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { site } from '../content/site';
-import { Reveal } from '../components/ui/Reveal';
-import { CTABanner } from '../components/CTABanner';
-import { Seo } from '../components/ui/Seo';
-import { Breadcrumbs } from '../components/ui/Breadcrumbs';
+import { symptoms } from '../content/home';
+import { OneCard } from '../components/core/Frame';
+import type { Procedure, Video } from '../types';
+import { PageHead } from '../components/core/PageHead';
+import { Art, procedureArt } from '../components/core/Art';
+import { Disclosure } from '../components/core/Disclosure';
+import { Ink, Rise } from '../components/core/Type';
+import { Roll } from '../components/core/Roll';
+import { Reveal } from '../components/core/Reveal';
 import { Byline } from '../components/Byline';
+import { Seo } from '../components/ui/Seo';
 import { VideoEmbed } from '../components/ui/VideoEmbed';
-import { Disclosure } from '../components/ui/Disclosure';
 import { assetUrl } from '../components/ui/asset';
-import type { Video, ProcedureDetailed, Procedure } from '../types';
 import { medicalProcedureLd, faqPageLd, breadcrumbLd } from '../components/ui/jsonld';
+
+const Block: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
+  <Reveal className="grid gap-5 border-t border-line py-10 lg:grid-cols-[17rem_1fr] lg:gap-12 lg:py-14">
+    <h2 className="h2">{title}</h2>
+    <div className="max-w-[44rem] space-y-4">{children}</div>
+  </Reveal>
+);
+const List: React.FC<{ items: readonly string[] }> = ({ items }) => <ul className="list">{items.map((x) => <li key={x}>{x}</li>)}</ul>;
 
 export const ProcedureDetailPage: React.FC = () => {
   const { slug } = useParams();
-  const index = site.procedures.findIndex((p) => p.slug === slug);
-  const procedure = index >= 0 ? site.procedures[index] : undefined;
+  const all = site.procedures as readonly Procedure[];
+  const index = all.findIndex((x) => x.slug === slug);
 
-  if (!procedure) {
+  if (index < 0) {
     return (
-      <section className="atlas-section bg-paper-100">
-        <div className="atlas-container text-center max-w-xl mx-auto">
-          <Seo
-            title="Procedure not found · Dr. Sameera K"
-            description="That procedure page could not be found. Browse the full list of laparoscopic and laser procedures offered by Dr. Sameera K in Kothapet, Hyderabad."
-            path="/procedures"
-          />
-          <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-rose-600 mb-4">
-            Procedure not found
-          </p>
-          <h1 className="atlas-display text-4xl md:text-5xl">We couldn't find that procedure.</h1>
-          <p className="mt-6 text-ink-700">Take a look at the full list instead.</p>
-          <div className="mt-8">
-            <Link
-              to="/procedures"
-              className="inline-flex items-center gap-2 border-b border-ink-900 pb-1 text-sm hover:text-rose-600"
-            >
-              <ArrowLeft size={14} strokeWidth={1.5} /> Back to all procedures
-            </Link>
-          </div>
-        </div>
-      </section>
+      <>
+        <Seo title="Page not found · Dr. Sameera K" description="That page could not be found. See the full list of conditions treated by Dr. Sameera K in Kothapet, Hyderabad." path="/procedures" />
+        <PageHead trail={[{ label: 'Home', to: '/' }, { label: 'Not found' }]} title={<>We can’t find <em>that one</em></>} art={['lens']}>
+          <Link to="/procedures" className="btn mt-8">See all conditions</Link>
+        </PageHead>
+      </>
     );
   }
 
-  const d: ProcedureDetailed | undefined = procedure.detailed;
-  const video = (site.videos as readonly Video[]).find((v) => v.procedureSlug === procedure.slug);
-  const hasImage = procedure.imageUrl && !procedure.imageUrl.startsWith('{{');
-  const credit = (procedure as Procedure).imageCredit;
-  const imgSrc = assetUrl(procedure.imageUrl);
+  const p = all[index];
+  const next = all[(index + 1) % all.length];
+  const d = p.detailed;
+  const video = (site.videos as readonly Video[]).find((v) => v.procedureSlug === p.slug);
+  const facts = d && [
+    { k: 'Time in theatre', v: d.sessionInfo.duration },
+    { k: 'In hospital', v: d.sessionInfo.stay },
+    { k: 'Rest at home', v: d.sessionInfo.recoveryAtHome },
+    { k: 'Back to work', v: d.sessionInfo.returnToWork },
+  ];
 
   return (
     <>
       <Seo
-        title={`${procedure.title} · Dr. Sameera K, Kothapet`}
-        description={procedure.summary}
-        path={`/procedures/${procedure.slug}`}
+        title={p.seoTitle ?? `${p.title} · Dr. Sameera K, Kothapet`}
+        description={p.seoDescription ?? p.summary}
+        path={`/procedures/${p.slug}`}
         type="article"
-        jsonLd={[
-          medicalProcedureLd(procedure),
-          ...(d ? [faqPageLd(d.faqs)] : []),
-          breadcrumbLd([
-            { label: 'Home', path: '/' },
-            { label: 'Procedures', path: '/procedures' },
-            { label: procedure.title },
-          ]),
-        ]}
+        jsonLd={[medicalProcedureLd(p), ...(d ? [faqPageLd(d.faqs)] : []), breadcrumbLd([{ label: 'Home', path: '/' }, { label: 'Conditions', path: '/procedures' }, { label: p.title }])]}
       />
-      <section className="atlas-section !pb-10 md:!pb-14">
-        <div className="atlas-container">
-          <Reveal>
-            <Breadcrumbs
-              className="mb-6"
-              trail={[
-                { label: 'Home', to: '/' },
-                { label: 'Procedures', to: '/procedures' },
-                { label: procedure.title },
-              ]}
-            />
-            <Link
-              to="/procedures"
-              className="inline-flex items-center gap-2 text-sm text-ink-500 hover:text-ink-900 mb-10"
-            >
-              <ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" />
-              Back to all procedures
-            </Link>
-
-            <div className="pb-8 border-b-2 border-ink-900">
-              <p className="atlas-chapter">
-                <span className="atlas-lead-rule" aria-hidden="true" />
-                {procedure.category}
-              </p>
-              <h1 className="mt-6 atlas-display text-5xl md:text-6xl lg:text-7xl text-ink-900 leading-[0.96]">
-                {procedure.title}
-              </h1>
-              <p className="mt-6 text-lg md:text-xl text-ink-700 leading-relaxed max-w-3xl">
-                {procedure.summary}
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-[1fr_14rem] gap-8 pt-8">
-              <ul className="space-y-1">
-                {procedure.bullets.map((b, i) => (
-                  <li key={i} className="grid grid-cols-[3rem_1fr] gap-4 items-baseline">
-                    <span className="font-mono text-[10px] tracking-[0.12em] text-ink-300">
-                      · {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <span className="text-sm text-ink-900">{b}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="md:border-l md:border-paper-300 md:pl-6 atlas-margin text-sm">
-                {procedure.disclaimer}
-              </p>
-            </div>
-          </Reveal>
+      <PageHead trail={[{ label: 'Home', to: '/' }, { label: 'Conditions', to: '/procedures' }, { label: p.title }]} title={<span className="block text-[0.8em]">{p.title}</span>} lede={p.summary} side={<><OneCard className="on-tint"><Art name={procedureArt(p.slug)} size={200} /></OneCard>{symptoms[p.slug] && <Ink className="mx-auto mt-2 max-w-[22rem] text-center">{`“${symptoms[p.slug].feel}.” ==Sound familiar?==`}</Ink>}</>}>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link to="/contact" className="btn"><Roll>Book a visit</Roll></Link>
+          <a href={`tel:${site.doctor.practice.phone}`} className="btn quiet">{site.doctor.practice.phoneDisplay}</a>
         </div>
-      </section>
+      </PageHead>
 
-      <section className="atlas-section bg-paper-100 !pt-10 md:!pt-14">
-        <div className="atlas-container">
-          <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7 space-y-10">
-              {hasImage && (
-                <Reveal>
-                  <figure className="atlas-plate bg-paper-50 overflow-hidden">
-                    <div className="flex aspect-[16/10] items-center justify-center bg-white p-6">
-                      <img
-                        src={imgSrc}
-                        alt={procedure.imageAlt}
-                        className="max-h-full max-w-full object-contain"
-                        loading="eager"
-                      />
-                    </div>
-                    <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-paper-300 px-5 py-3">
-                      <span className="atlas-figcap">{procedure.imageAlt}</span>
-                      {credit && (
-                        <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-ink-300">
-                          {credit}
-                        </span>
-                      )}
-                    </figcaption>
-                  </figure>
-                </Reveal>
-              )}
+      {facts && (
+        <section className="wrap" aria-label="At a glance">
+          <dl className="grid gap-x-8 gap-y-7 rounded-[2.2rem] bg-tint p-[clamp(1.6rem,3vw,2.75rem)] sm:grid-cols-2 xl:grid-cols-4">
+            {facts.map((f) => <div key={f.k} className="fact"><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
+          </dl>
+          <Ink className="mt-6">These are ==typical== times. Ask her about yours.</Ink>
+        </section>
+      )}
 
-              {d && (
-                <Reveal>
-                  <article>
-                    <p className="atlas-label mb-5">Overview</p>
-                    <div className="space-y-5 text-ink-700 leading-relaxed max-w-prose">
-                      {d.overview.map((p, i) => (
-                        <p key={i}>{p}</p>
-                      ))}
-                    </div>
-                  </article>
-                </Reveal>
-              )}
+      <div className="wrap pt-16 lg:pt-24">
+        <Block title="What’s going on">
+          {d ? d.overview.map((x) => <p key={x}>{x}</p>) : <p>{p.procedureOverview}</p>}
+          {p.imageUrl && !p.imageUrl.startsWith('{{') && (
+            <figure className="pt-4">
+              <div className="grid place-items-center rounded-[1.75rem] bg-white p-6"><img src={assetUrl(p.imageUrl)} alt={p.imageAlt ?? ''} loading="lazy" className="h-[clamp(14rem,28vw,24rem)] w-full object-contain" /></div>
+              <figcaption className="mt-3 text-base text-soft">{p.imageAlt}{p.imageCredit && `. ${p.imageCredit}`}</figcaption>
+            </figure>
+          )}
+        </Block>
+        {d?.symptoms && d.symptoms.length > 0 && <Block title="When to come in"><List items={d.symptoms} /></Block>}
+        {d?.diagnosis && <Block title="How we find out"><p>{d.diagnosis}</p></Block>}
+        <Block title="What she does"><p>{d ? d.howItWorks : p.procedureOverview}</p>{d && <p>{p.procedureOverview}</p>}</Block>
+        {d && <Block title="Why people choose it"><List items={d.benefits} /></Block>}
+        <Block title="Is it for you?"><p>{p.candidates}</p><p>{p.disclaimer}</p></Block>
+        {video && (
+          <Block title="Hear it from her">
+            <VideoEmbed youtubeId={video.youtubeId} title={video.title} />
+            <p className="text-base text-soft">{video.title}. On {video.source}{video.lang === 'te' ? ', in Telugu' : ''}.</p>
+          </Block>
+        )}
+      </div>
 
-              {d && (
-                <Reveal>
-                  <article>
-                    <p className="atlas-label mb-5">How the surgery works</p>
-                    <p className="text-ink-700 leading-relaxed max-w-prose">{d.howItWorks}</p>
-                  </article>
-                </Reveal>
-              )}
-
-              {video && (
-                <Reveal>
-                  <article>
-                    <p className="atlas-label mb-5">Watch Dr. Sameera explain it</p>
-                    <figure lang={video.lang}>
-                      <VideoEmbed
-                        youtubeId={video.youtubeId}
-                        title={video.title}
-                        className="border border-paper-300"
-                      />
-                      <figcaption className="mt-4">
-                        <p className="atlas-display text-lg text-ink-900 leading-tight">{video.title}</p>
-                        <p className="mt-3 font-mono text-[10px] tracking-[0.18em] uppercase text-ink-500">
-                          As featured on {video.source}
-                          {video.lang === 'te' ? ' · Telugu' : ''}
-                        </p>
-                      </figcaption>
-                    </figure>
-                  </article>
-                </Reveal>
-              )}
-
-              {d?.symptoms && d.symptoms.length > 0 && (
-                <Reveal>
-                  <article>
-                    <p className="atlas-label mb-5">Symptoms — when to see a surgeon</p>
-                    <ul className="grid md:grid-cols-2 gap-x-8 gap-y-3">
-                      {d.symptoms.map((s, i) => (
-                        <li key={i} className="grid grid-cols-[2rem_1fr] gap-3 items-baseline">
-                          <span className="font-mono text-[10px] tracking-[0.12em] text-rose-600">
-                            {String(i + 1).padStart(2, '0')} ·
-                          </span>
-                          <span className="text-sm text-ink-900 leading-snug">{s}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                </Reveal>
-              )}
-
-              {d?.diagnosis && (
-                <Reveal>
-                  <article>
-                    <p className="atlas-label mb-5">How it&rsquo;s diagnosed</p>
-                    <p className="text-ink-700 leading-relaxed max-w-prose">{d.diagnosis}</p>
-                  </article>
-                </Reveal>
-              )}
-
-              <Reveal>
-                <article className="grid md:grid-cols-2 gap-x-10 gap-y-8 border-t border-paper-300 pt-10">
-                  <div>
-                    <p className="atlas-label mb-4">Who this is for</p>
-                    <p className="text-sm text-ink-700 leading-relaxed">{procedure.candidates}</p>
-                  </div>
-                  <div>
-                    <p className="atlas-label mb-4">What happens in theatre</p>
-                    <p className="text-sm text-ink-700 leading-relaxed">{procedure.procedureOverview}</p>
-                  </div>
-                </article>
-              </Reveal>
-
-              {d && (
-                <Reveal>
-                  <article>
-                    <p className="atlas-label mb-5">Benefits</p>
-                    <ul className="grid md:grid-cols-2 gap-x-8 gap-y-3">
-                      {d.benefits.map((b, i) => (
-                        <li key={i} className="grid grid-cols-[2rem_1fr] gap-3 items-baseline">
-                          <span className="font-mono text-[10px] tracking-[0.12em] text-rose-600">
-                            {String(i + 1).padStart(2, '0')} ·
-                          </span>
-                          <span className="text-sm text-ink-900 leading-snug">{b}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                </Reveal>
-              )}
-
-              {d && (
-                <Reveal>
-                  <article className="border-y-2 border-ink-900 py-8 relative">
-                    <div className="flex items-start gap-4">
-                      <AlertTriangle size={20} strokeWidth={1.5} className="text-signal mt-1 flex-shrink-0" aria-hidden="true" />
-                      <div>
-                        <p className="atlas-label mb-3" style={{ color: '#C2342B' }}>
-                          Honest risks
-                        </p>
-                        <p className="text-ink-700 leading-relaxed max-w-prose">{d.honestRisks}</p>
-                      </div>
-                    </div>
-                  </article>
-                </Reveal>
-              )}
-
-              {d && (
-                <Reveal>
-                  <Disclosure summary="Preparation &amp; recovery">
-                    <div className="grid md:grid-cols-2 gap-x-10 gap-y-8">
-                      <div>
-                        <p className="atlas-label mb-5">Before surgery</p>
-                        <ul className="space-y-3">
-                          {d.preCare.map((c, i) => (
-                            <li key={i} className="grid grid-cols-[2rem_1fr] gap-3 items-baseline text-sm text-ink-700 leading-snug">
-                              <span className="font-mono text-[10px] text-ink-300">
-                                pre.{String(i + 1).padStart(2, '0')}
-                              </span>
-                              <span>{c}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div>
-                        <p className="atlas-label mb-5">After surgery</p>
-                        <ul className="space-y-3">
-                          {d.postCare.map((c, i) => (
-                            <li key={i} className="grid grid-cols-[2rem_1fr] gap-3 items-baseline text-sm text-ink-700 leading-snug">
-                              <span className="font-mono text-[10px] text-ink-300">
-                                post.{String(i + 1).padStart(2, '0')}
-                              </span>
-                              <span>{c}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  </Disclosure>
-                </Reveal>
-              )}
-
-              {d && d.faqs.length > 0 && (
-                <Reveal>
-                  <article>
-                    <p className="atlas-label mb-5">Patients often ask</p>
-                    <div className="border-b border-paper-300">
-                      {d.faqs.map((f, i) => (
-                        <Disclosure key={i} summary={f.question}>
-                          <p className="text-ink-700 leading-relaxed max-w-prose">{f.answer}</p>
-                        </Disclosure>
-                      ))}
-                    </div>
-                  </article>
-                </Reveal>
-              )}
-              <Byline />
-            </div>
-
-            {/* Sticky sidebar — at-a-glance table */}
-            <aside className="lg:col-span-5 lg:sticky lg:top-28 h-fit space-y-6">
-              {d && (
-                <div className="atlas-plate bg-paper-50 relative">
-                  <span className="atlas-corner atlas-corner-tl" aria-hidden="true" />
-                  <span className="atlas-corner atlas-corner-tr" aria-hidden="true" />
-                  <span className="atlas-corner atlas-corner-bl" aria-hidden="true" />
-                  <span className="atlas-corner atlas-corner-br" aria-hidden="true" />
-                  <div className="px-5 py-4 border-b border-paper-300">
-                    <p className="atlas-label">At a glance</p>
-                  </div>
-                  <dl className="divide-y divide-paper-300">
-                    {[
-                      { icon: Clock, term: 'Theatre time', def: d.sessionInfo.duration },
-                      { icon: Hotel, term: 'Hospital stay', def: d.sessionInfo.stay },
-                      { icon: Home, term: 'Rest at home', def: d.sessionInfo.recoveryAtHome },
-                      { icon: Briefcase, term: 'Back to work', def: d.sessionInfo.returnToWork },
-                      { icon: Sparkles, term: 'Results visible', def: d.sessionInfo.resultsVisibleIn },
-                    ].map(({ icon: Icon, term, def }) => (
-                      <div key={term} className="grid grid-cols-[8.5rem_1fr] items-start px-5 py-3 gap-4">
-                        <dt className="flex items-center gap-2 font-mono text-[10px] tracking-[0.1em] uppercase text-ink-500">
-                          <Icon size={13} strokeWidth={1.5} aria-hidden="true" />
-                          {term}
-                        </dt>
-                        <dd className="text-sm text-ink-900 leading-snug">{def}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              )}
-
-              <div className="bg-ink-900 text-paper-100 p-7">
-                <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-paper-100/60 mb-3">
-                  Next step
-                </p>
-                <p className="atlas-display text-2xl leading-tight">
-                  Talk it through first.
-                </p>
-                <p className="mt-3 text-sm text-paper-100/75 leading-relaxed">
-                  A consultation is less costly than a wrong surgical decision. Bring your reports, your questions, and someone you trust.
-                </p>
-                <Link
-                  to="/contact"
-                  className="mt-6 inline-flex items-center justify-center w-full bg-rose-500 text-paper-50 h-12 px-5 hover:bg-rose-600 transition-colors text-sm tracking-tight"
-                >
-                  Book a consultation
-                </Link>
-              </div>
-            </aside>
+      {d && (
+        <section className="deep sec" aria-labelledby="risk-h">
+          <div className="wrap grid gap-6 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+            <Rise id="risk-h" className="h1">The honest <em>small print</em></Rise>
+            <Reveal><p className="lede !text-deep">{d.honestRisks}</p><p className="mt-6 text-soft">Recovery, in short: {p.downtime}</p></Reveal>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <CTABanner
-        chapter="Next step"
-        heading={
-          <>
-            Ready to take the next step? <span className="text-rose-300">We're here.</span>
-          </>
-        }
-        body="Send a short note on WhatsApp or email. We reply within one working day."
-      />
+      {d && (
+        <section className="sec wrap grid gap-4 lg:grid-cols-2" aria-label="Before and after surgery">
+          {([['bag', 'Before you come in', d.preCare], ['shoe', 'Once you’re home', d.postCare]] as const).map(([art, title, items], i) => (
+            <Reveal key={art} index={i} className="card on-tint"><Art name={art} size={96} /><h2 className="h2 mb-4 mt-7">{title}</h2><List items={items} /></Reveal>
+          ))}
+        </section>
+      )}
+
+      <div className="wrap pb-20">
+        {d && d.faqs.length > 0 && (
+          <section className="grid gap-6 pb-16 lg:grid-cols-[17rem_1fr] lg:gap-12" aria-labelledby="faq-h">
+            <h2 id="faq-h" className="h2">People often ask</h2>
+            <div className="max-w-[48rem] border-b border-line">{d.faqs.map((f) => <Disclosure key={f.question} title={f.question}>{f.answer}</Disclosure>)}</div>
+          </section>
+        )}
+        <Byline />
+        <Link to={`/procedures/${next.slug}`} className="tile on-tint mt-14 !flex-row items-center justify-between gap-6">
+          <span><span className="text-soft">Read next</span><span className="h2 mt-1 block">{next.title}</span></span>
+          <span className="flex items-center gap-6"><Art name={procedureArt(next.slug)} size={84} className="max-sm:!hidden" /><ArrowRight size={26} strokeWidth={1.5} aria-hidden="true" /></span>
+        </Link>
+      </div>
     </>
   );
 };

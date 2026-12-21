@@ -7,7 +7,8 @@
       "text": "Right from my first visit I felt convinced I was in the right hands. She is efficient and genuinely cares for her patients. I underwent laser surgery for piles, had excellent guidance throughout, and recovered quickly.",
       "rating": 5,
       "dateLabel": "January 2026",
-      "source": "Google"
+      "source": "Google",
+      "mark": "in the right hands"
     },
     {
       "id": "g-chitrarekha",
@@ -16,7 +17,8 @@
       "text": "An excellent experience for my laser piles surgery. It was relatively painless with a quick recovery, and the staff were good throughout.",
       "rating": 5,
       "dateLabel": "March 2026",
-      "source": "Google"
+      "source": "Google",
+      "mark": "relatively painless with a quick recovery"
     },
     {
       "id": "g-chaitanya",
@@ -25,7 +27,8 @@
       "text": "I had EVLA laser ablation for my leg varicose veins with her. Very happy with the minimally invasive technique.",
       "rating": 5,
       "dateLabel": "March 2026",
-      "source": "Google"
+      "source": "Google",
+      "mark": "Very happy"
     },
     {
       "id": "g-lokesh",
@@ -34,7 +37,8 @@
       "text": "An efficient and clear-minded surgeon who is genuinely empathetic towards a patient’s suffering. I’m happy to have had my surgery done by her.",
       "rating": 5,
       "dateLabel": "April 2026",
-      "source": "Google"
+      "source": "Google",
+      "mark": "genuinely empathetic"
     },
     {
       "id": "g-saiprasanna",
@@ -43,7 +47,8 @@
       "text": "Highly recommend her. She is very knowledgeable and supportive, explains everything clearly, and takes time with each patient.",
       "rating": 5,
       "dateLabel": "January 2026",
-      "source": "Google"
+      "source": "Google",
+      "mark": "explains everything clearly"
     },
     {
       "id": "g-vijay",
@@ -52,7 +57,8 @@
       "text": "Dr. Sameera provided attentive and responsible care for my child. Communication was clear, and the whole experience was handled with care and professionalism.",
       "rating": 5,
       "dateLabel": "December 2025",
-      "source": "Google"
+      "source": "Google",
+      "mark": "Communication was clear"
     }
   ]
 }

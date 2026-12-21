@@ -1,189 +1,54 @@
 import React from 'react';
-import { FileText, MapPin, Car, MessageCircle, Phone, Mail, AlertCircle } from 'lucide-react';
-import { ContactSection } from '../components/ContactSection';
-import { Reveal } from '../components/ui/Reveal';
-import { SectionHeading } from '../components/ui/SectionHeading';
+import { site } from '../content/site';
+import { BookingForm } from '../components/BookingForm';
+import { Visit } from '../components/home/Visit';
+import { PageHead } from '../components/core/PageHead';
+import { Art } from '../components/core/Art';
+import { Fan } from '../components/core/Frame';
+import { Faq } from '../components/Faq';
+import { OpenNow } from '../components/OpenNow';
+import { assetUrl } from '../components/ui/asset';
+import { Reveal } from '../components/core/Reveal';
+import { Drift } from '../components/core/Drift';
+import { Ink, Rise } from '../components/core/Type';
 import { Seo } from '../components/ui/Seo';
-import { breadcrumbLd } from '../components/ui/jsonld';
+import { breadcrumbLd, faqPageLd } from '../components/ui/jsonld';
 import seo from '../content/data/seo.json';
 
-const BEFORE_YOU_ARRIVE = [
-  {
-    icon: FileText,
-    title: 'What to bring',
-    items: [
-      'Any previous scans, reports, or discharge summaries',
-      'A written list of current medications with doses',
-      'A note of any known allergies',
-      'Your health-insurance card, if you have one',
-      'Someone you trust, if you’d like a second pair of ears',
-    ],
-  },
-  {
-    icon: MapPin,
-    title: 'How to find us',
-    items: [
-      'Susheela Hospital, 11-12-147, Road No. 3',
-      'SRK Puram, Kothapet, Hyderabad',
-      'The clinic is on the main road — look for the hospital’s front-facing entrance',
-      'Call from the gate if you can’t spot the sign',
-    ],
-  },
-  {
-    icon: Car,
-    title: 'Parking & transport',
-    items: [
-      'Two-wheeler and four-wheeler parking on the hospital premises',
-      'Dilsukhnagar metro is the nearest rail connection',
-      'TSRTC buses 290, 293 stop within five minutes’ walking distance',
-      'Cab drop-off directly at the hospital entrance',
-    ],
-  },
+const { practice } = site.doctor;
+const WAYS = [
+  { art: 'cup', title: 'Call', line: practice.phoneDisplay, href: `tel:${practice.phone}` },
+  { art: 'chat', title: 'WhatsApp', line: 'Ask in your own words', href: `https://wa.me/${practice.whatsapp}` },
+  { art: 'lens', title: 'Email', line: practice.email, href: `mailto:${practice.email}` },
+] as const;
+const BRING = ['Old scans, reports or discharge summaries', 'Your medicines, with doses', 'A note of any allergies', 'Your insurance card, if you have one', 'Someone you trust, if you’d like a second pair of ears'];
+
+const CARDS = [
+  { key: 'room', className: 'photo-card', caption: 'Book a time', to: '#book', face: <><img width={1200} height={800} src={assetUrl('/img/room.webp')} alt="Consultation room at Susheela Hospital" className="h-full w-full object-cover" draggable={false} /><span className="tab"><OpenNow /></span></> },
+  { key: 'map', className: 'on-tint', caption: 'Get directions', to: practice.mapDirectionsUrl, face: <span className="say-c"><Art name="pin" size={96} className="mx-auto" /><span className="mt-2 block font-semibold">{practice.clinicName}</span><span className="block">Kothapet, Hyderabad</span></span> },
+  { key: 'bring', className: 'pop on-pop', caption: 'What to bring', to: '#bring', face: <span className="say-c"><Art name="bag" size={96} className="mx-auto" /><span className="mt-2 block font-semibold">Old reports, medicines</span><span className="block">and any questions</span></span> },
+  { key: 'ask', className: 'on-tint', caption: 'See common questions', to: '#ask-h', face: <span className="say-c"><Art name="chat" size={96} className="mx-auto" /><span className="mt-2 block font-semibold">Insurance? Fasting?</span><span className="block">We’ve answered those</span></span> },
 ];
 
-const REPLY_CHANNELS = [
-  {
-    icon: Phone,
-    channel: 'Phone',
-    window: 'Clinic hours',
-    promise: 'Answered live whenever the clinic is open. Voicemail is returned within the same working day.',
-  },
-  {
-    icon: MessageCircle,
-    channel: 'WhatsApp',
-    window: '4 hours (clinic hours)',
-    promise: 'The fastest way to reach us for non-urgent questions. Out-of-hours notes are replied to the next morning.',
-  },
-  {
-    icon: Mail,
-    channel: 'Email',
-    window: '1 working day',
-    promise: 'Best for longer queries or if you need to attach reports. Replied within one working day.',
-  },
-  {
-    icon: AlertCircle,
-    channel: 'Emergency',
-    window: '24 \u00d7 7',
-    promise: 'For acute abdominal pain, heavy bleeding or an urgent post-op concern — call the emergency number shown at the top of every page.',
-  },
-];
-
-export const ContactPage: React.FC = () => {
-  return (
-    <>
-      <Seo
-        title={seo.contact.title}
-        description={seo.contact.description}
-        path="/contact"
-        jsonLd={breadcrumbLd([{ label: 'Home', path: '/' }, { label: 'Contact' }])}
-      />
-      <ContactSection />
-
-      {/* ───────────────────── Before you arrive ───────────────────── */}
-      <section className="atlas-section bg-paper-200">
-        <div className="atlas-container">
-          <Reveal>
-            <SectionHeading
-              chapter="Before you arrive"
-              title={
-                <>
-                  Small things that make a <span className="text-rose-600">first visit smoother</span>.
-                </>
-              }
-              lede="Nothing here is essential — we can still see you if you arrive with none of it. But any of it helps us use the consultation time well."
-            />
-          </Reveal>
-
-          <Reveal delay={0.08}>
-            <div className="mt-14 grid gap-6 md:grid-cols-3">
-              {BEFORE_YOU_ARRIVE.map((col) => {
-                const Icon = col.icon;
-                return (
-                  <article
-                    key={col.title}
-                    className="atlas-plate bg-paper-50 relative p-7"
-                  >
-                    <span className="flex h-10 w-10 items-center justify-center border border-ink-900 bg-paper-100 text-ink-900 mb-5">
-                      <Icon size={16} strokeWidth={1.5} aria-hidden="true" />
-                    </span>
-                    <h3 className="atlas-display text-xl text-ink-900 leading-tight mb-4">
-                      {col.title}
-                    </h3>
-                    <ul className="space-y-2.5">
-                      {col.items.map((item, i) => (
-                        <li
-                          key={i}
-                          className="flex gap-3 text-sm text-ink-700 leading-snug"
-                        >
-                          <span
-                            className="mt-2 h-1 w-3 flex-shrink-0 bg-rose-500"
-                            aria-hidden="true"
-                          />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                );
-              })}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ───────────────────── How we reply ───────────────────── */}
-      <section className="atlas-section bg-paper-100">
-        <div className="atlas-container">
-          <Reveal>
-            <SectionHeading
-              chapter="How we reply"
-              title={
-                <>
-                  What to <span className="text-rose-600">expect from us</span> when you reach out.
-                </>
-              }
-              lede="If we’re slower than this, please chase — something has gone wrong on our end."
-            />
-          </Reveal>
-
-          <Reveal delay={0.08}>
-            <div className="mt-14 border-y-2 border-ink-900">
-              <div className="hidden md:grid grid-cols-[12rem_14rem_1fr] gap-8 px-6 py-4 border-b border-paper-300 bg-paper-200">
-                <span className="atlas-label">Channel</span>
-                <span className="atlas-label">Expected reply</span>
-                <span className="atlas-label">Best for</span>
-              </div>
-              <ul>
-                {REPLY_CHANNELS.map((row) => {
-                  const Icon = row.icon;
-                  return (
-                    <li
-                      key={row.channel}
-                      className="grid grid-cols-1 md:grid-cols-[12rem_14rem_1fr] gap-x-8 gap-y-2 px-6 py-6 border-b border-paper-300 last:border-b-0"
-                    >
-                      <div className="flex items-center gap-3">
-                        <Icon
-                          size={16}
-                          strokeWidth={1.5}
-                          className="text-rose-600 flex-shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span className="atlas-display text-lg text-ink-900 leading-tight">
-                          {row.channel}
-                        </span>
-                      </div>
-                      <span className="font-mono text-sm text-ink-900">{row.window}</span>
-                      <p className="text-sm text-ink-700 leading-relaxed max-w-prose">
-                        {row.promise}
-                      </p>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-    </>
-  );
-};
+export const ContactPage: React.FC = () => (
+  <>
+    <Seo title={seo.contact.title} description={seo.contact.description} path="/contact" jsonLd={[breadcrumbLd([{ label: 'Home', path: '/' }, { label: 'Contact' }]), faqPageLd(site.faq)]} />
+    <PageHead trail={[{ label: 'Home', to: '/' }, { label: 'Contact' }]} title={<>Say hello. <em>We’ll take it from there.</em></>} lede="Call, message or fill in the form. Whichever feels easiest today." side={<Fan label="Before you visit, one card each" cards={CARDS} />} />
+    <section className="wrap" aria-label="Ways to reach the clinic">
+      <ul className="grid gap-4 lg:grid-cols-3">
+        {WAYS.map((w) => (
+          <li key={w.title} className="min-w-0"><a href={w.href} {...(w.href.startsWith('https') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="tile on-tint !flex-row items-center gap-4 max-sm:!px-5 sm:gap-5"><Art name={w.art} size={72} className="max-sm:h-12 max-sm:w-12" /><span className="min-w-0"><span className="h2 block">{w.title}</span><span className="a [overflow-wrap:anywhere]">{w.line}</span></span></a></li>
+        ))}
+      </ul>
+    </section>
+    <section className="sec wrap grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
+      <div id="book"><Rise className="h1 mb-9">Tell us <em>a little</em></Rise><BookingForm /></div>
+      <div id="bring" className="self-start"><Reveal className="card on-tint"><Drift by={14} turn={6} className="w-fit"><Art name="bag" size={110} /></Drift><h2 className="h2 mb-4 mt-7">Worth bringing along</h2><ul className="list">{BRING.map((b) => <li key={b}>{b}</li>)}</ul><Ink className="mt-6">Forgot something? ~~Panic.~~ Come anyway.</Ink></Reveal></div>
+    </section>
+    <div style={{ background: 'var(--w)' }}><Visit book={false} /></div>
+    <section className="sec wrap" aria-labelledby="ask-h">
+      <div className="mb-10 grid gap-4 lg:grid-cols-[1.2fr_1fr] lg:items-end"><Rise id="ask-h" className="h1">Ask <em>away</em></Rise><Reveal><p className="lede max-w-[26rem]">The questions people ask most before they come in.</p></Reveal></div>
+      <Faq />
+    </section>
+  </>
+);

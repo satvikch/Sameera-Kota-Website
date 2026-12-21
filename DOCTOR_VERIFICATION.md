@@ -48,7 +48,7 @@ Legend: 📍 = where it lives in the code.
     Physician JSON-LD (invisible entity signal, no visible promotion of other brands). Supply the
     confirmed current list of hospitals where she actively consults before this is added.
     📍 `index.html` Physician node; `content/site.ts` → `doctor.practice`
-- [x] **Pincode — confirmed 500035** (owner, June 2026). Now live in the footer, the contact-page
+- [x] **Pincode — now 500102** (changed December 2026 to match drsameerakota.com; was 500035). Now live in the footer, the contact-page
   address, and the `PostalAddress` schema.
   📍 `content/site.ts` → `doctor.practice.pincode`
 - [ ] **Consulting hours.** Placeholders. Until confirmed, the `OpeningHoursSpecification`
@@ -134,3 +134,28 @@ first-party rating violates Google's structured-data policy and Indian consumer 
   📍 `content/site.ts` → `procedures` (`varicose-veins`), `testimonials` (`g-chaitanya`)
 - [ ] **Consent.** Public Google reviews are republished here under the linked source. If the
   practice prefers explicit written consent before re-displaying any named review, collect it.
+
+## Keyhole rebuild (December 2026): new items to approve
+
+- **Line drawings** (`components/core/Figure.tsx`): the position and number of cuts shown for each of the 8 procedures.
+- **Home, dark section:** "A camera goes in through one opening and the instruments through the other two, so the main muscles of the abdominal wall are never cut open."
+- **Facts that differ from the agency's site:** house number (11-12-147 / 149), PIN (500035 / 500102), hours (10–4 / 10–8), email, Google rating and count, years of experience. **House number, PIN, hours, email and years of experience now match it (December 2026); it shows no Google rating.**
+
+## Rebuild of 21 December 2026: please confirm
+
+- [ ] The surgeon in the hero photo is Dr. Sameera K, and she and the hospital agree to its use. The wall colour is tinted to match the site; she is not altered.
+- [ ] "Big worry, tiny cut, big relief." is acceptable as the headline. Not every operation she does uses small cuts.
+- [ ] The plain-language lines in `content/home.ts` (symptom picker and five steps) are clinically acceptable.
+- [ ] "Openings under 1 cm each" holds for her usual keyhole operations.
+- [ ] A female chaperone is present for intimate examinations, and first visits last 30 to 40 minutes.
+- [ ] PIN code: now 500102, to match drsameerakota.com and Google Maps (site owner's choice, 21 December 2026). It replaces the 500035 confirmed in June 2026.
+- [ ] Changed on 21 December 2026 to match drsameerakota.com: house number 11-12-149 (was 147), hours 10 AM to 8 PM (was 4 PM), email drsameerakota64@gmail.com, Instagram, Facebook and map links. Mon to Sat, with Sunday by appointment, was confirmed by the site owner on 21 December 2026.
+- [ ] Experience: "15+ years in medicine, 10+ as a specialist" is taken from drsameerakota.com. Please confirm.
+- [ ] Two new pages need her clinical approval before launch: **Hydrocele surgery** and **Lipoma & cyst removal** (times, stay, recovery, risks and answers were written for this site and are typical figures, not hers).
+- [ ] The surgery drawings on the Home page: open and keyhole gallbladder surgery (four openings), and a varicose vein laser entering near the knee. Please check they match how she works.
+- [ ] The operations list on the Conditions page includes open hernia and open appendix surgery, as listed on drsameerakota.com.
+- [ ] Reviews: one phrase in each Google review is highlighted by us (the words are unchanged). Please confirm she is happy with the phrases, set in `mark` in `content/data/testimonials.json`.
+- [ ] Wording edits, December 2026: long dashes in the clinical text were replaced with ordinary punctuation. Four phrases also changed: "Energy devices for bloodless dissection" is now "Energy devices that limit bleeding"; "No surprises after surgery" was removed; the first line about new breast and thyroid lumps now reads "prompt assessment, without alarm and without delay"; the diabetic foot page now says treatment "addresses all three". Please confirm.
+- [ ] Conditions menu: please confirm the group names (especially "Down below") and where each dot sits on the figure (`bodyMap` in `content/home.ts`).
+- [ ] Review line: every condition page says "Written and clinically reviewed by Dr. Sameera K. Last reviewed June 2026". The hydrocele and lipoma pages were written in December 2026 and have not been reviewed yet. She must read all ten pages, then `reviewedDate` in `content/site.ts` needs the real date.
+- [ ] Opening hours (Mon to Sat, 10 AM to 8 PM) are now also sent to Google as structured data. Please confirm them.
