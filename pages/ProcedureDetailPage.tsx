@@ -46,7 +46,7 @@ export const ProcedureDetailPage: React.FC = () => {
   const d = p.detailed;
   const video = (site.videos as readonly Video[]).find((v) => v.procedureSlug === p.slug);
   const facts = d && [
-    { k: 'Time in theatre', v: d.sessionInfo.duration },
+    { k: 'Operation time', v: d.sessionInfo.duration },
     { k: 'In hospital', v: d.sessionInfo.stay },
     { k: 'Rest at home', v: d.sessionInfo.recoveryAtHome },
     { k: 'Back to work', v: d.sessionInfo.returnToWork },
@@ -89,7 +89,7 @@ export const ProcedureDetailPage: React.FC = () => {
         </Block>
         {d?.symptoms && d.symptoms.length > 0 && <Block title="When to come in"><List items={d.symptoms} /></Block>}
         {d?.diagnosis && <Block title="How we find out"><p>{d.diagnosis}</p></Block>}
-        <Block title="What she does"><p>{d ? d.howItWorks : p.procedureOverview}</p>{d && <p>{p.procedureOverview}</p>}</Block>
+        <Block title="What she does"><p>{p.procedureOverview}</p>{d && <p>{d.howItWorks}</p>}</Block>
         {d && <Block title="Why people choose it"><List items={d.benefits} /></Block>}
         <Block title="Is it for you?"><p>{p.candidates}</p><p>{p.disclaimer}</p></Block>
         {video && (

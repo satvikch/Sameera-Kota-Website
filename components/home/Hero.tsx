@@ -6,6 +6,7 @@ import { Art } from '../core/Art';
 import { TANGLE } from '../core/drawings';
 import { afterHello } from '../core/hello';
 import { onScrollFrame } from '../core/scroll';
+import { Pen } from '../core/Type';
 import { Count, Roll } from '../core/Roll';
 import { W } from '../core/Type';
 
@@ -170,7 +171,11 @@ export const Hero: React.FC = () => {
             <span className="hero-l l3"><span>{' '}<em><W n={4}>big</W> <W n={5}>relief</W></em></span></span>
           </h1>
           <div className="hero-foot">
-            <p className="hero-side">Laser and keyhole surgery with a woman surgeon who explains it first. In Kothapet, Hyderabad.</p>
+            <div className="hero-side">
+              <p className="hero-name"><Pen>Dr. Sameera K</Pen><Art name="doctor" size={62} /></p>
+              <p className="hero-role">Laparoscopic & laser surgeon</p>
+              <p>A woman surgeon who explains it first. In Kothapet, Hyderabad.</p>
+            </div>
             <a href={practice.reviewsUrl} target="_blank" rel="noopener noreferrer" className="rating">
               <b><Count now>{practice.googleRating}</Count></b>
               <span><span aria-hidden="true">★★★★★</span><br /><span className="a">{practice.googleReviewCount} Google reviews</span></span>

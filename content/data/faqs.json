@@ -2,68 +2,68 @@
   "items": [
     {
       "category": "General",
-      "q": "How is laser surgery different from traditional surgery?",
-      "a": "Laser surgery uses targeted energy to destroy or seal tissue without cutting through healthy skin. For piles, fissure and fistula, that means most patients avoid external wounds, recover faster, and need less pain medication than with conventional open surgery."
+      "q": "How is laser surgery different from open surgery?",
+      "a": "The laser treats the problem with controlled heat, through a thin fibre and not a long cut. For piles, some fistulas and varicose veins, that often means less pain and a quicker recovery. It doesn’t suit everyone, and she’ll tell you if another operation is better for you."
     },
     {
       "category": "General",
-      "q": "Is laparoscopic surgery safer than open surgery?",
-      "a": "For most common abdominal operations (gallbladder, hernia, appendix), laparoscopic surgery has smaller wounds, less infection, a shorter hospital stay and a faster return to work. For some complex cases, open surgery remains the safer option; we explain the choice at consultation."
+      "q": "Is keyhole surgery safer than open surgery?",
+      "a": "For many common operations, such as gallbladder, hernia and appendix surgery, keyhole usually means smaller wounds, fewer wound infections and an earlier return to work. In some complex cases open surgery is still the safer choice. She’ll explain which one she advises, and why."
     },
     {
       "category": "General",
-      "q": "Do you see female patients who prefer a female surgeon?",
-      "a": "Yes. Many of our patients book specifically because they prefer a female surgeon for proctology, breast or thyroid concerns. A female chaperone is present by default for intimate examinations."
+      "q": "Can I see a woman surgeon?",
+      "a": "Yes. Dr. Sameera examines you and does the operation herself. A female chaperone is there by default for intimate examinations. She treats men too."
     },
     {
       "category": "Before surgery",
-      "q": "What should I bring to my first consultation?",
-      "a": "Any previous reports or scans, a list of current medications with doses, and a list of known allergies. If you have a family member who helps you make decisions, bring them along. We prefer informed consent over hurried consent."
+      "q": "What should I bring to my first visit?",
+      "a": "Any old reports or scans, a list of your medicines with doses, and a note of any allergies. If someone helps you make decisions, bring them along. There’s no rush to decide on the day."
     },
     {
       "category": "Before surgery",
       "q": "How long before surgery should I stop eating?",
-      "a": "Usually from midnight before the day of surgery: nothing to eat or drink, including water. If your surgery is in the afternoon, the anaesthesia team may adjust the fasting window. You will get written instructions the day before."
+      "a": "Follow the times in your written instructions, because they depend on when your surgery is. Food and water often have different cut-off times. If you take medicines for diabetes, ask us what to do with them on the day."
     },
     {
       "category": "Before surgery",
       "q": "Do I need to stop my blood thinners before surgery?",
-      "a": "Sometimes, and only on specific instructions. Stopping blood thinners without advice can be dangerous. We coordinate with your treating cardiologist or physician if needed."
+      "a": "Sometimes, but never on your own: stopping suddenly can be dangerous. Tell us what you take, and we’ll agree a plan with your heart doctor or physician."
     },
     {
       "category": "After surgery",
       "q": "When can I get back to work?",
-      "a": "Most desk-based jobs: within a week for keyhole procedures. Physical work or heavy lifting: two to six weeks depending on the operation. You will get a specific timeline for your procedure at discharge."
+      "a": "After keyhole surgery, many people return to a desk job in about a week. Physical work or heavy lifting takes two to six weeks, depending on the operation. You’ll get your own dates before you go home."
     },
     {
       "category": "After surgery",
       "q": "How soon can I drive after surgery?",
-      "a": "Once you are off strong painkillers, can sit comfortably for 30 minutes, and can perform an emergency stop without hesitation. For most laparoscopic procedures, that is 3–7 days."
+      "a": "When you’re off strong painkillers, can sit comfortably and can brake hard without pain. After most keyhole operations that takes 3–7 days. The same goes for two-wheelers."
     },
     {
       "category": "After surgery",
-      "q": "Can I contact the clinic if I have a concern after discharge?",
-      "a": "Yes. A WhatsApp channel handles reasonable post-operative questions during clinic hours. For out-of-hours concerns, the emergency number is available; details are printed on your discharge summary."
+      "q": "Can I contact you if I’m worried after going home?",
+      "a": "Yes. Send a WhatsApp message during clinic hours for everyday questions. If something feels urgent, call. If you can’t get through, go to the nearest hospital."
     },
     {
       "category": "Payment",
       "q": "Do you accept health insurance?",
-      "a": "We work with most major Indian health insurance providers, including cashless options for planned admissions. Pre-authorisation is handled by the admin team at Susheela Hospital. Please bring your policy document to the pre-op visit."
+      "a": "Many health insurance plans can be used at Susheela Hospital, including cashless treatment for planned surgery. Cover differs from plan to plan, so please send us your policy details and we’ll help you check before you book."
     },
     {
       "category": "Payment",
-      "q": "What if I do not have insurance?",
-      "a": "Transparent self-pay packages cover consultation, surgery, hospital stay, and the first post-op visit. The exact figure is shared openly before you decide to proceed."
+      "q": "What if I don’t have insurance?",
+      "a": "You can pay for your treatment yourself. A package covers the consultation, surgery, hospital stay and first check-up, and you’ll know the cost before you decide."
     },
     {
       "category": "Emergency",
       "q": "What counts as a surgical emergency?",
-      "a": "Sudden severe abdominal pain, a rapidly enlarging lump, fever with abdominal pain, heavy rectal bleeding, a spreading red swelling, or any unusual symptom after recent surgery. When in doubt, call. We would rather see you unnecessarily than miss something that matters."
+      "a": "Sudden severe tummy pain, a hernia that is hard, painful and won’t go back in, heavy bleeding from the back passage, sudden severe pain in a testicle, a swelling or redness that’s spreading fast, or trouble breathing. Don’t wait for a reply here: go to the nearest hospital, or call 108 for an ambulance."
     },
     {
       "category": "Emergency",
-      "q": "How do I reach the clinic after hours?",
-      "a": "Call the number on this site. If Dr. Sameera K is in surgery, an on-call message is taken and returned as soon as possible. For patients already under care, the emergency number is printed on your discharge summary."
+      "q": "How do I reach you after hours?",
+      "a": "Call the number on this site. If Dr. Sameera can’t answer, leave a message and we’ll call you back. If it can’t wait, go to the nearest hospital or call 108 for an ambulance."
     }
   ]
 }

@@ -39,7 +39,7 @@ export const ResultsPage: React.FC = () => (
           </Reveal>
         ))}
       </ul>
-      <p className="mt-4 text-soft">Their words, our highlighter.</p>
+      <p className="mt-4 text-soft">Real Google reviews, lightly tidied for spelling and grammar. One is translated into English. The highlights are ours.</p>
     </section>
     <section className="sec" style={{ background: 'var(--w)' }} aria-labelledby="tv-h">
       <div className="wrap">
