@@ -49,10 +49,11 @@ export const Hero: React.FC = () => {
     const foot = q<HTMLElement>('.hero-foot'); const route = q<SVGPathElement>('.route'); const hide = q<SVGPathElement>('.route-mask'); const chart = q<SVGElement>('.stops > svg');
     const lines = Array.from(stage.querySelectorAll<HTMLElement>('.hero-l'));
     const stops = Array.from(stage.querySelectorAll<HTMLElement>('.stop'));
-    const N = 150;
+    // Fewer points on phones: the path is rebuilt on every frame until the thread is straight.
+    const N = window.innerWidth < 900 ? 70 : 150;
     const total = thread.getTotalLength();
     const knot = Array.from({ length: N + 1 }, (_, i) => thread.getPointAtLength((total * i) / N));
-    let W = 0, H = 0, top = 0, routeLen = 1, small = false, p = 0, hover = 0, intro = 0, frame = 0, from0 = 0, run = 1, last = '';
+    let W = 0, H = 0, wide = 0, top = 0, routeLen = 1, small = false, p = 0, hover = 0, intro = 0, frame = 0, from0 = 0, run = 1, last = '';
     let s = { x: 0, y: 0, w: 0, h: 0 }, F = s, A = { x: 0, y: 0 }, B = { x: 0, y: 0, z: 1 };
 
     const draw = () => {
@@ -89,7 +90,8 @@ export const Hero: React.FC = () => {
     };
 
     const size = () => {
-      small = window.innerWidth < 900;
+      wide = window.innerWidth;
+      small = wide < 900;
       from0 = stage.offsetTop; run = stage.offsetHeight - pin.offsetHeight;
       W = pin.clientWidth; H = pin.clientHeight; top = parseFloat(getComputedStyle(pin).top) || 0;
       lines.forEach((l) => { l.style.transform = ''; });
@@ -101,7 +103,8 @@ export const Hero: React.FC = () => {
       const w = Math.max(F.w, F.h * ar) * (small ? 1 : 1.17), h = w / ar;
       ph.style.width = `${w}px`; ph.style.height = `${h}px`;
       A = { x: clamp(F.x + F.w * (small ? 0.5 : 0.7) - fx * w, F.x + F.w - w, F.x), y: clamp(F.y + F.h * (small ? 0.72 : 0.56) - fy * h, F.y + F.h - h, F.y) };
-      const z = (s.w * (small ? 1.12 : 1.45)) / w;
+      // Phones: no zoom. Safari redraws a scaled photo at full sharpness on every frame, which made the opening stutter.
+      const z = small ? 1 : (s.w * 1.45) / w;
       B = { x: s.x + s.w / 2 - fx * w * z, y: s.y + s.h / 2 - fy * h * z, z };
       const clear = small ? F.h : F.h - end.offsetHeight + 16;
       const spots = (small ? AT_TALL : AT_WIDE).map(([a, c]) => [F.x + F.w * a, F.y + clear * c]);
@@ -145,14 +148,18 @@ export const Hero: React.FC = () => {
     const cancel = afterHello(() => { ready = true; from = performance.now(); wake(); });
     let live = true;
     document.fonts.ready.then(() => { if (live) size(); });
-    window.addEventListener('resize', size);
+    // A phone's address bar hiding fires resize with only the height changed; the pinned layout uses svh and doesn't move.
+    const resize = () => { if (window.innerWidth !== wide) size(); };
+    window.addEventListener('resize', resize);
     const off = onScrollFrame(onScroll);
+    const seen = new IntersectionObserver(([e]) => document.documentElement.classList.toggle('in-hero', e.isIntersecting));
+    seen.observe(stage);
     return () => {
       live = false; cancel();
       cancelAnimationFrame(frame);
       word.removeEventListener('pointerenter', over); word.removeEventListener('pointerleave', out);
-      window.removeEventListener('resize', size);
-      off();
+      window.removeEventListener('resize', resize);
+      off(); seen.disconnect(); document.documentElement.classList.remove('in-hero');
       // Hand the plain layout back untouched.
       [win, ph, end, foot, ...lines, ...stops, chart as unknown as HTMLElement].forEach((el) => el.removeAttribute('style'));
       slot.style.background = ''; end.inert = false;

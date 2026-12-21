@@ -1,3 +1,4 @@
+:root { color-scheme: only light; }
 /* Two palettes, one site. Raw values are capital letters; components only ever
    read the lower-case ones, so .deep can swap the pair for a dark section. */
 :root { --D: #1537b8; --L: #ffffff; --M: #e6edff; --P: #a9c6ff; --S: #3f539f; --W: #f3f6ff; --wall: #7f9ad6; }
@@ -101,10 +102,18 @@ main:focus { outline: none; }
   .stops .route, .stops .route-mask { fill: none; stroke: #fff; stroke-width: 2.5; stroke-dasharray: 11 9; stroke-linecap: round; }
   .js .stop { position: absolute; opacity: 0; will-change: transform, opacity; }
   .js .hero-l { will-change: transform, opacity; }
+  .js .hero-foot { will-change: opacity; }
+  /* The booking bar's blur is redrawn on every frame while the photo opens beneath it; plain fade there. */
+  .in-hero .dock > i:nth-child(1) { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 @media (max-width: 899px) {
-  .hero-t { font-size: min(21.5vw, (100svh - 25rem) / 4.95); line-height: .92; }
+  .hero-t { font-size: min(21.5vw, (100svh - 25rem) / 5.1); line-height: .92; }
   .hero-l { flex-wrap: wrap; } .l1, .l2, .l3 { justify-content: flex-start; }
+  /* A breath between the two halves of the line, and her name on the right so it reads apart from the headline. */
+  .l3 { margin-top: .14em; }
+  .hero-foot { display: flex !important; flex-direction: column; align-items: flex-end; text-align: right; }
+  .hero-side { margin-left: auto; } .hero-foot .rating { text-align: left; }
+  .hero-name { display: flex; align-items: center; justify-content: flex-end; gap: .7rem; } .hero-name .art { display: block; order: -1; width: 1.5em; height: 1.5em; margin-block: -.4em; }
   .slot { background-image: var(--m-blue); background-size: 112%; background-position: 50% 76%; width: 100%; height: 1.12em; border-radius: .56em; margin-block: .1em .04em; }
   .tangle { width: 1.9em; height: .72em; margin-block: .02em .06em; }
   .hero-side { max-width: 24rem; margin-top: 1.2rem; } .rating { margin-top: .8rem; } .rating b { font-size: 2.4rem; }
@@ -184,15 +193,15 @@ main:focus { outline: none; }
 .hero-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; margin-top: 1.5rem; }
 @media (min-width: 900px) { .hero-foot { position: absolute; right: var(--gut); bottom: 2.4rem; width: min(24rem, 30vw); flex-direction: column; align-items: flex-start; gap: 1.1rem; margin: 0; } }
 @media (max-width: 899px) { .hero-foot { display: block; margin: 0; } }
-@media (max-width: 899px) and (max-height: 700px) { .tangle { display: none; } .hero-t { font-size: min(21vw, (100svh - 23.5rem) / 4.15); } .js .hero-in { padding-bottom: 5rem; } }
-@media (min-width: 600px) and (max-width: 899px) { .hero-t { font-size: min(17vw, (100svh - 25rem) / 4.95); } }
+@media (max-width: 899px) and (max-height: 700px) { .tangle { display: none; } .hero-t { font-size: min(21vw, (100svh - 23.5rem) / 4.4); } .js .hero-in { padding-bottom: 5rem; } }
+@media (min-width: 600px) and (max-width: 899px) { .hero-t { font-size: min(17vw, (100svh - 25rem) / 5.1); } }
 @media (min-width: 900px) and (max-width: 1023px) { .js .end { padding-bottom: 6.5rem; } }
 .ops { columns: 1; column-gap: 3rem; } @media (min-width: 640px) { .ops { columns: 2; } } @media (min-width: 1100px) { .ops { columns: 3; } }
 .ops li { break-inside: avoid; border-top: 1px solid var(--line); } .ops a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; font-weight: 500; } .ops svg { transition: transform .25s var(--out); } @media (hover: hover) and (pointer: fine) { .ops a:hover svg { transform: translateX(4px); } }
 
 /* Her name under the headline: larger on tablets, tighter where the screen is short. */
 @media (min-width: 600px) and (max-width: 899px) { .hero-name { font-size: 3.3rem; } .hero-role { font-size: 1.4rem; } .hero-side { max-width: 30rem; font-size: 1.2rem; } }
-@media (max-width: 899px) and (max-height: 700px) { .hero-name { font-size: 2rem; } .hero-role { margin-top: .5rem; } .hero-side { margin-top: .8rem; } .hero-t { font-size: min(21vw, (100svh - 23.4rem) / 4.15); } }
+@media (max-width: 899px) and (max-height: 700px) { .hero-name { font-size: 2rem; } .hero-role { margin-top: .5rem; } .hero-side { margin-top: .8rem; } .hero-t { font-size: min(21vw, (100svh - 23.4rem) / 4.4); } }
 @media (min-width: 900px) and (max-height: 760px) { .hero-t { font-size: min(13.6vw, 21.5svh); } .hero-foot { bottom: 1.2rem; gap: .7rem; } .hero-name { font-size: 2.3rem; } .hero-role { margin-top: .5rem; } }
 @media (max-height: 479px) { .hero-t { font-size: clamp(2.6rem, 11vw, 7rem); } .hero-in { min-height: 0; padding-block: 2rem; } }
 
