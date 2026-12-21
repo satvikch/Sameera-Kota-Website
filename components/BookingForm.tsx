@@ -131,7 +131,7 @@ export const BookingForm: React.FC = () => {
       </Field>
       <div>
         <button type="submit" className="btn w-full sm:w-auto"><MessageCircle size={18} strokeWidth={1.75} aria-hidden="true" />Continue in WhatsApp</button>
-        <p className="mt-4 text-base text-soft">You check the message and send it yourself. This website stores nothing.</p>
+        <p className="mt-4 text-base text-soft">You check the message and send it yourself. This website doesn’t save what you type. If it’s urgent, please call instead.</p>
       </div>
     </form>
   );

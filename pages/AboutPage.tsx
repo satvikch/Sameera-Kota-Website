@@ -31,7 +31,7 @@ export const AboutPage: React.FC = () => (
         <div>
           <Rise as="h1" now className="h0">She starts by <em><Pen>listening</Pen></em></Rise>
           <p className="lede mt-7 max-w-[36rem]">{doctor.bio[0]}</p>
-          <p className="mt-5 max-w-[36rem] font-medium">{doctor.experienceYears} years’ experience overall, {doctor.specialistYears} of them as a specialist in general surgery.</p>
+          <p className="mt-5 max-w-[36rem] font-medium">{doctor.experienceYears} years in medicine, {doctor.specialistYears} of them as a specialist in general surgery.</p>
           <Link to="/contact" className="btn mt-8"><Roll>Book a visit</Roll></Link>
         </div>
         <Photo eager size={[860, 720]} src={assetUrl('/img/sameera-860.webp')} alt={doctor.photoAlt} className="aspect-[4/5] rounded-[2.2rem]" position="50% 30%" />
@@ -39,8 +39,7 @@ export const AboutPage: React.FC = () => (
     </section>
     <section className="deep sec">
       <div className="wrap">
-        <Fill as="blockquote" className="quote max-w-[26em] text-[clamp(1.75rem,3.9vw,3.6rem)] leading-[1.1] tracking-[-0.035em]">{`“${doctor.philosophy}”`}</Fill>
-        <p className="mt-8 text-soft">{doctor.name}</p>
+        <Fill className="quote max-w-[26em] text-[clamp(1.75rem,3.9vw,3.6rem)] leading-[1.1] tracking-[-0.035em]">{doctor.philosophy}</Fill>
       </div>
     </section>
     <section className="sec wrap" aria-labelledby="ways-h">
@@ -67,7 +66,7 @@ export const AboutPage: React.FC = () => (
           <figure><Photo size={[1200, 800]} src={assetUrl('/img/room.webp')} alt="Consultation room with a desk, chairs and a window" className="h-[clamp(17rem,38vw,34rem)] rounded-[1.75rem]" /><figcaption className="mt-3 text-base text-soft">The consultation room</figcaption></figure>
         </div>
         <div className="mt-20 grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-          <Reveal><h2 className="h2">What’s in the theatre</h2></Reveal>
+          <Reveal><h2 className="h2">What’s in the operating theatre</h2></Reveal>
           <div className="border-b border-line">{site.technology.map((t) => <Disclosure key={t.title} title={t.title}><p>{t.note}</p><p className="mt-3">{t.details}</p></Disclosure>)}</div>
         </div>
       </div>

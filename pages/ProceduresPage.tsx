@@ -56,7 +56,7 @@ export const ProceduresPage: React.FC = () => (
       <div className="deep grid items-center gap-8 rounded-[2.2rem] p-[clamp(1.75rem,4vw,4rem)] lg:grid-cols-[1fr_auto]">
         <div>
           <Rise className="h1">Some pain <em>shouldn’t wait</em></Rise>
-          <p className="lede mt-4 max-w-[42rem]">Sudden severe stomach pain, pain with fever, heavy bleeding from the back passage, or a swelling that’s spreading fast: call, or go to the nearest hospital.</p>
+          <p className="lede mt-4 max-w-[42rem]">Sudden severe tummy pain, a hernia that turns hard and painful, heavy bleeding from the back passage, or a swelling that’s spreading fast: go to the nearest hospital, or call 108 for an ambulance. You can call us on the way.</p>
         </div>
         <a href={`tel:${site.doctor.practice.emergencyPhone}`} className="btn"><Phone size={18} aria-hidden="true" />{site.doctor.practice.emergencyPhoneDisplay}</a>
       </div>

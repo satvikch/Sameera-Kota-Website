@@ -154,8 +154,16 @@ first-party rating violates Google's structured-data policy and Indian consumer 
 - [ ] Two new pages need her clinical approval before launch: **Hydrocele surgery** and **Lipoma & cyst removal** (times, stay, recovery, risks and answers were written for this site and are typical figures, not hers).
 - [ ] The surgery drawings on the Home page: open and keyhole gallbladder surgery (four openings), and a varicose vein laser entering near the knee. Please check they match how she works.
 - [ ] The operations list on the Conditions page includes open hernia and open appendix surgery, as listed on drsameerakota.com.
-- [ ] Reviews: one phrase in each Google review is highlighted by us (the words are unchanged). Please confirm she is happy with the phrases, set in `mark` in `content/data/testimonials.json`.
+- [ ] Reviews: one phrase in each Google review is highlighted by us (the reviews were already tidied for spelling and grammar, and one was translated; the site now says so). Please confirm she is happy with the phrases, set in `mark` in `content/data/testimonials.json`.
 - [ ] Wording edits, December 2026: long dashes in the clinical text were replaced with ordinary punctuation. Four phrases also changed: "Energy devices for bloodless dissection" is now "Energy devices that limit bleeding"; "No surprises after surgery" was removed; the first line about new breast and thyroid lumps now reads "prompt assessment, without alarm and without delay"; the diabetic foot page now says treatment "addresses all three". Please confirm.
 - [ ] Conditions menu: please confirm the group names (especially "Down below") and where each dot sits on the figure (`bodyMap` in `content/home.ts`).
-- [ ] Review line: every condition page says "Written and clinically reviewed by Dr. Sameera K. Last reviewed June 2026". The hydrocele and lipoma pages were written in December 2026 and have not been reviewed yet. She must read all ten pages, then `reviewedDate` in `content/site.ts` needs the real date.
+- [ ] Review line: the "Written and clinically reviewed by Dr. Sameera K" line is switched off, because all ten condition pages changed in December 2026. She must read all ten pages, then `reviewedDate` in `content/site.ts` needs the real date, which turns the line back on.
 - [ ] Opening hours (Mon to Sat, 10 AM to 8 PM) are now also sent to Google as structured data. Please confirm them.
+- [ ] Text review, 22 December 2026. The eight older condition pages were rewritten in plain words; stay, recovery and risk figures were kept. Please check these in particular:
+  - Fasting: "nothing from midnight, including water" was replaced with "follow the times in your written instructions".
+  - "When to come in" lists, with urgent warning signs, are new on piles, hernia, gallbladder, appendix, thyroid and breast, and varicose veins.
+  - Emergency wording now sends people to the nearest hospital or 108, because the "emergency number" is the ordinary clinic number.
+  - Insurance now says "many plans" (was "most major providers"). The self-pay package wording needs the hospital's approval.
+  - "Same-sitting pathology" for breast lumps was removed, because it conflicted with results in 3 to 5 working days.
+  - The first-person quote on the About page was written for the site, so it is now a description. Send a real quote if she would like one.
+  - Laser for anal fissure ("helps a tight muscle relax"): please confirm this is what she does.

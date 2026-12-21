@@ -18,7 +18,7 @@ export const Reviews: React.FC = () => {
     <section className="sec" style={{ background: 'var(--w)' }} aria-labelledby="rev-h">
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <div><Rise id="rev-h" className="h1">In <em>their</em> words</Rise><Ink className="mt-3">Copied ((straight)) from Google.</Ink></div>
+          <div><Rise id="rev-h" className="h1">In <em>their</em> words</Rise><Ink className="mt-3">From our Google reviews, ((lightly tidied.))</Ink></div>
           <a href={practice.reviewsUrl} target="_blank" rel="noopener noreferrer" className="rating"><b><Count>{practice.googleRating}</Count></b><span><span aria-hidden="true">★★★★★</span><br /><span className="a">{practice.googleReviewCount} reviews on Google</span></span></a>
         </div>
         <div aria-live="polite" className="mt-12 grid min-h-[27rem] content-center sm:min-h-[22rem] lg:min-h-[24rem]">

@@ -44,11 +44,11 @@ export const site = {
     specialistYears: '10+',
     regNumber: '{{TSMC-REGISTRATION-NUMBER}}',
     philosophy:
-      'My work begins with listening. Before any surgical plan is offered, we take the time to understand what you are actually facing, explain it without jargon, and walk through the least invasive option that gives a durable result.',
+      'Before she plans anything, she finds out what’s really bothering you. Then she explains it without jargon, and starts with the gentlest treatment that will do the job properly.',
     bio: [
-      'Dr. Sameera K is a consultant general, laparoscopic and laser surgeon practising at Susheela Hospital, Kothapet, Hyderabad. She holds an MBBS, an MS in General Surgery, and fellowships in Minimal Access Surgery (FMAS) and the Indian Society for Colorectal Proctology (FISCP).',
-      'Her practice centres on minimally invasive care for the surgical problems adults most commonly face: hernia, gallstones, appendicitis, piles, thyroid and breast lumps, diabetic foot, and abscesses.',
-      'Many patients come specifically because they prefer a female surgeon for sensitive or intimate concerns; she treats that as a privilege. Consultations are unhurried and private. You leave with a clear, written plan.',
+      'Dr. Sameera K is a general, laparoscopic and laser surgeon at Susheela Hospital in Kothapet, Hyderabad. After her MBBS and MS in General Surgery, she completed fellowships in keyhole surgery (FMAS) and in problems of the back passage (FISCP).',
+      'She treats the surgical problems adults face most often: hernia, gallstones, appendicitis, piles, thyroid and breast lumps, varicose veins, diabetic foot and abscesses.',
+      'Many people come because they’d rather see a woman surgeon about something private. Visits are unhurried, the door is closed, and you leave with a clear, written plan.',
     ],
     // Self-contained factual paragraph for AI/GEO entity extraction — the same
     // facts as `bio`, in one extractable block. Rendered high on the homepage.
@@ -97,28 +97,28 @@ export const site = {
       number: '01',
       title: 'A proper consultation first',
       description:
-        'A full examination and only the tests you need. If surgery isn’t necessary, we say so and tell you what to do instead.',
+        'A careful examination and only the tests you need. If you don’t need surgery, she’ll say so and tell you what to do instead.',
       variant: 'featured',
     },
     {
       number: '02',
-      title: 'Minimally invasive when we can',
+      title: 'The smallest cut that’s safe',
       description:
-        'Laparoscopy for abdominal problems, diode laser for proctology, tiny incisions instead of long scars, with shorter stays, less pain, quicker recovery.',
+        'Keyhole surgery for the tummy, and laser for piles and leg veins. When they suit you, they usually mean less pain and a quicker recovery.',
       variant: 'dark',
     },
     {
       number: '03',
-      title: 'A calm, private setting for sensitive concerns',
+      title: 'Private things, kept private',
       description:
-        'Piles, breast lumps and similar concerns often get delayed out of embarrassment. A woman surgeon handles every stage of examination and treatment.',
+        'Embarrassment makes people wait too long with piles or a breast lump. Here, the same woman surgeon examines you, treats you and checks on you afterwards.',
       variant: 'light',
     },
     {
       number: '04',
       title: 'Honest answers about recovery',
       description:
-        'Before you consent, you’ll know the hospital stay, the rest you’ll need, and when you can return to work.',
+        'Before you say yes, you’ll know how long you’ll stay, how much rest you’ll need and when you can get back to work.',
       variant: 'accent',
     },
   ],
@@ -202,25 +202,25 @@ export const site = {
 
   technology: [
     {
-      title: 'Diode laser system',
+      title: 'Laser',
       icon: 'Zap',
-      note: 'Targeted energy delivery for proctology, which shrinks diseased tissue from within, preserving healthy anal lining.',
+      note: 'For piles, some fistulas and varicose veins.',
       details:
-        'A thin fibre delivers laser energy at wavelengths chosen to seal vessels and ablate diseased tissue while sparing the surrounding skin. Because no external incision is made for most piles cases, recovery is measurably less painful than the equivalent open surgery.',
+        'A thin fibre carries controlled heat to the exact spot that needs it. Most of the skin around it is left alone, which usually means less soreness afterwards.',
     },
     {
-      title: 'High-definition laparoscopy',
+      title: 'Keyhole camera',
       icon: 'ScanSearch',
-      note: 'High-definition visualisation during abdominal surgery, which allows precise dissection and safer identification of important structures.',
+      note: 'For gallbladder, hernia and appendix surgery.',
       details:
-        'Modern laparoscopic towers give high-detail imaging of tissue planes and vascular structures. Better visualisation means fewer surprises during dissection and a lower rate of accidental injury to neighbouring organs.',
+        'A slim camera sends a bright, magnified picture to a screen. She can see small structures clearly while working through cuts under 1 cm.',
     },
     {
-      title: 'Energy devices that limit bleeding',
+      title: 'Instruments that seal as they cut',
       icon: 'Activity',
-      note: 'Ultrasonic and advanced bipolar devices that cut and seal simultaneously, reducing blood loss and operating time.',
+      note: 'To keep bleeding low during surgery.',
       details:
-        'Energy devices safely seal vessels up to 7 mm, cut through well-vascularised tissue, and shorten operative time, which matters particularly for older patients and those with cardiac risk factors.',
+        'These use heat or fine vibration to close small blood vessels while cutting, so there is less bleeding and the surgeon has a clearer view.',
     },
   ],
 
@@ -249,7 +249,7 @@ export const site = {
       youtubeId: 's4k4CYvJUvg',
       title: 'Dr. Sameera Kota, general & laparoscopic surgeon',
       description:
-        'A television feature introducing Dr. Sameera’s general, laparoscopic and laser surgical practice.',
+        'A television feature about Dr. Sameera and the surgery she does.',
       source: 'NTV Telugu',
       category: 'interview',
       lang: 'te',
@@ -259,7 +259,7 @@ export const site = {
       youtubeId: 'pW_CEjFBeZI',
       title: 'Health Time with Madhavi Siddam',
       description:
-        'Dr. Sameera answers common questions about surgical problems and when to see a surgeon, on TV5’s health programme.',
+        'Dr. Sameera answers common questions on TV5’s health programme, including when to see a surgeon.',
       source: 'TV5 News',
       category: 'interview',
       lang: 'te',
@@ -281,11 +281,11 @@ export const site = {
 
   // Last content-review date — surfaced in the authorship byline on medical
   // pages. Update when Dr. Sameera K next reviews the clinical copy.
-  reviewedDate: 'June 2026',
+  reviewedDate: '', // Empty until she has read the pages rewritten in December 2026; the review line then appears.
 
   legal: {
     disclaimer:
-      'Information on this website is for general education only and does not replace a clinical consultation. Outcomes vary between individuals. Please book an appointment for advice specific to your case.',
+      'Information on this website is for general education only and does not replace a clinical consultation. Every patient is different, so please book a visit for advice about your own case. In an emergency, go to the nearest hospital or call 108.',
     privacy:
       'Any information you share through the booking form or WhatsApp is treated in confidence and used only to coordinate your care. We do not sell or share personal data with third parties.',
   },
@@ -299,7 +299,7 @@ export const site = {
       title: 'Privacy Policy',
       metaDescription:
         'How Dr. Sameera K’s website handles the few personal details you choose to share, and your rights under India’s data protection law (DPDP Act, 2023).',
-      lastUpdated: 'June 2026',
+      lastUpdated: 'December 2026',
       intro:
         'This policy explains what limited personal information this website handles, how it is used, and your rights under India’s Digital Personal Data Protection Act, 2023 (the DPDP Act).',
       sections: [
@@ -331,7 +331,9 @@ export const site = {
         {
           heading: 'Cookies and analytics',
           body: [
-            'This website does not set advertising or tracking cookies and does not run third-party analytics. If this changes in future, this policy will be updated to disclose it and to obtain your consent where the law requires.',
+            'This website does not set advertising or tracking cookies and does not run third-party analytics. If you change the colour theme, that choice is saved only in your own browser.',
+            'The map comes from Google Maps, and videos and their preview pictures come from YouTube. When these load, Google receives basic technical details such as your IP address and may set its own cookies.',
+            'If this changes in future, this policy will be updated to disclose it and to obtain your consent where the law requires.',
           ],
         },
         {
@@ -358,7 +360,7 @@ export const site = {
       title: 'Medical Disclaimer',
       metaDescription:
         'Information on Dr. Sameera K’s website is for general education. It does not replace a consultation, diagnosis or treatment by a qualified doctor.',
-      lastUpdated: 'June 2026',
+      lastUpdated: 'December 2026',
       intro:
         'Please read this disclaimer carefully before relying on any information on this website.',
       sections: [
@@ -383,7 +385,7 @@ export const site = {
         {
           heading: 'In an emergency',
           body: [
-            'This website is not for emergencies. If you have severe abdominal pain, heavy bleeding, difficulty breathing, or any other urgent symptom, call the emergency number shown on this site, go to the nearest hospital, or call your local emergency services immediately.',
+            'This website is not for emergencies. If you have severe abdominal pain, heavy bleeding, difficulty breathing, or any other urgent symptom, go to the nearest hospital or call 108 for an ambulance straight away. Do not wait for a reply by phone, WhatsApp or email.',
           ],
         },
         {
@@ -398,14 +400,14 @@ export const site = {
       title: 'Editorial Policy',
       metaDescription:
         'How the medical information on Dr. Sameera K’s website is written, clinically reviewed, kept original, and updated, with no sponsored or paid content.',
-      lastUpdated: 'June 2026',
+      lastUpdated: 'December 2026',
       intro:
         'How the medical information on this website is written, reviewed, and kept current.',
       sections: [
         {
           heading: 'Who writes and reviews the content',
           body: [
-            'The clinical information on this website is written and reviewed under the direction of Dr. Sameera K, MS (General Surgery), FMAS, FISCP. Procedure and education pages carry a “last reviewed” date.',
+            'The clinical information on this website is written and reviewed under the direction of Dr. Sameera K, MS (General Surgery), FMAS, FISCP. Once she has reviewed a set of pages, the review date is shown on them.',
           ],
         },
         {
@@ -423,7 +425,7 @@ export const site = {
         {
           heading: 'Reviews and updates',
           body: [
-            'Clinical pages are reviewed periodically and updated when practice or evidence changes. The date of the most recent review is shown on the page.',
+            'Clinical pages are reviewed periodically and updated when practice or evidence changes. The date of the most recent review is shown on the page once it is complete.',
           ],
         },
         {
