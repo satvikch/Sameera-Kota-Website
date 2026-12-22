@@ -46,7 +46,7 @@ export const Hero: React.FC = () => {
     const q = <T extends Element>(s: string) => stage.querySelector(s) as T;
     const pin = q<HTMLElement>('.pin'); const slot = q<HTMLElement>('.slot'); const win = q<HTMLElement>('.win');
     const ph = q<HTMLElement>('.ph'); const end = q<HTMLElement>('.end'); const thread = q<SVGPathElement>('.tangle path');
-    const foot = q<HTMLElement>('.hero-foot'); const route = q<SVGPathElement>('.route'); const hide = q<SVGPathElement>('.route-mask'); const chart = q<SVGElement>('.stops > svg');
+    const foot = q<HTMLElement>('.hero-foot'); const cue = q<HTMLElement>('.cue'); const route = q<SVGPathElement>('.route'); const hide = q<SVGPathElement>('.route-mask'); const chart = q<SVGElement>('.stops > svg');
     const lines = Array.from(stage.querySelectorAll<HTMLElement>('.hero-l'));
     const stops = Array.from(stage.querySelectorAll<HTMLElement>('.stop'));
     // Fewer points on phones: the path is rebuilt on every frame until the thread is straight.
@@ -66,6 +66,8 @@ export const Hero: React.FC = () => {
         l.style.opacity = String(1 - clamp((p - 0.28) / 0.2));
       });
       foot.style.opacity = String(1 - clamp((p - 0.06) / 0.14));
+      // The scroll cue leaves on the first scroll and stays gone.
+      if (p > 0.03) cue.classList.add('gone');
       const t = ease(clamp((p - 0.52) / 0.2));
       end.style.clipPath = `inset(${(1 - t) * 100}% 0 0 0)`;
       end.inert = t < 0.5;
@@ -123,8 +125,20 @@ export const Hero: React.FC = () => {
       draw();
     };
 
+    // Touch screens: Safari scrolls on its own and reports it late and in bursts, so following the scroll
+    // exactly made the opening jump. There the picture glides towards the scroll position instead.
+    const glide = window.matchMedia('(pointer: coarse)').matches;
+    let goal = 0, gliding = 0, then = 0, first = true;
+    const follow = (now: number) => {
+      const k = 1 - Math.exp(-(now - (then || now - 16)) / 70);
+      then = now; p += (goal - p) * k;
+      if (Math.abs(goal - p) < 0.0006) { p = goal; gliding = 0; then = 0; } else gliding = requestAnimationFrame(follow);
+      draw();
+    };
     const onScroll = () => {
       const to = clamp((window.scrollY - from0 + top) / run);
+      if (glide && !first) { goal = to; if (!gliding) gliding = requestAnimationFrame(follow); return; }
+      first = false; goal = to;
       if (to === p) return;
       p = to; draw();
     };
@@ -145,7 +159,7 @@ export const Hero: React.FC = () => {
     word.addEventListener('pointerenter', over); word.addEventListener('pointerleave', out);
 
     size(); onScroll(); draw();
-    const cancel = afterHello(() => { ready = true; from = performance.now(); wake(); });
+    const cancel = afterHello(() => { ready = true; from = performance.now(); wake(); cue.classList.add('on'); });
     let live = true;
     document.fonts.ready.then(() => { if (live) size(); });
     // A phone's address bar hiding fires resize with only the height changed; the pinned layout uses svh and doesn't move.
@@ -156,13 +170,13 @@ export const Hero: React.FC = () => {
     seen.observe(stage);
     return () => {
       live = false; cancel();
-      cancelAnimationFrame(frame);
+      cancelAnimationFrame(frame); cancelAnimationFrame(gliding);
       word.removeEventListener('pointerenter', over); word.removeEventListener('pointerleave', out);
       window.removeEventListener('resize', resize);
       off(); seen.disconnect(); document.documentElement.classList.remove('in-hero');
       // Hand the plain layout back untouched.
       [win, ph, end, foot, ...lines, ...stops, chart as unknown as HTMLElement].forEach((el) => el.removeAttribute('style'));
-      slot.style.background = ''; end.inert = false;
+      slot.style.background = ''; end.inert = false; cue.classList.remove('on', 'gone');
     };
   }, [pinned]);
 
@@ -207,6 +221,11 @@ export const Hero: React.FC = () => {
           </svg>
           {STOPS.map((x) => <span key={x.art} className="stop"><Art name={x.art} size={46} />{x.text}</span>)}
         </div>
+        {/* Only shown while the hero is pinned (site.css): elsewhere the page scrolls as normal. */}
+        <p className="cue" aria-hidden="true">
+          <svg viewBox="0 0 16 48"><path d="M8 2C2 10 14 16 8 24S2 38 8 46" /></svg>
+          <span>Scroll to see inside</span>
+        </p>
         <div className="end">
           <h2 className="h1 end-t">Nervous is normal. <em>Bring it along.</em></h2>
           <p className="lede mt-4 max-w-[31rem] lg:mb-6">You get a proper conversation before you get a plan. And if you don’t need surgery, she’ll be the first to say so.</p>
